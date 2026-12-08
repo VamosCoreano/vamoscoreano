@@ -1,0 +1,528 @@
+/* ==========================================================================
+   css/topik1.css — Estilos dedicados para resource/topik1.html
+   Respeta estrictamente css/token.css: 12 colores base, 6 tamaños (--fs-*),
+   espaciado 8pt (--s1 a --s14) y soporte automático Light/Dark mode.
+   ========================================================================== */
+
+.t1-main {
+  min-height: calc(100svh - var(--header-h));
+  padding: var(--s6) 0 var(--s11);
+}
+
+.t1-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ---------- [1] 상단 컴팩트 헤더 & 카피 영역 ---------- */
+.t1-hero {
+  padding: 0 0 var(--s5);
+}
+
+.t1-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.t1-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 40px;
+  padding: 6px var(--s2) 6px 12px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  transition:
+    color var(--dur-base) var(--ez-out),
+    border-color var(--dur-base) var(--ez-out),
+    background var(--dur-base) var(--ez-out),
+    transform var(--dur-fast) var(--ez-out);
+}
+
+.t1-back-link:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  transform: translateX(-2px);
+}
+
+.t1-back-link svg {
+  flex: none;
+  transition: transform var(--dur-base) var(--ez-out);
+}
+
+.t1-back-link:hover svg {
+  transform: translateX(-2px);
+}
+
+.t1-db-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px var(--s2);
+  border-radius: 99px;
+  background: var(--bg-tint-primary);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+  color: var(--accent-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.t1-copy {
+  max-width: 72ch;
+}
+
+.t1-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0 0 var(--s2);
+}
+
+.t1-subtitle {
+  font-family: var(--font-head);
+  font-size: clamp(var(--fs-sub), 2.1vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--accent-primary);
+  margin: 0 0 var(--s2);
+  max-width: none;
+}
+
+.t1-desc {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin: 0;
+}
+
+/* ---------- [2] 가로 아이콘 액션 바 (Desktop 4열 균등 그리드) ---------- */
+.t1-actions-section {
+  padding: 0 0 var(--s8);
+}
+
+.t1-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s2);
+  align-items: stretch;
+}
+
+.t1-action-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 172px;
+  padding: var(--s3);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.12);
+  transition:
+    transform 0.35s var(--ez-out),
+    border-color 0.3s var(--ez-out),
+    box-shadow 0.35s var(--ez-out);
+}
+
+.t1-action-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+}
+
+.t1-action-card[data-accent="orange"]:hover {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent-secondary) 22%, transparent);
+}
+
+.t1-action-card[data-accent="coral"]:hover {
+  border-color: var(--accent-highlight);
+  box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent-highlight) 22%, transparent);
+}
+
+.t1-action-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.t1-action-icon {
+  width: var(--s6);
+  height: var(--s6);
+  border-radius: 16px;
+  background: var(--bg-tint-primary);
+  color: var(--accent-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    transform 0.35s var(--ez-out),
+    background 0.3s var(--ez-out),
+    color 0.3s var(--ez-out);
+}
+
+.t1-action-card[data-accent="orange"] .t1-action-icon {
+  background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+  color: var(--accent-secondary);
+}
+
+.t1-action-card[data-accent="coral"] .t1-action-icon {
+  background: color-mix(in srgb, var(--accent-highlight) 14%, transparent);
+  color: var(--accent-highlight);
+}
+
+.t1-action-card:hover .t1-action-icon {
+  transform: scale(1.06) rotate(-4deg);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.t1-action-card[data-accent="orange"]:hover .t1-action-icon {
+  background: var(--accent-secondary);
+  color: var(--text-on-accent);
+}
+
+.t1-action-card[data-accent="coral"]:hover .t1-action-icon {
+  background: var(--accent-highlight);
+  color: var(--text-on-accent);
+}
+
+.t1-action-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    transform 0.3s var(--ez-out),
+    background 0.3s var(--ez-out),
+    border-color 0.3s var(--ez-out),
+    color 0.3s var(--ez-out);
+}
+
+.t1-action-card:hover .t1-action-arrow {
+  transform: translate(2px, -2px);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.t1-action-card[data-accent="orange"]:hover .t1-action-arrow {
+  transform: translateY(2px);
+  background: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+}
+
+.t1-action-card[data-accent="coral"]:hover .t1-action-arrow {
+  transform: translateX(3px);
+  background: var(--accent-highlight);
+  border-color: var(--accent-highlight);
+}
+
+.t1-action-body {
+  position: relative;
+  z-index: 1;
+}
+
+.t1-action-body h2 {
+  font-family: var(--font-head);
+  font-size: var(--fs-sub);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+  max-width: none;
+}
+
+.t1-action-body h2::after {
+  display: none;
+}
+
+.t1-action-body p {
+  font-size: var(--fs-micro);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: none;
+}
+
+/* ---------- [3] 자주 하는 질문 (Preguntas frecuentes — 1열 종 정렬 아코디언) ---------- */
+.t1-faq-section {
+  padding: var(--s7) 0 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.t1-faq-head {
+  margin-bottom: var(--s4);
+}
+
+.t1-faq-heading {
+  font-size: clamp(var(--fs-title), 3.4vw, 2.35rem);
+  color: var(--text-primary);
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.t1-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.t1-faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ez-out),
+    box-shadow 0.35s var(--ez-out);
+}
+
+.t1-faq-item:hover,
+.t1-faq-item.is-open {
+  border-color: var(--accent-primary);
+  box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+
+.t1-faq-q {
+  margin: 0;
+  font: inherit;
+}
+
+.t1-faq-trigger {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.t1-faq-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    transform 0.4s var(--ez-out),
+    background 0.3s var(--ez-out),
+    color 0.3s var(--ez-out);
+}
+
+.t1-faq-item:hover .t1-faq-toggle {
+  background: var(--bg-tint-primary);
+  color: var(--accent-primary);
+}
+
+.t1-faq-item.is-open .t1-faq-toggle {
+  transform: rotate(135deg);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.t1-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ez-out);
+}
+
+.t1-faq-item.is-open .t1-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.t1-faq-panel-inner {
+  overflow: hidden;
+}
+
+.t1-faq-answer {
+  padding: var(--s2) var(--s3) var(--s3);
+  border-top: 1px solid var(--border-subtle);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s var(--ez-out),
+    transform 0.3s var(--ez-out);
+}
+
+.t1-faq-item.is-open .t1-faq-answer {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.06s;
+}
+
+.t1-faq-answer p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 72ch;
+  margin: 0;
+}
+
+.t1-faq-answer strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.t1-inline-link {
+  color: var(--accent-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t1-inline-link:hover {
+  opacity: 0.85;
+}
+
+/* 미연결 플레이스홀더 링크(#) 안내 토스트 */
+.t1-toast {
+  position: fixed;
+  bottom: var(--s3);
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 250;
+  padding: 12px var(--s3);
+  border-radius: 99px;
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ez-out), transform 0.25s var(--ez-out);
+}
+
+.t1-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 반응형 브레이크포인트 ---------- */
+@media (max-width: 960px) {
+  .t1-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* 모바일 우측 상단 플로팅 햄버거(.stripe-burger)와 절대 겹치지 않도록 상단 여백 확보 */
+  .t1-main {
+    padding: var(--s9) 0 var(--s8);
+  }
+
+  .t1-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s1);
+    margin-bottom: var(--s3);
+  }
+
+  .t1-hero {
+    padding-bottom: var(--s4);
+  }
+
+  .t1-actions-section {
+    padding-bottom: var(--s6);
+  }
+
+  .t1-action-card {
+    min-height: 152px;
+    padding: var(--s3);
+    border-radius: 20px;
+  }
+
+  .t1-faq-section {
+    padding-top: var(--s5);
+  }
+
+  .t1-faq-trigger {
+    font-size: var(--fs-body);
+    padding: var(--s2) var(--s3);
+  }
+
+  .t1-faq-answer {
+    padding: var(--s2) var(--s3) var(--s3);
+  }
+}
+
+@media (max-width: 520px) {
+  /* 소형 스마트폰: 스페인어 줄바꿈 깨짐 방지를 위해 여유 있는 1열 가로 카드 형태 전환 */
+  .t1-action-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+
+  .t1-action-card {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+  }
+
+  .t1-action-head {
+    display: contents;
+  }
+
+  .t1-action-icon {
+    width: var(--s5);
+    height: var(--s5);
+    border-radius: 12px;
+    order: 1;
+  }
+
+  .t1-action-body {
+    order: 2;
+    min-width: 0;
+  }
+
+  .t1-action-arrow {
+    order: 3;
+  }
+}

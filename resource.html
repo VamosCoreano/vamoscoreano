@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
 </head>
 
-<body data-subnav="recursos">
+<body class="res-hub-page res-no-subnav">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
     <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
@@ -54,7 +54,7 @@
   </header>
 
   <main id="top">
-    <!-- [Sección 1] Main Landing (Hero Section — "Aquí hay oro gratuito") -->
+    <!-- [Sección 1] Main Landing (Hero Section — 1페이지 웰컴 스크린 정중앙 정렬) -->
     <section class="res-hero">
       <div class="w">
         <h1 class="rv" style="--d:1">
@@ -65,313 +65,283 @@
         <p class="res-hero-lead rv" style="--d:2">
           Recursos diseñados 100% para hispanohablantes.
         </p>
-
-        <!-- 3대 리소스 아카이브 퀵 점프 칩 -->
-        <div class="res-pillars-bar rv" style="--d:4" aria-label="Categorías principales de recursos">
-          <a href="#portal-pdf" class="res-pillar-chip">
-            <b>01</b>
-            <span>Materiales PDF</span>
-          </a>
-          <a href="#portal-guia" class="res-pillar-chip">
-            <b>02</b>
-            <span>Guías de Estudio</span>
-          </a>
-          <a href="#portal-podcast" class="res-pillar-chip">
-            <b>03</b>
-            <span>Vamos Coreano Podcast</span>
-          </a>
-        </div>
-
-        <a class="res-cue rv" style="--d:4" href="#explorar" aria-label="Explorar el archivo de recursos">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </a>
       </div>
     </section>
 
-    <!-- [Sección 2] Los 3 Portales de Recursos -->
+    <!-- [Sección 2] 필터 메뉴 바 + 1열 1아이템 통합 리소스 아카이브 -->
     <section id="explorar" class="res-hub-section">
-      <div class="w">
+      <div class="w res-archive-wrap">
 
-        <!-- 3대 전용 페이지(pdf-resource, guia-resource, podcast-resource) 게이트웨이 쇼케이스 -->
-        <div class="res-portals">
+        <!-- 필터 컨트롤 바 (데스크톱 Sticky / 모바일 일반 플로우로 햄버거 버튼 비간섭) -->
+        <div class="res-filter-bar rv" id="res-filter-bar" role="region" aria-label="Filtros de recursos">
+          <div class="res-filter-controls">
+            <span class="res-filter-heading" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="7" y1="12" x2="17" y2="12" />
+                <line x1="10" y1="18" x2="14" y2="18" />
+              </svg>
+              <span>Filtrar</span>
+              <span class="res-filter-badge" id="res-filter-badge" hidden>0</span>
+            </span>
 
-          <!-- ===============================================================
-               [PORTAL 01] Materiales Descargables (PDF) -> pdf-resource.html
-               =============================================================== -->
-          <article class="res-portal rv" data-category="pdf" id="portal-pdf">
-            <div class="res-portal-info">
-              <div>
-                <div class="res-portal-top">
-                  <span class="res-cat-badge">CATEGORÍA 01 · ARCHIVOS PDF</span>
-                  <span class="res-watermark kr" aria-hidden="true">문서</span>
-                </div>
-                <h2>Materiales Descargables (PDF)</h2>
-                <p class="res-portal-lead">
-                  Imprime, subraya y domina el idioma desde la raíz.
-                </p>
-                <p class="res-portal-desc">
-                  Desde el Hangeul básico hasta vocabulario avanzado. Descarga materiales en múltiples formatos y
-                  estudia sin la barrera del inglés.
-                </p>
-                <div class="res-portal-meta">
-                  <span class="res-meta-pill">Formato A4 &amp; Tablet</span>
-                  <span class="res-meta-pill">Sin romanización</span>
-                  <span class="res-meta-pill">Descarga directa</span>
-                </div>
-              </div>
-
-              <div class="res-portal-actions">
-                <a href="resource/pdf.html" class="b p">
-                  <span>Explora todos los PDFs</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- 우측: 대표 PDF 리소스 프리뷰 카드 3종 -->
-            <div class="res-preview-stack">
-              <a href="resource/pdf.html" class="res-item-card">
-                <div class="res-item-icon kr" aria-hidden="true">한</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">PDF · 01 · ESENCIAL</span>
-                  <h3>Tabla Maestra del Hangul y Batchim</h3>
-                  <p>Los principios fonéticos reales explicados con sonidos del español.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/pdf.html" class="res-item-card">
-                <div class="res-item-icon kr" aria-hidden="true">문</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">PDF · 02 · GRAMÁTICA</span>
-                  <h3>Mapa Visual de Partículas Coreanas</h3>
-                  <p>Domina 은/는, 이/가, 을/를 y 에/에서 con esquemas comparativos claros.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/pdf.html" class="res-item-card">
-                <div class="res-item-icon kr" aria-hidden="true">어</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">PDF · 03 · VOCABULARIO</span>
-                  <h3>100 Verbos y Expresiones del Día a Día</h3>
-                  <p>Conjugaciones en presente, pasado y futuro listas para conversar.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
-          <!-- ===============================================================
-               [PORTAL 02] Guías de Estudio (Ruta y Método) -> guia-resource.html
-               =============================================================== -->
-          <article class="res-portal rv" data-category="guia" id="portal-guia">
-            <div class="res-portal-info">
-              <div>
-                <div class="res-portal-top">
-                  <span class="res-cat-badge res-cat-badge-accent">CATEGORÍA 02 · GUÍAS &amp; MÉTODO</span>
-                  <span class="res-watermark kr" aria-hidden="true">길</span>
-                </div>
-                <h2>Guías de Estudio Paso a Paso</h2>
-                <p class="res-portal-lead">
-                  Tu hoja de ruta clara para no perderte ni un segundo.
-                </p>
-                <p class="res-portal-desc">
-                  Artículos estratégicos y guías profundas que conectan la estructura del coreano directamente con la
-                  mente hispanohablante. Entiende el porqué antes de memorizar.
-                </p>
-                <div class="res-portal-meta">
-                  <span class="res-meta-pill">Hojas de ruta por nivel</span>
-                  <span class="res-meta-pill">Método Español → Coreano</span>
-                  <span class="res-meta-pill">Sistema Obsidian</span>
-                </div>
-              </div>
-
-              <div class="res-portal-actions">
-                <a href="resource/guia.html" class="b p">
-                  <span>Lee todas las guías</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
+            <!-- 난이도별 드롭다운 (TOPIK 1–2 / 3–4 / 5–6) -->
+            <div class="res-dropdown" data-filter-group="level">
+              <button type="button" class="res-filter-trigger" id="res-trigger-level" aria-haspopup="menu"
+                aria-expanded="false" aria-controls="res-menu-level">
+                <span class="res-trigger-text" data-default-label="Nivel">Nivel</span>
+                <svg class="res-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="res-submenu" id="res-menu-level" role="menu" aria-labelledby="res-trigger-level" hidden>
+                <button type="button" class="res-submenu-opt is-selected" role="menuitemradio" aria-checked="true"
+                  data-value="all" data-chip-label="">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Todos los niveles</strong>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="topik-1-2" data-chip-label="TOPIK 1–2">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>TOPIK 1 – 2</strong>
+                    <small>Inicial / Básico</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="topik-3-4" data-chip-label="TOPIK 3–4">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>TOPIK 3 – 4</strong>
+                    <small>Intermedio</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="topik-5-6" data-chip-label="TOPIK 5–6">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>TOPIK 5 – 6</strong>
+                    <small>Avanzado</small>
+                  </span>
+                </button>
               </div>
             </div>
 
-            <!-- 우측: 대표 학습 가이드 카드 3종 -->
-            <div class="res-preview-stack">
-              <a href="resource/guia.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">01</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">GUÍA · RUTA DE VUELO</span>
-                  <h3>Cómo aprender coreano desde cero en 30 días</h3>
-                  <p>El plan exacto para leer fluido en Hangul y armar tus primeras frases.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/guia.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">02</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">GUÍA · ESTRUCTURA MENTAL</span>
-                  <h3>El orden SOV: Cómo pensar en coreano sin traducir</h3>
-                  <p>Domina la arquitectura de las oraciones coreanas desde tu propio idioma.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/guia.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">03</div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">GUÍA · SEGUNDO CEREBRO</span>
-                  <h3>Organiza tu vocabulario coreano con Obsidian</h3>
-                  <p>Olvídate de los apuntes sueltos y conecta cada palabra como una red neuronal.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
-          <!-- ===============================================================
-               [PORTAL 03] VAMOS COREANO Podcast -> podcast-resource.html
-               =============================================================== -->
-          <article class="res-portal res-portal-podcast rv" data-category="podcast" id="portal-podcast">
-            <div class="res-portal-info">
-              <div>
-                <div class="res-portal-top">
-                  <span class="res-cat-badge">CATEGORÍA 03 · AUDIO &amp; CULTURA</span>
-                  <span class="res-watermark kr" aria-hidden="true">음</span>
-                </div>
-                <h2>VAMOS COREANO Podcast</h2>
-                <p class="res-portal-lead">
-                  Tu inmersión auditiva en español y coreano real.
-                </p>
-                <p class="res-portal-desc">
-                  Conocimientos del idioma y la cultura coreana de forma sencilla y divertida. Perfecto para escuchar
-                  gratis mientras conduces o lavas los platos.
-                </p>
-
-                <!-- 오디오 파형 비주얼 박스 -->
-                <div class="res-podcast-wave" aria-hidden="true">
-                  <span class="res-wave-dot"></span>
-                  <span class="res-wave-label">Episodios en español · Acceso libre</span>
-                  <div class="waveform">
-                    <i style="--w:1"></i><i style="--w:4"></i><i style="--w:2"></i><i style="--w:6"></i>
-                    <i style="--w:3"></i><i style="--w:5"></i><i style="--w:2"></i><i style="--w:4"></i>
-                    <i style="--w:1"></i><i style="--w:5"></i><i style="--w:3"></i><i style="--w:2"></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="res-portal-actions">
-                <a href="resource/podcast.html" class="b p">
-                  <span>Escucha todos los episodios</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
+            <!-- 유형별 드롭다운 (PDF / Audio / Guía — 추후 새 유형 1줄 추가로 확장 가능) -->
+            <div class="res-dropdown" data-filter-group="type">
+              <button type="button" class="res-filter-trigger" id="res-trigger-type" aria-haspopup="menu"
+                aria-expanded="false" aria-controls="res-menu-type">
+                <span class="res-trigger-text" data-default-label="Tipo">Tipo</span>
+                <svg class="res-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="res-submenu" id="res-menu-type" role="menu" aria-labelledby="res-trigger-type" hidden>
+                <button type="button" class="res-submenu-opt is-selected" role="menuitemradio" aria-checked="true"
+                  data-value="all" data-chip-label="">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Todos los tipos</strong>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="vocabulario" data-chip-label="Vocabulario">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Vocabulario</strong>
+                    <small>Listas y léxico esencial</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="pdf" data-chip-label="PDF">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>PDF</strong>
+                    <small>Material descargable</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="audio" data-chip-label="Audio">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Audio</strong>
+                    <small>Podcast y escucha</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="guia" data-chip-label="Guía">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Guía</strong>
+                    <small>Guías de estudio</small>
+                  </span>
+                </button>
               </div>
             </div>
+          </div>
 
-            <!-- 우측: 대표 팟캐스트 에피소드 프리뷰 카드 3종 -->
-            <div class="res-preview-stack">
-              <a href="resource/podcast.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">EPISODIO 01 · PRONUNCIACIÓN</span>
-                  <h3>Por qué la romanización arruina tu coreano</h3>
-                  <p>14 min · Cómo entrenar tu oído con los sonidos reales de Corea desde el día uno.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/podcast.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">EPISODIO 02 · CULTURA VIVA</span>
-                  <h3>Niveles de cortesía (존댓말 vs. 반말) sin estrés</h3>
-                  <p>18 min · Cuándo usar cada registro al viajar, hacer amigos o trabajar en Corea.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
-
-              <a href="resource/podcast.html" class="res-item-card">
-                <div class="res-item-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="res-item-body">
-                  <span class="res-item-tag">EPISODIO 03 · MENTE HISPANA</span>
-                  <h3>Ventajas secretas de un hispanohablante en el coreano</h3>
-                  <p>16 min · Similitudes fonéticas y expresivas que el inglés jamás te permite ver.</p>
-                </div>
-                <span class="res-item-action" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </a>
+          <!-- 우측: 등록순 정렬 드롭다운 -->
+          <div class="res-filter-sort">
+            <div class="res-dropdown res-dropdown-right" data-filter-group="sort">
+              <button type="button" class="res-filter-trigger res-sort-trigger" id="res-trigger-sort"
+                aria-haspopup="menu" aria-expanded="false" aria-controls="res-menu-sort">
+                <svg class="res-sort-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16" />
+                </svg>
+                <span class="res-trigger-text" data-default-label="Más recientes">Más recientes</span>
+                <svg class="res-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="res-submenu res-submenu-right" id="res-menu-sort" role="menu"
+                aria-labelledby="res-trigger-sort" hidden>
+                <button type="button" class="res-submenu-opt is-selected" role="menuitemradio" aria-checked="true"
+                  data-value="newest" data-chip-label="Más recientes">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Más recientes</strong>
+                    <small>Últimos publicados</small>
+                  </span>
+                </button>
+                <button type="button" class="res-submenu-opt" role="menuitemradio" aria-checked="false"
+                  data-value="oldest" data-chip-label="Más antiguos">
+                  <span class="res-opt-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="res-opt-copy">
+                    <strong>Más antiguos</strong>
+                    <small>Desde el inicio</small>
+                  </span>
+                </button>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- 결과 건수 & 활성 필터 해제 칩 상태 줄 -->
+        <div class="res-filter-status">
+          <p class="res-result-count" id="res-result-count" aria-live="polite">
+            Mostrando <strong>1</strong> recurso
+          </p>
+          <div class="res-active-chips" id="res-active-chips" hidden></div>
+        </div>
+
+        <!-- =====================================================================
+             1열 1아이템 통합 리소스 피드 (#res-feed)
+             💡 새 리소스 추가 방법:
+             아래 <article class="res-card-wrap"> 블록 하나를 복사하여 붙여넣고
+             data-level(topik-1-2 | topik-3-4 | topik-5-6), data-type(vocabulario | pdf | audio | guia),
+             data-date(YYYY-MM-DD)만 수정하면 JS 변경 없이 즉시 필터·정렬에 반영됩니다.
+             ===================================================================== -->
+        <div class="res-feed" id="res-feed">
+
+          <!-- [01] Vocabulario · TOPIK 1–2 · 2026-12-08 -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="vocabulario" data-date="2026-12-08">
+            <a href="resource/topik1.html" class="res-card res-item-card" data-type="vocabulario">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
+                  <span class="res-badge res-badge-type">Vocabulario</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <time class="res-card-date" datetime="2026-12-08">08 dic 2026</time>
+                </div>
+                <h3>TOPIK 1-2 Vocabulario</h3>
+                <p>Recopilación completa de vocabulario esencial para TOPIK 1–2.</p>
+              </div>
+              <span class="res-card-action" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
           </article>
 
         </div>
+
+        <!-- 검색/필터 결과 0건일 때 표시되는 Empty State -->
+        <div class="res-empty-state" id="res-empty" hidden>
+          <div class="res-empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <h3>Próximamente</h3>
+          <p>Aún no encontramos recursos para esta combinación de filtros.</p>
+          <button type="button" class="b p res-empty-reset" id="res-empty-reset">
+            <span>Restablecer filtros</span>
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -408,6 +378,7 @@
     </div>
   </footer>
 
+  <script src="js/resource.js"></script>
   <script src="js/nav.js"></script>
 </body>
 
