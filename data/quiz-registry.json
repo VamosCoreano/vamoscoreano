@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "decks": [
+    {
+      "id": "topik1",
+      "title": "TOPIK I · Vocabulario 1500",
+      "subtitle": "Las 1.500 palabras esenciales para niveles 1 y 2 (A1–A2), organizadas en 12 módulos temáticos.",
+      "badge": "TOPIK 1–2",
+      "accent": "blue",
+      "dataUrl": "../data/topik1-vocab.json",
+      "fallbackScript": "../data/topik1-vocab.js",
+      "fallbackGlobal": "TOPIK1_VOCAB_DB",
+      "moduleLabel": "Módulo",
+      "wordCount": 1500,
+      "moduleCount": 12,
+      "status": "active",
+      "supportedModes": ["mixed", "mc", "tf", "match", "flashcard"]
+    }
+  ]
+}

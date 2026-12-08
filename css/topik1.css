@@ -136,7 +136,7 @@
   border-radius: 24px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
   transition:
     transform 0.35s var(--ez-out),
     border-color 0.3s var(--ez-out),
@@ -431,7 +431,7 @@
   font-family: var(--font-body);
   font-size: var(--fs-micro);
   font-weight: 700;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s var(--ez-out), transform 0.25s var(--ez-out);
@@ -470,28 +470,6 @@
     padding-bottom: var(--s6);
   }
 
-  .t1-action-card {
-    min-height: 152px;
-    padding: var(--s3);
-    border-radius: 20px;
-  }
-
-  .t1-faq-section {
-    padding-top: var(--s5);
-  }
-
-  .t1-faq-trigger {
-    font-size: var(--fs-body);
-    padding: var(--s2) var(--s3);
-  }
-
-  .t1-faq-answer {
-    padding: var(--s2) var(--s3) var(--s3);
-  }
-}
-
-@media (max-width: 520px) {
-  /* 소형 스마트폰: 스페인어 줄바꿈 깨짐 방지를 위해 여유 있는 1열 가로 카드 형태 전환 */
   .t1-action-grid {
     grid-template-columns: 1fr;
     gap: var(--s2);
@@ -504,6 +482,7 @@
     align-items: center;
     gap: var(--s2);
     padding: var(--s2) var(--s3);
+    border-radius: 20px;
   }
 
   .t1-action-head {
@@ -524,5 +503,18 @@
 
   .t1-action-arrow {
     order: 3;
+  }
+
+  .t1-faq-section {
+    padding-top: var(--s5);
+  }
+
+  .t1-faq-trigger {
+    font-size: var(--fs-body);
+    padding: var(--s2) var(--s3);
+  }
+
+  .t1-faq-answer {
+    padding: var(--s2) var(--s3) var(--s3);
   }
 }

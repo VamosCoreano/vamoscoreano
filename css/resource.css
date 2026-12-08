@@ -72,8 +72,8 @@
   -webkit-backdrop-filter: saturate(180%) blur(16px);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    0 18px 40px -22px rgba(15, 23, 42, 0.14),
-    0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    0 18px 40px -22px color-mix(in srgb, var(--shadow-ink) 14%, transparent),
+    0 2px 6px -1px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
   overflow: visible;
 }
 
@@ -195,8 +195,8 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    0 24px 48px -16px rgba(15, 23, 42, 0.2),
-    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    0 24px 48px -16px color-mix(in srgb, var(--shadow-ink) 20%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--shadow-ink) 8%, transparent);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -412,7 +412,7 @@
   border-radius: 24px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 30px -22px color-mix(in srgb, var(--shadow-ink) 10%, transparent);
   transition:
     transform 0.35s var(--ez-out),
     border-color 0.3s var(--ez-out),
@@ -655,7 +655,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 28px 60px -22px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 28px 60px -22px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
 }
 
 .res-trampolin-card::before {
@@ -753,26 +753,11 @@
   }
 
   .res-card.res-item-card {
+    grid-template-columns: auto 1fr;
+    align-items: flex-start;
     padding: var(--s3);
     gap: var(--s2);
     border-radius: 20px;
-  }
-
-  .res-trampolin-card {
-    padding: var(--s6) var(--s3);
-    border-radius: 24px;
-  }
-
-  .res-trampolin-btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 520px) {
-  .res-card.res-item-card {
-    grid-template-columns: auto 1fr;
-    align-items: flex-start;
   }
 
   .res-card-icon {
@@ -784,6 +769,16 @@
 
   .res-card-action {
     display: none;
+  }
+
+  .res-trampolin-card {
+    padding: var(--s6) var(--s3);
+    border-radius: 24px;
+  }
+
+  .res-trampolin-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1076,7 +1071,7 @@
   border-radius: 24px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 14px 34px -20px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 34px -20px color-mix(in srgb, var(--shadow-ink) 8%, transparent);
   transition:
     transform 0.35s var(--ez-out),
     border-color 0.3s var(--ez-out),
@@ -1086,7 +1081,7 @@
 .pod-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
-  box-shadow: 0 22px 44px -20px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--shadow-ink) 14%, transparent);
 }
 
 /* 좌측: 1:1 정사각형 앨범/에피소드 커버 슬롯 */
@@ -1098,7 +1093,7 @@
   overflow: hidden;
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
   flex: none;
 }
 

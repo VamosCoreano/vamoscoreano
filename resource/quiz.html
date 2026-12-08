@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Quiz interactivo y tarjetas de memoria en coreano de Vamos Coreano: practica vocabulario, lectura rápida, pares y flashcards sin registro, 100% para hispanohablantes.">
+  <title>Quiz y Memoria | Vamos Coreano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../css/token.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/resource.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+</head>
+
+<body class="res-no-subnav">
+  <div id="bar"></div>
+  <div class="bg" aria-hidden="true">
+    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
+    <i class="orb"
+      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
+    <i class="orb"
+      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+  </div>
+
+  <header>
+    <div class="w">
+      <a class="logo" href="../index.html"><b class="kr">한</b>Vamos Coreano</a>
+      <nav aria-label="Principal">
+        <a href="../about.html">Nosotros</a>
+        <a href="../class.html">Cursos</a>
+        <a href="../resource.html" class="on" aria-current="page">Recursos</a>
+        <a href="../contact.html">Contacto</a>
+        <a href="../join.html" class="nav-cta-pill">Únete</a>
+      </nav>
+      <button id="th" aria-label="Cambiar tema claro u oscuro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="qz-main">
+    <div class="w qz-wrap">
+
+      <!-- =====================================================================
+           [SCREEN 1] 글로벌 퀴즈 테마(덱) 선택
+           ===================================================================== -->
+      <section id="qz-screen-decks" class="qz-screen" aria-labelledby="qz-decks-title">
+        <div class="qz-top-bar">
+          <a href="../resource.html" class="qz-back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Volver a Recursos</span>
+          </a>
+          <span class="qz-pill-badge">Sin registro · Práctica libre</span>
+        </div>
+
+        <div class="qz-head">
+          <h1 id="qz-decks-title" class="qz-title">Elige un tema de quiz</h1>
+          <p class="qz-lead">
+            Selecciona una colección para entrenar vocabulario, lectura rápida, pares y tarjetas de memoria en coreano.
+          </p>
+        </div>
+
+        <div id="qz-deck-grid" class="qz-deck-grid" aria-live="polite">
+          <!-- data/quiz-registry.json 기반 자동 렌더링 -->
+        </div>
+
+        <div id="qz-load-error" class="qz-alert" role="alert" hidden></div>
+      </section>
+
+      <!-- =====================================================================
+           [SCREEN 2] 모듈(Todos / Módulo 1~N) & 모드·문제 수 설정
+           ===================================================================== -->
+      <section id="qz-screen-setup" class="qz-screen" aria-labelledby="qz-setup-title" hidden>
+        <div class="qz-top-bar">
+          <button type="button" id="qz-btn-back-decks" class="qz-back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Cambiar tema</span>
+          </button>
+          <span id="qz-setup-deck-badge" class="qz-pill-badge">TOPIK 1–2</span>
+        </div>
+
+        <div class="qz-head">
+          <h1 id="qz-setup-title" class="qz-title">TOPIK I · Vocabulario 1500</h1>
+          <p id="qz-setup-subtitle" class="qz-lead">
+            Elige el alcance del módulo y el formato de práctica.
+          </p>
+        </div>
+
+        <!-- [2-1] 서브 모듈 선택 (Todos + Módulo 1..N) -->
+        <div class="qz-setup-block">
+          <div class="qz-block-head">
+            <h2 class="qz-block-title">1. Elige el módulo</h2>
+            <span id="qz-module-selection-hint" class="qz-block-meta">1.500 palabras disponibles</span>
+          </div>
+          <div id="qz-module-grid" class="qz-module-grid" role="radiogroup" aria-label="Seleccionar módulo">
+            <!-- JS 자동 렌더링 -->
+          </div>
+        </div>
+
+        <!-- [2-2] 모드 선택 -->
+        <div class="qz-setup-block">
+          <div class="qz-block-head">
+            <h2 class="qz-block-title">2. Elige el modo de práctica</h2>
+            <span id="qz-mode-desc" class="qz-block-meta">3 tipos de ejercicios repartidos en partes iguales</span>
+          </div>
+          <div id="qz-mode-grid" class="qz-mode-grid" role="radiogroup" aria-label="Seleccionar modo de práctica">
+            <!-- JS 자동 렌더링 -->
+          </div>
+        </div>
+
+        <!-- [2-3] 라운드 분량 선택 + 시작 CTA -->
+        <div class="qz-setup-footer">
+          <div class="qz-length-group">
+            <span id="qz-length-label" class="qz-length-label">Preguntas por ronda</span>
+            <div id="qz-length-pills" class="qz-length-pills" role="radiogroup" aria-labelledby="qz-length-label">
+              <!-- JS 자동 렌더링 (6 / 12 / 18 또는 Flashcard 15 / 25 / 40) -->
+            </div>
+          </div>
+
+          <button type="button" id="qz-btn-start" class="b p qz-start-btn">
+            <span>Empieza a practicar</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           [SCREEN 3] 집중 퀴즈 / 플래시카드 아레나
+           ===================================================================== -->
+      <section id="qz-screen-arena" class="qz-screen" aria-label="Arena de práctica" hidden>
+        <div class="qz-arena-hud">
+          <button type="button" id="qz-btn-exit" class="qz-icon-btn" aria-label="Salir al selector de módulos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+
+          <div class="qz-progress-wrap">
+            <div class="qz-progress-meta">
+              <span id="qz-hud-scope" class="qz-hud-scope">Todos</span>
+              <span id="qz-hud-counter" class="qz-hud-counter">1 / 12</span>
+            </div>
+            <div class="qz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+              id="qz-progress-bar">
+              <div class="qz-progress-fill" id="qz-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="qz-streak-badge" class="qz-streak-badge" aria-live="polite" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span id="qz-streak-value">0</span>
+          </div>
+        </div>
+
+        <!-- 재도전 단계 배너 (세션 끝부분 틀린 문제 복습 시에만 표시) -->
+        <div id="qz-retry-banner" class="qz-retry-banner" hidden>
+          <span>Repaso final de esta ronda · Corrige lo que fallaste</span>
+        </div>
+
+        <!-- 중앙 문제 스테이지 -->
+        <div id="qz-stage" class="qz-stage" aria-live="polite">
+          <!-- 패턴별 인터랙티브 카드가 여기에 마운트됨 -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           [SCREEN 4] 세션 결과 요약 (Stateless — 저장 없이 이번 판 결과만 표시)
+           ===================================================================== -->
+      <section id="qz-screen-summary" class="qz-screen" aria-labelledby="qz-summary-title" hidden>
+        <div class="qz-summary-card">
+          <span id="qz-summary-kicker" class="qz-pill-badge">Ronda completada</span>
+          <h1 id="qz-summary-title" class="qz-summary-title">¡Excelente trabajo!</h1>
+          <p id="qz-summary-sub" class="qz-summary-sub"></p>
+
+          <div class="qz-stats-grid" id="qz-stats-grid">
+            <!-- 정답률 / 정답 수 / 최고 콤보 -->
+          </div>
+
+          <!-- 이번 라운드에서 틀렸던 항목만 가볍게 정리 (저장 X) -->
+          <div id="qz-mistakes-wrap" class="qz-mistakes-wrap" hidden>
+            <h2 class="qz-mistakes-title">Palabras para repasar de esta ronda</h2>
+            <div id="qz-mistakes-list" class="qz-mistakes-list"></div>
+          </div>
+
+          <div class="qz-summary-actions">
+            <button type="button" id="qz-btn-retry-mistakes" class="b p qz-action-btn" hidden>
+              <span>Repite los errores</span>
+            </button>
+            <button type="button" id="qz-btn-play-again" class="b p qz-action-btn">
+              <span>Empieza otra ronda</span>
+            </button>
+            <button type="button" id="qz-btn-change-module" class="b s qz-action-btn">
+              <span>Cambia de módulo</span>
+            </button>
+            <button type="button" id="qz-btn-change-deck" class="b s qz-action-btn">
+              <span>Cambia de tema</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 하단 고정 플로팅 피드백 독 (transform 조상 밖 배치 -> 모든 뷰포트에서 잘림 0%) -->
+    <div id="qz-feedback" class="qz-feedback" role="status" aria-live="polite" hidden>
+      <div class="qz-feedback-copy">
+        <div class="qz-feedback-head">
+          <span id="qz-feedback-icon" class="qz-feedback-icon" aria-hidden="true"></span>
+          <strong id="qz-feedback-title">¡Correcto!</strong>
+        </div>
+        <p id="qz-feedback-detail" class="qz-feedback-detail"></p>
+        <p id="qz-feedback-example" class="qz-feedback-example" hidden></p>
+      </div>
+      <button type="button" id="qz-btn-next" class="b p qz-next-btn">
+        <span>Continúa</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p>© 2026 Vamos Coreano. Todos los derechos reservados.<br>
+        Diseñado para el mundo hispanohablante.</p>
+    </div>
+  </footer>
+
+  <script src="../js/resource.js"></script>
+  <script src="../js/quiz-engine.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+
+</html>

@@ -191,7 +191,7 @@
   overflow: hidden;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 28px 60px -20px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 28px 60px -20px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
 }
 
 .ph .arch img {
@@ -354,7 +354,7 @@
   /* [수정] --blue-main -> --accent-primary, --co -> --accent-secondary */
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 24px 48px -18px color-mix(in srgb, var(--shadow-ink) 18%, transparent);
   display: grid;
   place-items: center;
   /* [수정] --ez -> --ez-out */

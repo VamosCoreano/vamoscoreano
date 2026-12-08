@@ -77,6 +77,7 @@
   /* Borders & Dividers */
   --border-subtle:    var(--p-slate-200);
   --border-strong:    var(--p-slate-400);
+  --shadow-ink:       var(--p-slate-900);
 
   /* Interactive & Accent Roles */
   --accent-primary:   var(--p-blue-600);
@@ -118,6 +119,7 @@
 
       --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
       --border-strong:    var(--p-slate-600);
+      --shadow-ink:       var(--p-navy-950);
 
       --accent-primary:   var(--p-blue-400);
       --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
@@ -146,6 +148,7 @@
 
     --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
     --border-strong:    var(--p-slate-600);
+    --shadow-ink:       var(--p-navy-950);
 
     --accent-primary:   var(--p-blue-400);
     --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
@@ -175,6 +178,7 @@
 
   --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
   --border-strong:    var(--p-slate-600);
+  --shadow-ink:       var(--p-navy-950);
 
   --accent-primary:   var(--p-blue-400);
   --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
