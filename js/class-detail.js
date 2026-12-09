@@ -17,9 +17,9 @@
         ["국적 말하기 / 한글 2", "Hablar de la nacionalidad · Hangul 2", "S이에요/예요", "Consonantes ㄱ ㄷ ㅂ ㅅ ㅈ ㅎ~Vocales ㅐ ㅔ ㅚ ㅟ~Hablar de la nacionalidad", "저는 콜롬비아 사람이에요=Soy colombiano/a;저는 멕시코 사람이에요=Soy mexicano/a", 1],
         ["직업 말하기 / 한글 3", "Hablar de las profesiones · Hangul 3", "S이에요/예요", "Consonantes ㅋ ㅌ ㅍ ㅊ~Vocales ㅑ ㅕ ㅛ ㅠ ㅒ ㅖ~Concepto de consonante final (Batchim)~Hablar de las profesiones", "저는 학생이에요=Soy estudiante;저는 가수예요=Soy cantante", 1],
         ["사물 묻고 답하기 / 한글 4", "Preguntar y responder sobre objetos · Hangul 4", "S은/는 S이에요/예요", "Consonantes ㄲ ㄸ ㅃ ㅆ ㅉ~Vocales ㅘ ㅝ ㅙ ㅞ ㅢ~Preguntar por objetos", "이것은 뭐예요?=¿Qué es esto?;이것은 커피예요=Esto es café", 1],
-        ["부정 표현하기 1", "Expresar negación 1", "S은/는 S이/가 아니에요", "Repaso de Hangul~Ser (이에요/예요) vs. no ser (아니에요)", "저는 멕시코 사람이 아니에요=No soy mexicano/a;후안은 가수가 아니에요=Juan no cantante", 1],
+        ["부정 표현하기 1", "Expresar negación 1", "S은/는 S이/가 아니에요", "Repaso de Hangul~Ser (이에요/예요) vs. no ser (아니에요)", "저는 멕시코 사람이 아니에요=No soy mexicano/a;후안은 가수가 아니에요=Juan no es cantante", 1],
         ["일상생활 동작 말하기", "Hablar de acciones cotidianas", "V + -아요/-어요/-해요", "Repaso de Hangul~Conjugación básica del presente~Concepto de raíz verbal", "밥을 먹어요=Como;커피를 마셔요=Bebo café", 2],
-        ["문장 넓히기 (목적어)", "Ampliar oraciones: acción y objeto", "", "", "", 2],
+        ["문장 넓히기 (목적어)", "Ampliar oraciones: Acción y objeto", "S+O+V · P: -을/를", "Reconocer el orden de la estructura de la oración~Aprender el concepto de partícula", "저는 사과를 먹어요=Yo como una manzana;저는 음악을 들어요=Yo escucho música", 2],
         ["부정 표현하기 2", "Expresar negación 2", "S은/는 S을/를 안 V", "Repaso de Hangul~Uso de la negación básica~Negación “안” con verbos~Concepto de partícula", "저는 밥을 안 먹어요=Yo no como;저는 커피를 안 마셔요=Yo no tomo café", 2],
         ["위치와 존재 말하기", "Expresar ubicación y existencia", "S이/가 S에 있어요/없어요", "Ubicación y existencia~Partícula de lugar -에", "우산이 있어요=Hay un paraguas;우산이 방에 있어요=Hay un paraguas en la habitación", 2],
         ["장소와 행동 말하기", "Hablar de acciones en un lugar", "-에/-에서", "Partículas de lugar: -에 vs. -에서~Sustantivos de ubicación", "어디에서 공부해요?=¿Dónde estudia?;집에서 한국어를 공부해요=Estudio coreano en casa", 2],
@@ -87,12 +87,12 @@
 
       const ex = x
         ? x
-            .split(";")
-            .map((p) => {
-              const [a, b] = p.split("=");
-              return `<div class="xx">${a}<small>${b}</small></div>`;
-            })
-            .join("")
+          .split(";")
+          .map((p) => {
+            const [a, b] = p.split("=");
+            return `<div class="xx">${a}<small>${b}</small></div>`;
+          })
+          .join("")
         : "";
 
       el.innerHTML = `

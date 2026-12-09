@@ -51,4 +51,36 @@
       });
     });
   }
+
+  /* Final CTA — Floating "En desarrollo" toast */
+  const ctaBtn = document.getElementById("join-cta-btn");
+  const devToast = document.getElementById("join-dev-toast");
+  if (ctaBtn && devToast) {
+    let hideTimer = null;
+    let closeTimer = null;
+
+    const dismissToast = () => {
+      clearTimeout(hideTimer);
+      clearTimeout(closeTimer);
+      devToast.classList.remove("is-visible");
+      closeTimer = setTimeout(() => {
+        devToast.hidden = true;
+      }, 260);
+    };
+
+    const showToast = () => {
+      clearTimeout(hideTimer);
+      clearTimeout(closeTimer);
+      devToast.hidden = false;
+      void devToast.offsetWidth;
+      devToast.classList.add("is-visible");
+      hideTimer = setTimeout(dismissToast, 3400);
+    };
+
+    ctaBtn.addEventListener("click", showToast);
+    devToast.addEventListener("click", dismissToast);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !devToast.hidden) dismissToast();
+    });
+  }
 })();

@@ -22,6 +22,22 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://vamoscoreano.link/join.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vamos Coreano">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://vamoscoreano.link/join.html">
+  <meta property="og:title" content="Únete a la Tripulación VIP | Vamos Coreano">
+  <meta property="og:description" content="No estudies coreano. Vívelo. Entrena cada día con nuestro sistema definitivo: comunidad Discord VIP + Segundo Cerebro en Obsidian.">
+  <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-dark-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Únete a la Tripulación VIP | Vamos Coreano">
+  <meta name="twitter:description" content="No estudies coreano. Vívelo. Entrena cada día con nuestro sistema definitivo: comunidad Discord VIP + Segundo Cerebro en Obsidian.">
+  <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-dark-1200x630.png">
 </head>
 
 <body class="join-page">
@@ -258,12 +274,12 @@
       <div class="w final-box">
         <h2 class="rv" style="--d:1">El vuelo está a punto de despegar.<br>¿Subes?</h2>
         <div class="rv" style="--d:2">
-          <a href="#" class="b p btn-huge btn-pulse">
+          <button type="button" id="join-cta-btn" class="b p btn-huge btn-pulse">
             <span>Unirme a la Tripulación Ahora</span>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
-          </a>
+          </button>
         </div>
         <p class="guarantee rv" style="--d:3">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -279,6 +295,18 @@
         Diseñado para el mundo hispanohablante.</p>
     </div>
   </footer>
+
+  <div id="join-dev-toast" class="join-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <svg class="join-toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div class="join-toast-copy">
+      <strong>En desarrollo</strong>
+      <span>Muy pronto podrás unirte a la tripulación VIP.</span>
+    </div>
+  </div>
 
   <script src="js/nav.js"></script>
   <script src="js/join.js"></script>

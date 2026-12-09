@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /imshi/
+Disallow: /scripts/
+Disallow: /docs/
+
+Sitemap: https://vamoscoreano.link/sitemap.xml
