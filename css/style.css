@@ -128,30 +128,46 @@ header .w {
 }
 
 .logo {
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
+  font-family: var(--font-head);
+  font-size: var(--fs-sub);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.036em;
   line-height: 1;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
+  display: inline-flex;
+  align-items: baseline;
   margin-right: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.logo b {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+.logo-vamos {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.logo-coreano {
+  font-weight: 480;
+  color: var(--text-secondary);
+  margin-left: 0.04em;
+}
+
+.logo-dot {
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  border-radius: 50%;
   background: var(--accent-primary);
-  color: var(--text-on-accent);
-  font: 800 var(--fs-body)/1 var(--font-body);
-  transition: transform .5s var(--ez-out);
+  margin-left: 0.08em;
+  transform: translateY(0.01em);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1),
+    background var(--dur-base) var(--ez-out);
 }
 
-.logo:hover b {
-  transform: rotate(-12deg) scale(1.1);
+.logo:hover .logo-dot {
+  background: var(--accent-secondary);
+  transform: translateY(0.01em) scale(1.24);
 }
 
 nav {
@@ -171,6 +187,7 @@ nav a {
   font-size: var(--fs-body);
   line-height: 1.25;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: background var(--dur-base) var(--ez-out), color var(--dur-base) var(--ez-out);
 }
 
@@ -216,6 +233,26 @@ nav a.nav-cta-pill.on {
 .join-page #th {
   visibility: hidden;
   pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  header .w {
+    gap: var(--s2);
+    padding: 0 var(--s2);
+  }
+
+  nav {
+    gap: var(--s1);
+  }
+
+  nav a {
+    padding: var(--s1);
+    font-size: var(--fs-micro);
+  }
+
+  nav a.nav-cta-pill {
+    padding: var(--s1) var(--s2);
+  }
 }
 
 @media (max-width: 760px) {

@@ -1,0 +1,369 @@
+/* ==========================================================================
+   css/practica.css — Estilos dedicados para practica.html
+   100% fiel a css/token.css: cero colores hex/rgba hardcodeados, cero --p-*,
+   sistema 8pt (--s1..--s14), tipografía 2 fuentes y 2 breakpoints (960/760).
+   ========================================================================== */
+
+/* ---------- [Sección 1] Hero Cinético (One Action, One Screen) ---------- */
+.pr-hero {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--s6) 0;
+  position: relative;
+}
+
+.pr-hero .w {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+}
+
+/* Título Cinético "Práctica" — Giro 3D + leve suspensión aérea + impacto negativo sutil */
+.pr-stage {
+  perspective: 900px;
+  padding: var(--s1) 0;
+}
+
+.pr-kinetic-title {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: clamp(var(--fs-hero), 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0;
+  transform-origin: 50% 56%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  animation: prBarrelIn 1.32s linear both;
+}
+
+@keyframes prBarrelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) rotateX(-720deg) scale(0.86);
+    animation-timing-function: cubic-bezier(0.12, 0.92, 0.25, 1);
+  }
+  26% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 1;
+    transform: translateY(-20px) rotateX(-12deg) scale(1.07);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  73% {
+    opacity: 1;
+    transform: translateY(-23px) rotateX(4deg) scale(1.09);
+    animation-timing-function: cubic-bezier(0.68, 0, 0.95, 0.35);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(5px) rotateX(-5deg) scale(0.945, 0.92);
+    animation-timing-function: cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.pr-hero-lead {
+  font-size: clamp(var(--fs-sub), 2.2vw, var(--fs-title));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  max-width: 34ch;
+  margin: 0 auto;
+  animation: prFadeUp 0.65s 1.08s var(--ez-out) both;
+}
+
+.pr-hero-lead strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+@keyframes prFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- [Sección 2] Catálogo de Módulos Interactivos ---------- */
+.pr-modules-section {
+  padding: var(--s6) 0 var(--s14);
+}
+
+.pr-modules-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.pr-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s5);
+}
+
+.pr-section-kicker {
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.pr-section-head h2 {
+  font-size: clamp(var(--fs-title), 4vw, var(--fs-hero));
+  margin: 0;
+  max-width: none;
+}
+
+.pr-section-head p {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pr-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+/* Base de tarjeta modular */
+.pr-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 300px;
+  padding: var(--s4);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
+}
+
+/* Tarjeta Activa: Quiz y Memoria */
+.pr-card-live {
+  cursor: pointer;
+  transition:
+    transform var(--dur-base) var(--ez-out),
+    border-color var(--dur-base) var(--ez-out),
+    box-shadow var(--dur-base) var(--ez-out);
+}
+
+.pr-card-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--accent-primary) 13%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ez-out);
+}
+
+.pr-card-live:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle));
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--accent-primary) 26%, transparent);
+}
+
+.pr-card-live:hover::after {
+  opacity: 1;
+}
+
+.pr-card-watermark {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  font-family: var(--font-body);
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-primary);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  transition: transform var(--dur-base) var(--ez-out), opacity var(--dur-base) var(--ez-out);
+}
+
+.pr-card-live:hover .pr-card-watermark {
+  transform: rotate(-6deg) scale(1.06);
+  opacity: 0.14;
+}
+
+.pr-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.pr-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-tint-primary);
+  color: var(--accent-primary);
+  flex: none;
+  transition: transform var(--dur-base) var(--ez-out);
+}
+
+.pr-card-live:hover .pr-card-icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.pr-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.pr-card-body h3 {
+  font-size: var(--fs-title);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pr-card-body p {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pr-card-body .pr-mode-list {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  opacity: 0.82;
+}
+
+.pr-card-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pr-card-meta {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pr-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--accent-primary);
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ez-out);
+}
+
+.pr-card-cta svg {
+  transition: transform var(--dur-base) var(--ez-out);
+}
+
+.pr-card-live:hover .pr-card-cta {
+  color: var(--accent-secondary);
+}
+
+.pr-card-live:hover .pr-card-cta svg {
+  transform: translateX(4px);
+}
+
+/* Tarjeta Placeholder: Próximamente (no interactiva, muestra escalabilidad) */
+.pr-card-soon {
+  background: color-mix(in srgb, var(--bg-surface) 60%, var(--bg-canvas));
+  border: 1.5px dashed var(--border-strong);
+  box-shadow: none;
+}
+
+.pr-card-soon .pr-card-icon {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.pr-card-soon .pr-card-body h3 {
+  color: var(--text-secondary);
+}
+
+/* ---------- Breakpoints oficiales (960px y 760px únicamente) ---------- */
+@media (max-width: 960px) {
+  .pr-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .pr-hero {
+    min-height: 86svh;
+    padding: var(--s8) 0 var(--s6);
+  }
+
+  .pr-kinetic-title {
+    font-size: clamp(var(--fs-hero), 16vw, var(--fs-hero-impact));
+  }
+
+  .pr-modules-section {
+    padding: var(--s4) 0 var(--s11);
+  }
+
+  .pr-card {
+    padding: var(--s3);
+    gap: var(--s3);
+  }
+
+  .pr-card-foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-kinetic-title,
+  .pr-hero-lead {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

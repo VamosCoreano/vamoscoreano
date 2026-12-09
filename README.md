@@ -38,7 +38,7 @@ Define 6 tamaños exactos
   body: 1rem
   micro: 0.875rem
 ### 6.  Reutilización de Componentes
-Nunca inventes un diseño nuevo para cada página. Crea un "kit básico" (botón principal, tarjeta de curso) en css y úsalo como piezas de Lego.(como coreano jaja)
+Nunca inventes un diseño nuevo para cada página. Crea un "kit básico" (botón principal, tarjeta de curso) en css y úsalo como piezas de Lego.
 ### 7. Tono y Voz
 Todos los mandatos deben dirigirse de "tú". Los botones siempre deben comenzar con un verbo de acción directa. Y siempre no soy yo. SOMOS NOSOTROS.
 E.j.:
@@ -53,8 +53,8 @@ Navegación Móvil: Se utiliza una cápsula flotante al estilo Stripe + una hoja
 Política de Modo Oscuro: El interruptor (toggle) de modo oscuro/claro solo se habilita en la versión de escritorio (>760px). En dispositivos móviles, se impone el Modo Claro
 ### 10. Sistema de Puntos de Quiebre (Breakpoints)
 Para mantener una consistencia visual impecable y un código limpio, utilizaremos estrictamente solo 2 puntos de quiebre (breakpoints) en todo el proyecto:
-   1. `960px` (Tablet y Tarjetas Complejas):
-  El punto donde las tarjetas Bento, los componentes de doble núcleo 3D y las estructuras de múltiples columnas se reorganizan a una sola columna para evitar la saturación visual en tablets y pantallas medianas.
+   1. `960px` (Tablet, GNB y Tarjetas Complejas):
+  Compacta el espaciado del GNB (6 elementos) y reorganiza las tarjetas Bento, componentes 3D y múltiples columnas a una sola columna en tablets y pantallas medianas.
    2. `760px` (Móvil Oficial):*
   El estándar global de navegación. Oculta la barra de navegación de escritorio (GNB), activa el menú flotante de pantalla completa estilo Stripe (hamburguesa) y fija de forma estricta el Modo Claro (Light Mode) en dispositivos móviles.
 
@@ -78,19 +78,17 @@ Un idioma. Un objetivo. 100% para hispanohablantes.
 ### 0. Principio
 Si necesitas hacer un cambio en la página web, modifica este mapa primero. 
 ### 1. Menú Principal (GNB):
-Exactamente 5 elementos El orden no es aleatorio.
- NOSOTROS -> CURSOS ➔ RECURSOS ➔ CONTACTO ➔ [ ÚNETE ]
-* NOSOTROS: Autoridad 
+Exactamente 6 elementos. El orden no es aleatorio.
+ NOSOTROS ➔ CURSOS ➔ RECURSOS ➔ PRÁCTICA ➔ CONTACTO ➔ [ ÚNETE ]
+* NOSOTROS: Autoridad
 * CURSOS: El producto principal
-* RECURSOS: Materiales
+* RECURSOS: Materiales descargables y guías
+* PRÁCTICA: Laboratorio interactivo sin registro (Hangul, quizzes y ejercicios)
 * CONTACTO: Contacto
 * [ ÚNETE ]: El destino final (Botón CTA con color de acento, destacado a la derecha).
-### 2. Número de archivos HTML: 9 (Estructura Gateway)
-   5 páginas principales
-      index.html, about.html, class.html, contact.html, join.html
-resource.html actúa como un 'Hub (Gateway)' que dirige hacia las subcategorías.
-   3 páginas de recursos detallados
-      pdf-resource.html, guia-resource.html, podcast-resource.html
+### 2. Estructura de archivos HTML (Gateway)
+* 7 páginas raíz: `index.html`, `about.html`, `class.html`, `resource.html`, `practica.html`, `contact.html`, `join.html`
+* Subpáginas por categoría: `class/` (`despegue.html`), `resource/` (`topik1.html`, etc.) y `practica/` (`quiz.html` y futuros módulos).
 
 ## Instrucciones para index.html
 ### 1. ¿Qué es este archivo?
@@ -178,6 +176,10 @@ Copy (Sugerencia):
       * Objetivo: Si el usuario ya descargó un PDF o escuchó un podcast, está listo para el siguiente nivel.
       *       * Copy: "¿Te gustó el material gratuito? Imagina lo que lograrás con nuestra comunidad privada."
       *       * Acción: Botón gigante ➔ [ Únete a la comunidad ] (Dirige a join.html).
+
+## Instrucciones para practica.html
+* Objetivo: Laboratorio interactivo 100% en español para practicar coreano al instante, sin registro ni login (stateless).
+* Estructura base: `[Sección 1]` Hero breve (`#practica-hero`) + `[Sección 2]` Catálogo de módulos interactivos (`#practica-modulos` — Hangul, quizzes y ejercicios por definir).
 
 ## Instrucciones para contact.html (Actualización)
 ### [Sección 1] Hero Section (El Saludo)

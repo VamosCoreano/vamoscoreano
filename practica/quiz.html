@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
     content="Quiz interactivo y tarjetas de memoria en coreano de Vamos Coreano: practica vocabulario, lectura rápida, pares y flashcards sin registro, 100% para hispanohablantes.">
-  <title>Quiz y Memoria | Vamos Coreano</title>
+  <title>Quiz y Memoria | VAMOS COREANO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -15,7 +15,6 @@
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../css/token.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/resource.css">
   <link rel="stylesheet" href="../css/quiz.css">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -26,7 +25,7 @@
   <link rel="manifest" href="../site.webmanifest">
 </head>
 
-<body class="res-no-subnav">
+<body>
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
     <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
@@ -38,11 +37,12 @@
 
   <header>
     <div class="w">
-      <a class="logo" href="../index.html"><b class="kr">한</b>Vamos Coreano</a>
+      <a class="logo" href="../index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
       <nav aria-label="Principal">
         <a href="../about.html">Nosotros</a>
         <a href="../class.html">Cursos</a>
-        <a href="../resource.html" class="on" aria-current="page">Recursos</a>
+        <a href="../resource.html">Recursos</a>
+        <a href="../practica.html" class="on" aria-current="page">Práctica</a>
         <a href="../contact.html">Contacto</a>
         <a href="../join.html" class="nav-cta-pill">Únete</a>
       </nav>
@@ -65,12 +65,12 @@
            ===================================================================== -->
       <section id="qz-screen-decks" class="qz-screen" aria-labelledby="qz-decks-title">
         <div class="qz-top-bar">
-          <a href="../resource.html" class="qz-back-btn">
+          <a href="../practica.html" class="qz-back-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
-            <span>Volver a Recursos</span>
+            <span>Volver a Práctica</span>
           </a>
           <span class="qz-pill-badge">Sin registro · Práctica libre</span>
         </div>
@@ -260,7 +260,6 @@
     </div>
   </footer>
 
-  <script src="../js/resource.js"></script>
   <script src="../js/quiz-engine.js"></script>
   <script src="../js/nav.js"></script>
 </body>

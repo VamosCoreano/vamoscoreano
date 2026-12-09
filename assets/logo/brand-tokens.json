@@ -1,0 +1,103 @@
+{
+  "brand": "Vamos Coreano",
+  "version": "1.0.0",
+  "identitySystem": "D2 Pure Wordmark + V1 Classic Blue VC Symbol",
+  "slogan": "Un idioma. Un objetivo. 100% para hispanohablantes.",
+  "wordmark": {
+    "text": "vamoscoreano.",
+    "parts": [
+      {
+        "text": "vamos",
+        "fontFamily": "Bricolage Grotesque",
+        "fontWeight": 800,
+        "opticalSize": 72,
+        "letterSpacingEm": -0.036,
+        "colorLight": "#0F172A",
+        "colorDark": "#F8FAFC",
+        "cssToken": "--text-primary"
+      },
+      {
+        "text": "coreano",
+        "fontFamily": "Bricolage Grotesque",
+        "fontWeight": 480,
+        "opticalSize": 72,
+        "letterSpacingEm": -0.036,
+        "seamMarginLeftEm": 0.04,
+        "colorLight": "#475569",
+        "colorDark": "#94A3B8",
+        "cssToken": "--text-secondary"
+      }
+    ],
+    "signatureDot": {
+      "shape": "circle",
+      "diameterEm": 0.24,
+      "marginLeftEmWeb": 0.08,
+      "marginLeftEmVector": 0.062,
+      "baselineOvershootEm": 0.01,
+      "colorLight": "#2563EB",
+      "colorDark": "#60A5FA",
+      "cssToken": "--accent-primary",
+      "hoverColor": "#F97316",
+      "hoverCssToken": "--accent-secondary",
+      "hoverScale": 1.24,
+      "hoverTransition": "0.3s cubic-bezier(0.22, 1.4, 0.36, 1)"
+    },
+    "harfBuzzKerningUpem1000": {
+      "v-a": -28,
+      "r-e": -20,
+      "e-a": 3
+    }
+  },
+  "symbolMark": {
+    "name": "V1 Classic Blue VC Squircle",
+    "viewBox": "0 0 64 64",
+    "cornerRadius": 18,
+    "gradient": {
+      "angleDeg": 135,
+      "start": "#3B82F6",
+      "end": "#2563EB"
+    },
+    "strokeColor": "#FFFFFF",
+    "strokeWidth": 5.8
+  },
+  "rules": {
+    "clearspaceUnit": "1x height of lowercase 'o'",
+    "minimumWidthPx": {
+      "wordmark": 120,
+      "lockup": 160,
+      "mark": 16
+    },
+    "minimumWidthMm": {
+      "wordmark": 28,
+      "lockup": 36,
+      "mark": 8
+    }
+  },
+  "assets": {
+    "svg": [
+      "assets/logo/svg/vamoscoreano-wordmark-light.svg",
+      "assets/logo/svg/vamoscoreano-wordmark-dark.svg",
+      "assets/logo/svg/vamoscoreano-wordmark-mono-dark.svg",
+      "assets/logo/svg/vamoscoreano-wordmark-mono-white.svg",
+      "assets/logo/svg/vamoscoreano-lockup-light.svg",
+      "assets/logo/svg/vamoscoreano-lockup-dark.svg",
+      "assets/logo/svg/vamoscoreano-mark-blue.svg",
+      "assets/logo/svg/vamoscoreano-mark-mono-dark.svg",
+      "assets/logo/svg/vamoscoreano-mark-mono-white.svg"
+    ],
+    "png": [
+      "assets/logo/png/vamoscoreano-wordmark-light-1x.png",
+      "assets/logo/png/vamoscoreano-wordmark-light-2x.png",
+      "assets/logo/png/vamoscoreano-wordmark-light-4x.png",
+      "assets/logo/png/vamoscoreano-wordmark-dark-1x.png",
+      "assets/logo/png/vamoscoreano-wordmark-dark-2x.png",
+      "assets/logo/png/vamoscoreano-wordmark-dark-4x.png",
+      "assets/logo/png/vamoscoreano-wordmark-mono-white-4x.png",
+      "assets/logo/png/vamoscoreano-lockup-light-4x.png",
+      "assets/logo/png/vamoscoreano-lockup-dark-4x.png",
+      "assets/logo/png/vamoscoreano-avatar-1024.png",
+      "assets/logo/png/vamoscoreano-og-light-1200x630.png",
+      "assets/logo/png/vamoscoreano-og-dark-1200x630.png"
+    ]
+  }
+}

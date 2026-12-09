@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description"
+    content="Practica coreano de forma interactiva en Vamos Coreano: quizzes, tarjetas de memoria y ejercicios dinámicos 100% para hispanohablantes, sin registro.">
+  <meta name="theme-color" content="#2563EB">
+  <title>Práctica | VAMOS COREANO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/token.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/practica.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body>
+  <div id="bar"></div>
+  <div class="bg" aria-hidden="true">
+    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
+    <i class="orb"
+      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
+    <i class="orb"
+      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+  </div>
+
+  <header>
+    <div class="w">
+      <a class="logo" href="index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span
+          class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Principal">
+        <a href="about.html">Nosotros</a>
+        <a href="class.html">Cursos</a>
+        <a href="resource.html">Recursos</a>
+        <a href="practica.html" class="on" aria-current="page">Práctica</a>
+        <a href="contact.html">Contacto</a>
+        <a href="join.html" class="nav-cta-pill">Únete</a>
+      </nav>
+      <button id="th" aria-label="Cambiar tema claro u oscuro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- [Sección 1] Hero Cinético -->
+    <section id="practica-hero" class="pr-hero" aria-labelledby="practica-title">
+      <div class="w">
+        <div class="pr-stage">
+          <h1 id="practica-title" class="pr-kinetic-title">Práctica</h1>
+        </div>
+
+        <p class="pr-hero-lead">
+          <strong>Toca, falla y domina el coreano.</strong><br> Sin cuentas, a tu ritmo.
+        </p>
+      </div>
+    </section>
+
+    <!-- [Sección 2] Catálogo de Módulos Interactivos -->
+    <section id="practica-modulos" class="pr-modules-section" aria-labelledby="practica-modulos-title">
+      <div class="w pr-modules-wrap">
+        <div class="pr-section-head">
+          <span class="pr-section-kicker">Módulos disponibles</span>
+          <h2 id="practica-modulos-title">Elige cómo entrenar</h2>
+          <p>Herramientas prácticas diseñadas 100% para hispanohablantes. Entra y practica al instante.</p>
+        </div>
+
+        <div class="pr-card-grid">
+          <!-- [01] Quiz y Memoria (Activo) -->
+          <a href="practica/quiz.html" class="pr-card pr-card-live rv" style="--d:1">
+            <span class="pr-card-watermark" aria-hidden="true">퀴즈</span>
+
+            <div class="pr-card-top">
+              <div class="pr-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="pr-card-body">
+              <h3>Quiz y Memoria</h3>
+              <p>
+                Entrena las 1.500 palabras esenciales de TOPIK I con 3 modos dinámicos y tarjetas de memoria en rondas
+                rápidas.
+              </p>
+              <p class="pr-mode-list">Sesión mixta · Elección múltiple · Verdadero o Falso · Empareja 5×5 · Flashcards
+              </p>
+            </div>
+
+            <div class="pr-card-foot">
+              <span class="pr-card-meta">TOPIK 1–2 · 1.500 palabras</span>
+              <span class="pr-card-cta">
+                <span>Empieza el quiz</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- [02] Próximamente (Slot de expansión futura) -->
+          <div class="pr-card pr-card-soon rv" style="--d:2" aria-disabled="true">
+            <div class="pr-card-top">
+              <div class="pr-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="pr-card-body">
+              <h3>Más laboratorios en camino</h3>
+              <p>
+                Aquí sumaremos nuevas prácticas interactivas para construir bloques de Hangul, pronunciación y
+                gramática paso a paso.
+              </p>
+              <p class="pr-mode-list">Hangul interactivo · Pronunciación · Gramática</p>
+            </div>
+
+            <div class="pr-card-foot">
+              <span class="pr-card-meta">Próximamente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p>© 2026 Vamos Coreano. Todos los derechos reservados.<br>
+        Diseñado para el mundo hispanohablante.</p>
+    </div>
+  </footer>
+
+  <script src="js/practica.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+
+</html>

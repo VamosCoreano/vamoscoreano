@@ -116,15 +116,26 @@
       const fallbackLogo = document.createElement("a");
       fallbackLogo.className = "logo";
       fallbackLogo.href = basePrefix + "index.html";
-      fallbackLogo.textContent = "Vamos Coreano";
+      fallbackLogo.setAttribute("aria-label", "Vamos Coreano");
+      const w1 = document.createElement("span");
+      w1.className = "logo-vamos";
+      w1.textContent = "vamos";
+      const w2 = document.createElement("span");
+      w2.className = "logo-coreano";
+      w2.textContent = "coreano";
+      const dot = document.createElement("span");
+      dot.className = "logo-dot";
+      dot.setAttribute("aria-hidden", "true");
+      fallbackLogo.append(w1, w2, dot);
       topBar.appendChild(fallbackLogo);
     }
 
-    // 중앙 메뉴 리스트 (Nosotros, Cursos, Recursos, Contacto)
+    // 중앙 메뉴 리스트 (Nosotros, Cursos, Recursos, Práctica, Contacto)
     const menuItems = [
       { label: "Nosotros", href: "about.html" },
       { label: "Cursos", href: "class.html" },
       { label: "Recursos", href: "resource.html" },
+      { label: "Práctica", href: "practica.html" },
       { label: "Contacto", href: "contact.html" }
     ];
 
