@@ -266,6 +266,65 @@
 
 .story .cd h3 { margin-bottom: 4px; }
 
+@media (max-width: 760px) {
+  .story .ab {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
+
+  .story .ab > div {
+    min-width: 0;
+  }
+
+  .story h2,
+  .story p {
+    max-width: none;
+  }
+
+  .story p {
+    line-height: 1.7;
+  }
+
+  .story .kicker {
+    margin: var(--s3) 0 var(--s1);
+  }
+
+  .story .cards {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--s3);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: var(--s2) calc(var(--s3) * -1) 0;
+    padding: 4px var(--s3) var(--s2);
+  }
+
+  .story .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story .cd,
+  .story .cd.rv,
+  .story .cd.rv:not(.in) {
+    flex: 0 0 82vw;
+    max-width: 340px;
+    scroll-snap-align: start;
+    flex-direction: column;
+    gap: var(--s2);
+    padding: var(--s3);
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .story .cd:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 /* ==========================================================================
    Sección 3: LA MISIÓN (index.css의 SOMOS 필인 그라데이션 이식 + 왕큰글씨)
    ========================================================================== */

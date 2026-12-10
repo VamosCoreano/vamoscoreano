@@ -1,0 +1,2493 @@
+{
+  "meta": {
+    "version": "2.1",
+    "series": "hangul-3-parts",
+    "language": "es",
+    "counts": {
+      "consonantsPart1": 14,
+      "consonantsPart2": 5,
+      "vowelsBasic": 10,
+      "vowelsCompound": 11,
+      "batchimRepresentative": 7,
+      "batchimDouble": 11,
+      "practiceWords": 50
+    }
+  },
+  "consonants": [
+    {
+      "char": "ㄱ",
+      "part": 1,
+      "choIdx": 0,
+      "jongIdx": 1,
+      "major_class": "obstruent",
+      "laryngeal": "lenis",
+      "features": [],
+      "onset": {
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k̚",
+        "neutralized_to": "ㄱ"
+      },
+      "contrast_series": {
+        "series_id": "velar_stop",
+        "members": [
+          "ㄱ",
+          "ㄲ",
+          "ㅋ"
+        ]
+      },
+      "ui_group": "basic",
+      "nameKr": "기역",
+      "air": 1,
+      "tension": 1,
+      "strokes": 1,
+      "strokeGuideEs": "Traza de izquierda a derecha y baja recto en un solo movimiento.",
+      "esApprox": "g / k suave",
+      "esHint": "Entre la G de 'gato' y una K muy suave",
+      "tipEs": "No sueltes un golpe fuerte de aire; mantenla relajada.",
+      "initialVsMedial": {
+        "initial": "Suena como una K muy suave sin aire fuerte (가수).",
+        "betweenVowels": "Se suaviza en una G limpia como en 'gato' (아기)."
+      },
+      "confusableWith": [
+        "ㅋ",
+        "ㄲ",
+        "ㄴ"
+      ],
+      "trapEs": "No la confundas con la ㅋ (con mucho aire) ni con la ㄲ (tensa y sin aire).",
+      "sample": {
+        "kr": "가수",
+        "es": "Cantante"
+      }
+    },
+    {
+      "char": "ㄴ",
+      "part": 1,
+      "choIdx": 2,
+      "jongIdx": 4,
+      "major_class": "sonorant",
+      "laryngeal": "none",
+      "features": [
+        "nasal"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "nasal",
+        "ipa": "n"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "nasal",
+        "ipa": "n",
+        "neutralized_to": "ㄴ"
+      },
+      "contrast_series": {
+        "series_id": null,
+        "members": []
+      },
+      "ui_group": "basic",
+      "nameKr": "니은",
+      "air": null,
+      "tension": null,
+      "strokes": 1,
+      "strokeGuideEs": "Baja verticalmente y gira a la derecha en un solo trazo.",
+      "esApprox": "n",
+      "esHint": "Como la N de 'nube'",
+      "tipEs": "Idéntica a la N en español; la punta de la lengua toca detrás de los dientes superiores.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㄱ",
+        "ㄷ",
+        "ㄹ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "나무",
+        "es": "Árbol"
+      }
+    },
+    {
+      "char": "ㄷ",
+      "part": 1,
+      "choIdx": 3,
+      "jongIdx": 7,
+      "major_class": "obstruent",
+      "laryngeal": "lenis",
+      "features": [],
+      "onset": {
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolar_stop",
+        "members": [
+          "ㄷ",
+          "ㄸ",
+          "ㅌ"
+        ]
+      },
+      "ui_group": "basic",
+      "nameKr": "디귿",
+      "air": 1,
+      "tension": 1,
+      "strokes": 2,
+      "strokeGuideEs": "1. Línea horizontal arriba. 2. Baja desde la izquierda y gira a la derecha como ㄴ.",
+      "esApprox": "d / t suave",
+      "esHint": "Entre la D de 'dado' y una T suave",
+      "tipEs": "Relajada y sin explosión fuerte de aire.",
+      "initialVsMedial": {
+        "initial": "Suena cercana a una T muy suave sin soplar aire (다리).",
+        "betweenVowels": "Suena como una D clara de 'dado' (바다)."
+      },
+      "confusableWith": [
+        "ㅌ",
+        "ㄸ",
+        "ㄴ"
+      ],
+      "trapEs": "Al principio de palabra es menos sonora que la D española (no vibran las cuerdas vocales, suena más cercana a una T muy suave).",
+      "sample": {
+        "kr": "다리",
+        "es": "Pierna / Puente"
+      }
+    },
+    {
+      "char": "ㄹ",
+      "part": 1,
+      "choIdx": 5,
+      "jongIdx": 8,
+      "major_class": "sonorant",
+      "laryngeal": "none",
+      "features": [
+        "continuant",
+        "liquid"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "liquid",
+        "ipa": "ɾ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "liquid",
+        "ipa": "l",
+        "neutralized_to": "ㄹ"
+      },
+      "contrast_series": {
+        "series_id": null,
+        "members": []
+      },
+      "ui_group": "basic",
+      "nameKr": "리을",
+      "air": null,
+      "tension": null,
+      "strokes": 3,
+      "strokeGuideEs": "1. Traza como ㄱ arriba. 2. Línea horizontal en el centro. 3. Baja y gira a la derecha como ㄴ.",
+      "esApprox": "r suave / l",
+      "esHint": "Como la R suave de 'caro' al inicio y entre vocales (L al final)",
+      "tipEs": "Un solo toque rápido de la lengua en los alvéolos; jamás vibres como la RR de 'perro'.",
+      "initialVsMedial": {
+        "initial": "Toque ligero de R suave (라디오).",
+        "betweenVowels": "R suave exacta como en 'cara' o 'loro' (머리)."
+      },
+      "confusableWith": [
+        "ㄴ",
+        "ㄷ"
+      ],
+      "trapEs": "Nunca la pronuncies como la RR fuerte de 'rosa' o 'perro'; como batchim suena L.",
+      "sample": {
+        "kr": "라디오",
+        "es": "Radio"
+      }
+    },
+    {
+      "char": "ㅁ",
+      "part": 1,
+      "choIdx": 6,
+      "jongIdx": 16,
+      "major_class": "sonorant",
+      "laryngeal": "none",
+      "features": [
+        "nasal"
+      ],
+      "onset": {
+        "place": "bilabial",
+        "manner": "nasal",
+        "ipa": "m"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "bilabial",
+        "manner": "nasal",
+        "ipa": "m",
+        "neutralized_to": "ㅁ"
+      },
+      "contrast_series": {
+        "series_id": null,
+        "members": []
+      },
+      "ui_group": "basic",
+      "nameKr": "미음",
+      "air": null,
+      "tension": null,
+      "strokes": 3,
+      "strokeGuideEs": "1. Línea vertical izquierda. 2. Traza techo y lado derecho como ㄱ. 3. Cierra la base de izquierda a derecha.",
+      "esApprox": "m",
+      "esHint": "Como la M de 'mano'",
+      "tipEs": "Cierra suavemente ambos labios, igual que la M en español.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅂ",
+        "ㅇ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "모자",
+        "es": "Gorra / Sombrero"
+      }
+    },
+    {
+      "char": "ㅂ",
+      "part": 1,
+      "choIdx": 7,
+      "jongIdx": 17,
+      "major_class": "obstruent",
+      "laryngeal": "lenis",
+      "features": [],
+      "onset": {
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "p"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "p̚",
+        "neutralized_to": "ㅂ"
+      },
+      "contrast_series": {
+        "series_id": "bilabial_stop",
+        "members": [
+          "ㅂ",
+          "ㅃ",
+          "ㅍ"
+        ]
+      },
+      "ui_group": "basic",
+      "nameKr": "비읍",
+      "air": 1,
+      "tension": 1,
+      "strokes": 4,
+      "strokeGuideEs": "1. Vertical izquierda. 2. Vertical derecha. 3. Horizontal media. 4. Horizontal inferior.",
+      "esApprox": "b / p suave",
+      "esHint": "Entre la B de 'boca' y una P muy suave",
+      "tipEs": "Junta los labios y ábrelos sin soltar ráfaga fuerte de aire.",
+      "initialVsMedial": {
+        "initial": "Suena parecida a una P muy ligera sin aire fuerte (바다).",
+        "betweenVowels": "Suena como una B clara de 'boca' (나비)."
+      },
+      "confusableWith": [
+        "ㅍ",
+        "ㅃ",
+        "ㅁ"
+      ],
+      "trapEs": "Evita soltar aire fuerte; eso corresponde a la ㅍ.",
+      "sample": {
+        "kr": "바다",
+        "es": "Mar"
+      }
+    },
+    {
+      "char": "ㅅ",
+      "part": 1,
+      "choIdx": 9,
+      "jongIdx": 19,
+      "major_class": "obstruent",
+      "laryngeal": "lenis",
+      "features": [
+        "spread_glottis",
+        "continuant"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "fricative",
+        "ipa": "s"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolar_fricative",
+        "members": [
+          "ㅅ",
+          "ㅆ"
+        ]
+      },
+      "ui_group": "basic",
+      "nameKr": "시옷",
+      "air": 1,
+      "tension": 1,
+      "strokes": 2,
+      "strokeGuideEs": "1. Trazo curvo hacia abajo a la izquierda. 2. Desde la mitad, trazo diagonal hacia la derecha.",
+      "esApprox": "s suave (sh ante ㅣ)",
+      "esHint": "Como la S de 'sol' (y suave 'sh' delante de ㅣ, ㅑ, ㅕ, ㅛ, ㅠ y también ㅒ, ㅖ, ㅟ)",
+      "tipEs": "Es más suave y aireada que la S tensa; ante ㅣ, ㅟ y vocales con deslizamiento 'i' (ㅑ, ㅕ, ㅛ, ㅠ, ㅒ, ㅖ) se palataliza hacia 'sh'.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅆ",
+        "ㅈ"
+      ],
+      "trapEs": "Ante ㅣ, ㅑ, ㅕ, ㅛ, ㅠ (y también ㅒ, ㅖ, ㅟ en Parte 2) suena suavemente como 'sh' (시 'shi', 샤 'sha', 슈 'shu', 쉬 'shui').",
+      "sample": {
+        "kr": "소",
+        "es": "Vaca"
+      }
+    },
+    {
+      "char": "ㅇ",
+      "part": 1,
+      "choIdx": 11,
+      "jongIdx": 21,
+      "major_class": "sonorant",
+      "laryngeal": "none",
+      "features": [
+        "nasal"
+      ],
+      "onset": {
+        "place": null,
+        "manner": null,
+        "ipa": null,
+        "is_silent": true
+      },
+      "coda": {
+        "allowed": true,
+        "place": "velar",
+        "manner": "nasal",
+        "ipa": "ŋ",
+        "neutralized_to": "ㅇ"
+      },
+      "contrast_series": {
+        "series_id": null,
+        "members": []
+      },
+      "ui_group": "basic",
+      "nameKr": "이응",
+      "air": null,
+      "tension": null,
+      "strokes": 1,
+      "strokeGuideEs": "Traza un círculo completo en sentido antihorario desde arriba.",
+      "esApprox": "muda al inicio (como h)",
+      "esHint": "Al inicio de sílaba no suena, igual que la H muda en español",
+      "tipEs": "En coreano una vocal nunca va sola: si la sílaba empieza por vocal, siempre lleva ㅇ delante sin sonido.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅎ",
+        "ㅁ"
+      ],
+      "trapEs": "Al inicio es muda (아 = 'a'); solo suena como '-ng' nasal cuando va abajo como batchim (Parte 3).",
+      "sample": {
+        "kr": "우유",
+        "es": "Leche"
+      }
+    },
+    {
+      "char": "ㅈ",
+      "part": 1,
+      "choIdx": 12,
+      "jongIdx": 22,
+      "major_class": "obstruent",
+      "laryngeal": "lenis",
+      "features": [],
+      "onset": {
+        "place": "alveolo_palatal",
+        "manner": "affricate",
+        "ipa": "tɕ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolo_palatal_affricate",
+        "members": [
+          "ㅈ",
+          "ㅉ",
+          "ㅊ"
+        ]
+      },
+      "ui_group": "basic",
+      "nameKr": "지읒",
+      "air": 1,
+      "tension": 1,
+      "strokes": 3,
+      "strokeGuideEs": "1. Línea horizontal arriba. 2. Diagonal hacia la izquierda. 3. Diagonal corta hacia la derecha.",
+      "esApprox": "ch muy suave",
+      "esHint": "Como una CH muy suave y relajada (sin soplo fuerte de aire)",
+      "tipEs": "Jamás suena como la J española de 'jamón'; apoya la lámina de la lengua en el paladar suavemente.",
+      "initialVsMedial": {
+        "initial": "Suena como una CH suave sin ráfaga fuerte de aire (지도).",
+        "betweenVowels": "Igual que ㄷ pasa de T a D, entre vocales se ablanda y suena como la versión con voz de una 'ch' suave (sin equivalente exacto en español: 모자)."
+      },
+      "confusableWith": [
+        "ㅊ",
+        "ㅉ",
+        "ㅅ"
+      ],
+      "trapEs": "¡Cuidado con la romanización inglesa 'j'! En español NO es la J de 'jugo'.",
+      "sample": {
+        "kr": "지도",
+        "es": "Mapa"
+      }
+    },
+    {
+      "char": "ㅊ",
+      "part": 1,
+      "choIdx": 14,
+      "jongIdx": 23,
+      "major_class": "obstruent",
+      "laryngeal": "aspirated",
+      "features": [
+        "spread_glottis"
+      ],
+      "onset": {
+        "place": "alveolo_palatal",
+        "manner": "affricate",
+        "ipa": "tɕʰ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolo_palatal_affricate",
+        "members": [
+          "ㅈ",
+          "ㅉ",
+          "ㅊ"
+        ]
+      },
+      "ui_group": "aspirated",
+      "nameKr": "치읓",
+      "air": 2,
+      "tension": 2,
+      "strokes": 4,
+      "strokeGuideEs": "1. Pequeño trazo superior. 2. Horizontal. 3. Diagonal izquierda. 4. Diagonal derecha.",
+      "esApprox": "ch con aire",
+      "esHint": "Como la CH de 'chico', pero soltando más aire",
+      "tipEs": "Pon la mano frente a tu boca: debes sentir una ráfaga clara de aire al pronunciarla.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅈ",
+        "ㅉ"
+      ],
+      "trapEs": "A diferencia de ㅈ, aquí el golpe de aire siempre debe notarse.",
+      "sample": {
+        "kr": "치마",
+        "es": "Falda"
+      }
+    },
+    {
+      "char": "ㅋ",
+      "part": 1,
+      "choIdx": 15,
+      "jongIdx": 24,
+      "major_class": "obstruent",
+      "laryngeal": "aspirated",
+      "features": [
+        "spread_glottis"
+      ],
+      "onset": {
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "kʰ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k̚",
+        "neutralized_to": "ㄱ"
+      },
+      "contrast_series": {
+        "series_id": "velar_stop",
+        "members": [
+          "ㄱ",
+          "ㄲ",
+          "ㅋ"
+        ]
+      },
+      "ui_group": "aspirated",
+      "nameKr": "키읔",
+      "air": 2,
+      "tension": 2,
+      "strokes": 2,
+      "strokeGuideEs": "1. Traza como ㄱ. 2. Añade una línea horizontal corta en el centro.",
+      "esApprox": "k con aire",
+      "esHint": "Como la K/C de 'casa', pero con un soplo fuerte de aire",
+      "tipEs": "Piensa en soplar una velita justo al soltar el sonido K.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㄱ",
+        "ㄲ"
+      ],
+      "trapEs": "En español la C/K casi no lleva aire; en ㅋ exagera el aire al principio.",
+      "sample": {
+        "kr": "커피",
+        "es": "Café"
+      }
+    },
+    {
+      "char": "ㅌ",
+      "part": 1,
+      "choIdx": 16,
+      "jongIdx": 25,
+      "major_class": "obstruent",
+      "laryngeal": "aspirated",
+      "features": [
+        "spread_glottis"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "tʰ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolar_stop",
+        "members": [
+          "ㄷ",
+          "ㄸ",
+          "ㅌ"
+        ]
+      },
+      "ui_group": "aspirated",
+      "nameKr": "티읕",
+      "air": 2,
+      "tension": 2,
+      "strokes": 3,
+      "strokeGuideEs": "1. Horizontal superior. 2. Horizontal media. 3. Vertical izquierda que gira a la derecha.",
+      "esApprox": "t con aire",
+      "esHint": "Como la T de 'taza', pero liberando una ráfaga de aire",
+      "tipEs": "Más explosiva y aireada que la T del español.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㄷ",
+        "ㄸ"
+      ],
+      "trapEs": "Si la pronuncias sin aire sonará como ㄸ en oídos coreanos.",
+      "sample": {
+        "kr": "타조",
+        "es": "Avestruz"
+      }
+    },
+    {
+      "char": "ㅍ",
+      "part": 1,
+      "choIdx": 17,
+      "jongIdx": 26,
+      "major_class": "obstruent",
+      "laryngeal": "aspirated",
+      "features": [
+        "spread_glottis"
+      ],
+      "onset": {
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "pʰ"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "p̚",
+        "neutralized_to": "ㅂ"
+      },
+      "contrast_series": {
+        "series_id": "bilabial_stop",
+        "members": [
+          "ㅂ",
+          "ㅃ",
+          "ㅍ"
+        ]
+      },
+      "ui_group": "aspirated",
+      "nameKr": "피읖",
+      "air": 2,
+      "tension": 2,
+      "strokes": 4,
+      "strokeGuideEs": "1. Horizontal superior. 2. Vertical izquierda. 3. Vertical derecha. 4. Horizontal inferior.",
+      "esApprox": "p con aire",
+      "esHint": "Como la P de 'papá', pero soltando aire con fuerza",
+      "tipEs": "No es una F: cierra ambos labios por completo y suelta aire fuerte.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅂ",
+        "ㅃ"
+      ],
+      "trapEs": "En coreano no existe la F española; préstamos como 'café' se adaptan con ㅍ (커피).",
+      "sample": {
+        "kr": "피자",
+        "es": "Pizza"
+      }
+    },
+    {
+      "char": "ㅎ",
+      "part": 1,
+      "choIdx": 18,
+      "jongIdx": 27,
+      "major_class": "obstruent",
+      "laryngeal": "none",
+      "features": [
+        "spread_glottis",
+        "continuant"
+      ],
+      "onset": {
+        "place": "glottal",
+        "manner": "fricative",
+        "ipa": "h"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": null,
+        "members": []
+      },
+      "ui_group": "basic",
+      "nameKr": "히읗",
+      "air": 2,
+      "tension": 1,
+      "strokes": 3,
+      "strokeGuideEs": "1. Trazo corto arriba. 2. Línea horizontal debajo. 3. Círculo ㅇ en la base.",
+      "esApprox": "j muy suave / h aspirada",
+      "esHint": "Fricción suave de aire en la garganta (como al empañar un vidrio)",
+      "tipEs": "Nunca raspes la garganta como la J fuerte de España; deja salir el aire relajado.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅇ"
+      ],
+      "trapEs": "No la raspes fuerte como en 'reloj'; relaja la garganta y solo exhala aire suave.",
+      "sample": {
+        "kr": "하마",
+        "es": "Hipopótamo"
+      }
+    },
+    {
+      "char": "ㄲ",
+      "part": 2,
+      "choIdx": 1,
+      "jongIdx": 2,
+      "major_class": "obstruent",
+      "laryngeal": "fortis",
+      "features": [
+        "constricted_glottis"
+      ],
+      "onset": {
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k͈"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k̚",
+        "neutralized_to": "ㄱ"
+      },
+      "contrast_series": {
+        "series_id": "velar_stop",
+        "members": [
+          "ㄱ",
+          "ㄲ",
+          "ㅋ"
+        ]
+      },
+      "ui_group": "tense",
+      "nameKr": "쌍기역",
+      "air": 0,
+      "tension": 3,
+      "strokes": 2,
+      "strokeGuideEs": "Escribe dos ㄱ compactas, pegadas una al lado de la otra.",
+      "esApprox": "k tensa (sin aire)",
+      "esHint": "Como la C de 'casa' dicha con tensión seca y cero aire",
+      "tipEs": "Aprieta la glotis un instante y suelta un sonido K seco, sin soplo de aire.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㄱ",
+        "ㅋ"
+      ],
+      "trapEs": "En realidad se parece más a nuestra C/K española sin aire que a la ㅋ.",
+      "sample": {
+        "kr": "꼬리",
+        "es": "Cola (de animal)"
+      }
+    },
+    {
+      "char": "ㄸ",
+      "part": 2,
+      "choIdx": 4,
+      "jongIdx": null,
+      "major_class": "obstruent",
+      "laryngeal": "fortis",
+      "features": [
+        "constricted_glottis"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t͈"
+      },
+      "coda": {
+        "allowed": false,
+        "place": null,
+        "manner": null,
+        "ipa": null,
+        "neutralized_to": null
+      },
+      "contrast_series": {
+        "series_id": "alveolar_stop",
+        "members": [
+          "ㄷ",
+          "ㄸ",
+          "ㅌ"
+        ]
+      },
+      "ui_group": "tense",
+      "nameKr": "쌍디귿",
+      "air": 0,
+      "tension": 3,
+      "strokes": 4,
+      "strokeGuideEs": "Escribe dos ㄷ compactas lado a lado.",
+      "esApprox": "t tensa (sin aire)",
+      "esHint": "Como una T seca y firme de 'tapa', sin nada de aire",
+      "tipEs": "Fija la lengua con tensión y suelta la T sin exhalar aire. Nunca aparece como batchim.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㄷ",
+        "ㅌ"
+      ],
+      "trapEs": "No se permite como consonante final (batchim).",
+      "sample": {
+        "kr": "따로",
+        "es": "Por separado"
+      }
+    },
+    {
+      "char": "ㅃ",
+      "part": 2,
+      "choIdx": 8,
+      "jongIdx": null,
+      "major_class": "obstruent",
+      "laryngeal": "fortis",
+      "features": [
+        "constricted_glottis"
+      ],
+      "onset": {
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "p͈"
+      },
+      "coda": {
+        "allowed": false,
+        "place": null,
+        "manner": null,
+        "ipa": null,
+        "neutralized_to": null
+      },
+      "contrast_series": {
+        "series_id": "bilabial_stop",
+        "members": [
+          "ㅂ",
+          "ㅃ",
+          "ㅍ"
+        ]
+      },
+      "ui_group": "tense",
+      "nameKr": "쌍비읍",
+      "air": 0,
+      "tension": 3,
+      "strokes": 8,
+      "strokeGuideEs": "Escribe dos ㅂ estrechas lado a lado.",
+      "esApprox": "p tensa (sin aire)",
+      "esHint": "Como una P firme de 'pato', apretando los labios sin soltar aire",
+      "tipEs": "Presiona los labios con fuerza y sepáralos en seco. Nunca aparece como batchim.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅂ",
+        "ㅍ"
+      ],
+      "trapEs": "Si sientes aire en tu mano, estás pronunciando ㅍ y no ㅃ.",
+      "sample": {
+        "kr": "오빠",
+        "es": "Hermano mayor (de mujer)"
+      }
+    },
+    {
+      "char": "ㅆ",
+      "part": 2,
+      "choIdx": 10,
+      "jongIdx": 20,
+      "major_class": "obstruent",
+      "laryngeal": "fortis",
+      "features": [
+        "constricted_glottis",
+        "continuant"
+      ],
+      "onset": {
+        "place": "alveolar",
+        "manner": "fricative",
+        "ipa": "s͈"
+      },
+      "coda": {
+        "allowed": true,
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "neutralized_to": "ㄷ"
+      },
+      "contrast_series": {
+        "series_id": "alveolar_fricative",
+        "members": [
+          "ㅅ",
+          "ㅆ"
+        ]
+      },
+      "ui_group": "tense",
+      "nameKr": "쌍시옷",
+      "air": 0,
+      "tension": 3,
+      "strokes": 4,
+      "strokeGuideEs": "Escribe dos ㅅ compactas lado a lado.",
+      "esApprox": "s tensa y nítida (sh tensa ante ㅣ)",
+      "esHint": "Como una S muy marcada y afilada de 'sal' o 'sol' (y 'sh' tensa ante ㅣ, ㅟ y vocales con 'i')",
+      "tipEs": "Esta sí se parece mucho a la S clara y firme del español; ante ㅣ, ㅑ, ㅕ, ㅛ, ㅠ, ㅒ, ㅖ y ㅟ también se palataliza en una 'sh' tensa (씨).",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅅ"
+      ],
+      "trapEs": "ㅅ es suave y con aire; ㅆ es afilada, corta y con tensión. ¡Ojo! 씨 no suena como 'si' sino como una 'sh' tensa.",
+      "sample": {
+        "kr": "쓰다",
+        "es": "Escribir / Ser amargo"
+      }
+    },
+    {
+      "char": "ㅉ",
+      "part": 2,
+      "choIdx": 13,
+      "jongIdx": null,
+      "major_class": "obstruent",
+      "laryngeal": "fortis",
+      "features": [
+        "constricted_glottis"
+      ],
+      "onset": {
+        "place": "alveolo_palatal",
+        "manner": "affricate",
+        "ipa": "tɕ͈"
+      },
+      "coda": {
+        "allowed": false,
+        "place": null,
+        "manner": null,
+        "ipa": null,
+        "neutralized_to": null
+      },
+      "contrast_series": {
+        "series_id": "alveolo_palatal_affricate",
+        "members": [
+          "ㅈ",
+          "ㅉ",
+          "ㅊ"
+        ]
+      },
+      "ui_group": "tense",
+      "nameKr": "쌍지읒",
+      "air": 0,
+      "tension": 3,
+      "strokes": 6,
+      "strokeGuideEs": "Escribe dos ㅈ compactas lado a lado.",
+      "esApprox": "ch tensa (sin aire)",
+      "esHint": "Como una CH muy seca y contenida, sin soltar aire",
+      "tipEs": "Mantén la tensión en la lengua y evita el soplo de ㅊ. Nunca aparece como batchim.",
+      "initialVsMedial": null,
+      "confusableWith": [
+        "ㅈ",
+        "ㅊ"
+      ],
+      "trapEs": "No se permite como consonante final (batchim).",
+      "sample": {
+        "kr": "짜다",
+        "es": "Ser salado"
+      }
+    }
+  ],
+  "vowels": [
+    {
+      "char": "ㅏ",
+      "part": 1,
+      "jungIdx": 0,
+      "layout": "vertical",
+      "formula": null,
+      "ipa": "a",
+      "strokes": 2,
+      "strokeGuideEs": "1. Línea vertical de arriba abajo. 2. Trazo corto del centro hacia la derecha.",
+      "esApprox": "a",
+      "esHint": "Exacta a la A de 'casa'",
+      "tipEs": "Abre bien la boca; es exactamente nuestra vocal A.",
+      "confusableWith": [
+        "ㅓ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "아이",
+        "es": "Niño/a"
+      }
+    },
+    {
+      "char": "ㅑ",
+      "part": 1,
+      "jungIdx": 2,
+      "layout": "vertical",
+      "formula": null,
+      "ipa": "ja",
+      "strokes": 3,
+      "strokeGuideEs": "1. Vertical larga. 2. Primer trazo corto a la derecha. 3. Segundo trazo corto a la derecha.",
+      "esApprox": "ia",
+      "esHint": "Como 'ia' en 'piano' (añade una 'i' rápida delante de ㅏ)",
+      "tipEs": "En coreano, dos trazos cortos siempre añaden un deslizamiento 'i' rápido delante.",
+      "confusableWith": [
+        "ㅏ",
+        "ㅕ"
+      ],
+      "trapEs": "No la arrastres con sonido fuerte de Y; es una 'i' rapidísima + A.",
+      "sample": {
+        "kr": "야구",
+        "es": "Béisbol"
+      }
+    },
+    {
+      "char": "ㅓ",
+      "part": 1,
+      "jungIdx": 4,
+      "layout": "vertical",
+      "formula": null,
+      "ipa": "ʌ",
+      "strokes": 2,
+      "strokeGuideEs": "1. Trazo corto de izquierda a derecha. 2. Vertical larga de arriba abajo.",
+      "esApprox": "o abierta (sin redondear)",
+      "esHint": "Pon la boca en A, pero intenta decir una O relajada",
+      "tipEs": "Relaja los labios (NO los pongas en tubo como en ㅗ) y deja caer un poco la mandíbula.",
+      "confusableWith": [
+        "ㅗ",
+        "ㅏ"
+      ],
+      "trapEs": "¡Jamás la leas como 'eo' (dos vocales)! Es un solo sonido entre O y A.",
+      "sample": {
+        "kr": "어머니",
+        "es": "Madre"
+      }
+    },
+    {
+      "char": "ㅕ",
+      "part": 1,
+      "jungIdx": 6,
+      "layout": "vertical",
+      "formula": null,
+      "ipa": "jʌ",
+      "strokes": 3,
+      "strokeGuideEs": "1. Trazo corto superior. 2. Trazo corto inferior. 3. Vertical larga a la derecha.",
+      "esApprox": "io abierta",
+      "esHint": "Una 'i' rápida + el sonido abierto de ㅓ",
+      "tipEs": "Igual que ㅓ, pero con un toque rápido de 'i' al comienzo y labios relajados.",
+      "confusableWith": [
+        "ㅛ",
+        "ㅓ"
+      ],
+      "trapEs": "No redondees los labios como en 'io' cerrada (eso sería ㅛ).",
+      "sample": {
+        "kr": "여자",
+        "es": "Mujer"
+      }
+    },
+    {
+      "char": "ㅗ",
+      "part": 1,
+      "jungIdx": 8,
+      "layout": "horizontal",
+      "formula": null,
+      "ipa": "o",
+      "strokes": 2,
+      "strokeGuideEs": "1. Trazo corto vertical arriba. 2. Línea horizontal larga debajo.",
+      "esApprox": "o cerrada",
+      "esHint": "Como la O de 'oso', con los labios bien redondeados hacia fuera",
+      "tipEs": "Redondea claramente los labios hacia delante para distinguirla bien de ㅓ.",
+      "confusableWith": [
+        "ㅓ",
+        "ㅜ"
+      ],
+      "trapEs": "Si no redondeas bien los labios, los coreanos oirán ㅓ.",
+      "sample": {
+        "kr": "오이",
+        "es": "Pepino"
+      }
+    },
+    {
+      "char": "ㅛ",
+      "part": 1,
+      "jungIdx": 12,
+      "layout": "horizontal",
+      "formula": null,
+      "ipa": "jo",
+      "strokes": 3,
+      "strokeGuideEs": "1. Trazo corto izquierdo. 2. Trazo corto derecho. 3. Línea horizontal larga debajo.",
+      "esApprox": "io cerrada",
+      "esHint": "Como 'io' en 'radio' con labios redondeados",
+      "tipEs": "Añade una 'i' rápida delante de la O redondeada (ㅗ).",
+      "confusableWith": [
+        "ㅕ",
+        "ㅗ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "요리",
+        "es": "Cocina / Plato"
+      }
+    },
+    {
+      "char": "ㅜ",
+      "part": 1,
+      "jungIdx": 13,
+      "layout": "horizontal",
+      "formula": null,
+      "ipa": "u",
+      "strokes": 2,
+      "strokeGuideEs": "1. Línea horizontal larga arriba. 2. Trazo corto vertical hacia abajo desde el centro.",
+      "esApprox": "u",
+      "esHint": "Exacta a la U de 'uva', con los labios bien adelantados",
+      "tipEs": "Adelanta los labios en forma de beso; es nuestra U clásica.",
+      "confusableWith": [
+        "ㅡ",
+        "ㅗ"
+      ],
+      "trapEs": "Mantén los labios redondeados para que no suene como ㅡ.",
+      "sample": {
+        "kr": "우유",
+        "es": "Leche"
+      }
+    },
+    {
+      "char": "ㅠ",
+      "part": 1,
+      "jungIdx": 17,
+      "layout": "horizontal",
+      "formula": null,
+      "ipa": "ju",
+      "strokes": 3,
+      "strokeGuideEs": "1. Horizontal larga arriba. 2. Trazo corto izquierdo hacia abajo. 3. Trazo corto derecho hacia abajo.",
+      "esApprox": "iu",
+      "esHint": "Como 'iu' en 'ciudad'",
+      "tipEs": "Desliza rápido de 'i' a una U bien redondeada.",
+      "confusableWith": [
+        "ㅜ",
+        "ㅛ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "유리",
+        "es": "Vidrio / Cristal"
+      }
+    },
+    {
+      "char": "ㅡ",
+      "part": 1,
+      "jungIdx": 18,
+      "layout": "horizontal",
+      "formula": null,
+      "ipa": "ɯ",
+      "strokes": 1,
+      "strokeGuideEs": "Una sola línea horizontal de izquierda a derecha.",
+      "esApprox": "u con sonrisa",
+      "esHint": "Estira los labios como al decir 'i', pero pronuncia una 'u' desde atrás",
+      "tipEs": "El truco infalible: junta suavemente los dientes en sonrisa horizontal y di 'u' sin redondear los labios.",
+      "confusableWith": [
+        "ㅜ",
+        "ㅣ"
+      ],
+      "trapEs": "¡No la leas como 'eu' (dos letras)! Es una sola vocal plana con los labios estirados.",
+      "sample": {
+        "kr": "드라마",
+        "es": "Serie / Drama"
+      }
+    },
+    {
+      "char": "ㅣ",
+      "part": 1,
+      "jungIdx": 20,
+      "layout": "vertical",
+      "formula": null,
+      "ipa": "i",
+      "strokes": 1,
+      "strokeGuideEs": "Una sola línea vertical de arriba abajo.",
+      "esApprox": "i",
+      "esHint": "Exacta a la I de 'isla'",
+      "tipEs": "Idéntica a la I española, clara y brillante.",
+      "confusableWith": [
+        "ㅡ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "비",
+        "es": "Lluvia"
+      }
+    },
+    {
+      "char": "ㅐ",
+      "part": 2,
+      "jungIdx": 1,
+      "layout": "vertical",
+      "formula": [
+        "ㅏ",
+        "ㅣ"
+      ],
+      "ipa": "ɛ",
+      "strokes": 3,
+      "strokeGuideEs": "1. Vertical izquierda. 2. Trazo corto central. 3. Vertical derecha.",
+      "esApprox": "e",
+      "esHint": "Como la E de 'perro' (en el coreano actual suena igual que ㅔ)",
+      "tipEs": "Fórmula visual: ㅏ + ㅣ. En el habla cotidiana moderna suena prácticamente idéntica a ㅔ.",
+      "confusableWith": [
+        "ㅔ"
+      ],
+      "trapEs": "No intentes leer 'a-i' separado; suena simplemente 'e'.",
+      "sample": {
+        "kr": "배",
+        "es": "Pera / Barco / Barriga"
+      }
+    },
+    {
+      "char": "ㅔ",
+      "part": 2,
+      "jungIdx": 5,
+      "layout": "vertical",
+      "formula": [
+        "ㅓ",
+        "ㅣ"
+      ],
+      "ipa": "e",
+      "strokes": 3,
+      "strokeGuideEs": "1. Trazo corto izquierdo. 2. Vertical media. 3. Vertical derecha.",
+      "esApprox": "e",
+      "esHint": "Como la E de 'mesa' (en el uso actual coincide con ㅐ)",
+      "tipEs": "Fórmula visual: ㅓ + ㅣ. Aprende a escribir cada palabra con su ortografía porque suenan igual que ㅐ.",
+      "confusableWith": [
+        "ㅐ"
+      ],
+      "trapEs": "Aunque históricamente ㅐ era más abierta, hoy los nativos pronuncian ㅐ y ㅔ casi idénticas.",
+      "sample": {
+        "kr": "네",
+        "es": "Sí"
+      }
+    },
+    {
+      "char": "ㅒ",
+      "part": 2,
+      "jungIdx": 3,
+      "layout": "vertical",
+      "formula": [
+        "ㅑ",
+        "ㅣ"
+      ],
+      "ipa": "jɛ",
+      "strokes": 4,
+      "strokeGuideEs": "1. Vertical izquierda. 2 y 3. Dos trazos cortos centrales. 4. Vertical derecha.",
+      "esApprox": "ie",
+      "esHint": "Como 'ie' en 'hielo' (suena igual que ㅖ)",
+      "tipEs": "Fórmula visual: ㅑ + ㅣ. Aparece en muy pocas palabras; memoriza '얘기' (charla/historia).",
+      "confusableWith": [
+        "ㅖ",
+        "ㅐ"
+      ],
+      "trapEs": "Suena igual que ㅖ en el coreano moderno.",
+      "sample": {
+        "kr": "얘기",
+        "es": "Charla / Historia"
+      }
+    },
+    {
+      "char": "ㅖ",
+      "part": 2,
+      "jungIdx": 7,
+      "layout": "vertical",
+      "formula": [
+        "ㅕ",
+        "ㅣ"
+      ],
+      "ipa": "je",
+      "strokes": 4,
+      "strokeGuideEs": "1 y 2. Dos trazos cortos a la izquierda. 3. Vertical media. 4. Vertical derecha.",
+      "esApprox": "ie",
+      "esHint": "Como 'ie' en 'tierra'",
+      "tipEs": "Fórmula visual: ㅕ + ㅣ. Mucho más frecuente que ㅒ (예쁘다, 시계).",
+      "confusableWith": [
+        "ㅒ",
+        "ㅔ"
+      ],
+      "trapEs": "Salvo en 예 y 례, tras otras consonantes (como 계 en 시계) la norma permite pronunciarla como 'e'.",
+      "sample": {
+        "kr": "시계",
+        "es": "Reloj"
+      }
+    },
+    {
+      "char": "ㅘ",
+      "part": 2,
+      "jungIdx": 9,
+      "layout": "mixed",
+      "formula": [
+        "ㅗ",
+        "ㅏ"
+      ],
+      "ipa": "wa",
+      "strokes": 4,
+      "strokeGuideEs": "1 y 2. Traza ㅗ primero. 3 y 4. Traza ㅏ a su derecha.",
+      "esApprox": "ua",
+      "esHint": "Como 'ua' en 'agua'",
+      "tipEs": "Di 'o' y 'a' muy rápido en un solo golpe: ¡te saldrá 'ua' al instante!",
+      "confusableWith": [
+        "ㅝ",
+        "ㅙ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "과자",
+        "es": "Galleta / Snack"
+      }
+    },
+    {
+      "char": "ㅙ",
+      "part": 2,
+      "jungIdx": 10,
+      "layout": "mixed",
+      "formula": [
+        "ㅗ",
+        "ㅐ"
+      ],
+      "ipa": "wɛ",
+      "strokes": 5,
+      "strokeGuideEs": "1 y 2. Traza ㅗ. 3 a 5. Traza ㅐ a su derecha.",
+      "esApprox": "ue",
+      "esHint": "Como 'ue' en 'huevo' (mismo sonido que ㅚ y ㅞ)",
+      "tipEs": "Fórmula: ㅗ + ㅐ = 'ue'. La palabra más famosa con esta vocal es 왜 (¿por qué?).",
+      "confusableWith": [
+        "ㅚ",
+        "ㅞ"
+      ],
+      "trapEs": "ㅙ, ㅚ y ㅞ suenan prácticamente iguales ('ue') en el coreano actual.",
+      "sample": {
+        "kr": "왜",
+        "es": "¿Por qué?"
+      }
+    },
+    {
+      "char": "ㅚ",
+      "part": 2,
+      "jungIdx": 11,
+      "layout": "mixed",
+      "formula": [
+        "ㅗ",
+        "ㅣ"
+      ],
+      "ipa": "we",
+      "strokes": 3,
+      "strokeGuideEs": "1 y 2. Traza ㅗ. 3. Vertical ㅣ a su derecha.",
+      "esApprox": "ue",
+      "esHint": "Como 'ue' en 'fuego' (NO se lee 'oi')",
+      "tipEs": "En el coreano actual se pronuncia como diptongo 'ue' (회사), igual que ㅙ y ㅞ.",
+      "confusableWith": [
+        "ㅙ",
+        "ㅞ",
+        "ㅟ"
+      ],
+      "trapEs": "¡Gran trampa visual! No la leas como 'oi'; pronúnciala 'ue'.",
+      "sample": {
+        "kr": "회사",
+        "es": "Empresa / Oficina"
+      }
+    },
+    {
+      "char": "ㅝ",
+      "part": 2,
+      "jungIdx": 14,
+      "layout": "mixed",
+      "formula": [
+        "ㅜ",
+        "ㅓ"
+      ],
+      "ipa": "wʌ",
+      "strokes": 4,
+      "strokeGuideEs": "1 y 2. Traza ㅜ primero. 3 y 4. Traza ㅓ a su derecha.",
+      "esApprox": "uo abierta",
+      "esHint": "Empieza en U (ㅜ) y abre rápido a ㅓ (como 'uo' relajada)",
+      "tipEs": "Di 'u' + 'ㅓ' en un solo impulso rápido (뭐).",
+      "confusableWith": [
+        "ㅘ",
+        "ㅞ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "뭐",
+        "es": "¿Qué?"
+      }
+    },
+    {
+      "char": "ㅞ",
+      "part": 2,
+      "jungIdx": 15,
+      "layout": "mixed",
+      "formula": [
+        "ㅜ",
+        "ㅔ"
+      ],
+      "ipa": "we",
+      "strokes": 5,
+      "strokeGuideEs": "1 y 2. Traza ㅜ. 3 a 5. Traza ㅔ a su derecha.",
+      "esApprox": "ue",
+      "esHint": "Como 'ue' en 'puerta' (mismo sonido que ㅙ y ㅚ)",
+      "tipEs": "Fórmula: ㅜ + ㅔ = 'ue'. Se usa mucho en préstamos como 스웨터 (suéter).",
+      "confusableWith": [
+        "ㅙ",
+        "ㅚ"
+      ],
+      "trapEs": "Comparte pronunciación ('ue') con ㅙ y ㅚ.",
+      "sample": {
+        "kr": "스웨터",
+        "es": "Suéter"
+      }
+    },
+    {
+      "char": "ㅟ",
+      "part": 2,
+      "jungIdx": 16,
+      "layout": "mixed",
+      "formula": [
+        "ㅜ",
+        "ㅣ"
+      ],
+      "ipa": "wi",
+      "strokes": 3,
+      "strokeGuideEs": "1 y 2. Traza ㅜ. 3. Vertical ㅣ a su derecha.",
+      "esApprox": "ui",
+      "esHint": "Como 'ui' en 'cuidado' o 'fui'",
+      "tipEs": "En el coreano actual se pronuncia como diptongo 'ui' (귀).",
+      "confusableWith": [
+        "ㅚ",
+        "ㅢ"
+      ],
+      "trapEs": null,
+      "sample": {
+        "kr": "귀",
+        "es": "Oreja / Oído"
+      }
+    },
+    {
+      "char": "ㅢ",
+      "part": 2,
+      "jungIdx": 19,
+      "layout": "mixed",
+      "formula": [
+        "ㅡ",
+        "ㅣ"
+      ],
+      "ipa": "ɰi",
+      "strokes": 2,
+      "strokeGuideEs": "1. Horizontal ㅡ. 2. Vertical ㅣ a su derecha.",
+      "esApprox": "ㅡ + i rápida",
+      "esHint": "Empieza en ㅡ (u con sonrisa) y termina en I en un solo movimiento",
+      "tipEs": "Tras consonante (희망, 무늬) se pronuncia siempre como ㅣ; al inicio de palabra suena ㅡ+ㅣ (의사).",
+      "confusableWith": [
+        "ㅟ",
+        "ㅣ"
+      ],
+      "trapEs": "Como partícula posesiva ('de') la norma permite pronunciarla 'e' (에), que es lo más habitual.",
+      "sample": {
+        "kr": "의사",
+        "es": "Médico/a"
+      }
+    }
+  ],
+  "consonantFamilies": [
+    {
+      "series_id": "velar_stop",
+      "place": "velar",
+      "manner": "stop",
+      "labelEs": "Oclusivas velares · ㄱ · ㄲ · ㅋ",
+      "members": [
+        "ㄱ",
+        "ㄲ",
+        "ㅋ"
+      ],
+      "contrastTipEs": "Mismo punto en el paladar blando (velar): ㄱ suave, ㄲ tensa sin aire y ㅋ con ráfaga fuerte de aire.",
+      "minimalPairs": [
+        {
+          "char": "ㄱ",
+          "kr": "기",
+          "es": "Energía / Bandera"
+        },
+        {
+          "char": "ㄲ",
+          "kr": "끼",
+          "es": "Talento / Comida"
+        },
+        {
+          "char": "ㅋ",
+          "kr": "키",
+          "es": "Estatura"
+        }
+      ]
+    },
+    {
+      "series_id": "alveolar_stop",
+      "place": "alveolar",
+      "manner": "stop",
+      "labelEs": "Oclusivas alveolares · ㄷ · ㄸ · ㅌ",
+      "members": [
+        "ㄷ",
+        "ㄸ",
+        "ㅌ"
+      ],
+      "contrastTipEs": "Punta de la lengua en el mismo punto (concéntrate en el sonido inicial): ㄷ suave, ㄸ tensa sin aire, ㅌ con soplo fuerte.",
+      "minimalPairs": [
+        {
+          "char": "ㄷ",
+          "kr": "달",
+          "es": "Luna / Mes"
+        },
+        {
+          "char": "ㄸ",
+          "kr": "딸",
+          "es": "Hija"
+        },
+        {
+          "char": "ㅌ",
+          "kr": "탈",
+          "es": "Máscara"
+        }
+      ]
+    },
+    {
+      "series_id": "bilabial_stop",
+      "place": "bilabial",
+      "manner": "stop",
+      "labelEs": "Oclusivas bilabiales · ㅂ · ㅃ · ㅍ",
+      "members": [
+        "ㅂ",
+        "ㅃ",
+        "ㅍ"
+      ],
+      "contrastTipEs": "Ambos labios cerrados (concéntrate en el sonido inicial): ㅂ relajada, ㅃ seca y tensa, ㅍ sopla aire fuerte.",
+      "minimalPairs": [
+        {
+          "char": "ㅂ",
+          "kr": "불",
+          "es": "Fuego / Luz"
+        },
+        {
+          "char": "ㅃ",
+          "kr": "뿔",
+          "es": "Cuerno"
+        },
+        {
+          "char": "ㅍ",
+          "kr": "풀",
+          "es": "Hierba / Pegamento"
+        }
+      ]
+    },
+    {
+      "series_id": "alveolar_fricative",
+      "place": "alveolar",
+      "manner": "fricative",
+      "labelEs": "Fricativas alveolares · ㅅ · ㅆ",
+      "members": [
+        "ㅅ",
+        "ㅆ"
+      ],
+      "contrastTipEs": "Oposición binaria (lenis vs. fortis): ㅅ es suave y aireada; ㅆ es afilada, corta y tensa.",
+      "minimalPairs": [
+        {
+          "char": "ㅅ",
+          "kr": "사다",
+          "es": "Comprar"
+        },
+        {
+          "char": "ㅆ",
+          "kr": "싸다",
+          "es": "Ser barato / Empacar"
+        }
+      ]
+    },
+    {
+      "series_id": "alveolo_palatal_affricate",
+      "place": "alveolo_palatal",
+      "manner": "affricate",
+      "labelEs": "Africadas alveolopalatales · ㅈ · ㅉ · ㅊ",
+      "members": [
+        "ㅈ",
+        "ㅉ",
+        "ㅊ"
+      ],
+      "contrastTipEs": "Lámina de la lengua en la zona alveolopalatal: ㅈ suave, ㅉ seca sin aire, ㅊ con ráfaga fuerte (CH).",
+      "minimalPairs": [
+        {
+          "char": "ㅈ",
+          "kr": "자다",
+          "es": "Dormir"
+        },
+        {
+          "char": "ㅉ",
+          "kr": "짜다",
+          "es": "Ser salado"
+        },
+        {
+          "char": "ㅊ",
+          "kr": "차다",
+          "es": "Patear / Estar frío"
+        }
+      ]
+    }
+  ],
+  "batchim": {
+    "sevenSounds": [
+      {
+        "rep": "ㄱ",
+        "place": "velar",
+        "manner": "stop",
+        "ipa": "k̚",
+        "chars": [
+          "ㄱ",
+          "ㅋ",
+          "ㄲ"
+        ],
+        "jongIndices": [
+          1,
+          24,
+          2
+        ],
+        "esApprox": "-k detenida",
+        "esHint": "Corta el sonido K atrás sin soltar aire ni añadir vocal",
+        "tipEs": "Prepara la K al final de la sílaba y detente en seco: 책 NO añade vocal al final, termina con cierre limpio.",
+        "examples": [
+          {
+            "kr": "책",
+            "pron": "책",
+            "es": "Libro"
+          },
+          {
+            "kr": "부엌",
+            "pron": "부억",
+            "es": "Cocina (espacio)"
+          },
+          {
+            "kr": "밖",
+            "pron": "박",
+            "es": "Afuera"
+          }
+        ]
+      },
+      {
+        "rep": "ㄴ",
+        "place": "alveolar",
+        "manner": "nasal",
+        "ipa": "n",
+        "chars": [
+          "ㄴ"
+        ],
+        "jongIndices": [
+          4
+        ],
+        "esApprox": "-n",
+        "esHint": "Exacta a la N final de 'pan' o 'solución'",
+        "tipEs": "El batchim más natural para hispanohablantes: deja que la N resuene suave por la nariz.",
+        "examples": [
+          {
+            "kr": "산",
+            "pron": "산",
+            "es": "Montaña"
+          },
+          {
+            "kr": "손",
+            "pron": "손",
+            "es": "Mano"
+          }
+        ]
+      },
+      {
+        "rep": "ㄷ",
+        "place": "alveolar",
+        "manner": "stop",
+        "ipa": "t̚",
+        "chars": [
+          "ㄷ",
+          "ㅌ",
+          "ㅅ",
+          "ㅆ",
+          "ㅈ",
+          "ㅊ",
+          "ㅎ"
+        ],
+        "jongIndices": [
+          7,
+          25,
+          19,
+          20,
+          22,
+          23,
+          27
+        ],
+        "esApprox": "-t detenida",
+        "esHint": "7 consonantes diferentes que al final se neutralizan TODAS en una T detenida",
+        "tipEs": "El grupo estrella del batchim: 옷, 꽃 y 낮 cierran la lengua arriba sin soltar aire ni 's' final.",
+        "examples": [
+          {
+            "kr": "옷",
+            "pron": "옫",
+            "es": "Ropa"
+          },
+          {
+            "kr": "꽃",
+            "pron": "꼳",
+            "es": "Flor"
+          },
+          {
+            "kr": "낮",
+            "pron": "낟",
+            "es": "Día (horas de luz)"
+          }
+        ]
+      },
+      {
+        "rep": "ㄹ",
+        "place": "alveolar",
+        "manner": "liquid",
+        "ipa": "l",
+        "chars": [
+          "ㄹ"
+        ],
+        "jongIndices": [
+          8
+        ],
+        "esApprox": "-l",
+        "esHint": "Como la L final de 'sol' o 'árbol' (NUNCA como R)",
+        "tipEs": "Cuando ㄹ baja al puesto de batchim, siempre suena L lateral limpia y nunca R.",
+        "examples": [
+          {
+            "kr": "물",
+            "pron": "물",
+            "es": "Agua"
+          },
+          {
+            "kr": "달",
+            "pron": "달",
+            "es": "Luna / Mes"
+          }
+        ]
+      },
+      {
+        "rep": "ㅁ",
+        "place": "bilabial",
+        "manner": "nasal",
+        "ipa": "m",
+        "chars": [
+          "ㅁ"
+        ],
+        "jongIndices": [
+          16
+        ],
+        "esApprox": "-m",
+        "esHint": "Cierra ambos labios suavemente al final (como 'álbum')",
+        "tipEs": "Muy importante cerrar los labios por completo al terminar la sílaba (밤 ≠ 반).",
+        "examples": [
+          {
+            "kr": "밤",
+            "pron": "밤",
+            "es": "Noche / Castaña"
+          },
+          {
+            "kr": "몸",
+            "pron": "몸",
+            "es": "Cuerpo"
+          }
+        ]
+      },
+      {
+        "rep": "ㅂ",
+        "place": "bilabial",
+        "manner": "stop",
+        "ipa": "p̚",
+        "chars": [
+          "ㅂ",
+          "ㅍ"
+        ],
+        "jongIndices": [
+          17,
+          26
+        ],
+        "esApprox": "-p detenida",
+        "esHint": "Cierra los labios para hacer P y quédate ahí sin abrirlos con aire",
+        "tipEs": "밥 NO se pronuncia soltando aire ni vocal extra: cierra los labios y corta el sonido en seco.",
+        "examples": [
+          {
+            "kr": "밥",
+            "pron": "밥",
+            "es": "Arroz / Comida"
+          },
+          {
+            "kr": "집",
+            "pron": "집",
+            "es": "Casa"
+          },
+          {
+            "kr": "앞",
+            "pron": "압",
+            "es": "Delante / Frente"
+          }
+        ]
+      },
+      {
+        "rep": "ㅇ",
+        "place": "velar",
+        "manner": "nasal",
+        "ipa": "ŋ",
+        "chars": [
+          "ㅇ"
+        ],
+        "jongIndices": [
+          21
+        ],
+        "esApprox": "-ng nasal",
+        "esHint": "Como la N nasal de 'mango' o 'banco' (sin pronunciar la G)",
+        "tipEs": "Al inicio es muda, pero abajo como batchim se pronuncia como nasal velar ('ng' suave).",
+        "examples": [
+          {
+            "kr": "방",
+            "pron": "방",
+            "es": "Habitación"
+          },
+          {
+            "kr": "강",
+            "pron": "강",
+            "es": "Río"
+          }
+        ]
+      }
+    ],
+    "doubleBatchim": [
+      {
+        "char": "ㄺ",
+        "jongIdx": 9,
+        "parts": [
+          "ㄹ",
+          "ㄱ"
+        ],
+        "soundSide": "right",
+        "rep": "ㄱ",
+        "top5": true,
+        "noteEs": "Por regla general suena la derecha (ㄱ): 닭 → [닥]; excepción en raíces verbales ante ㄱ, donde suena ㄹ (읽고 → [일꼬], 맑게 → [말께]).",
+        "sample": {
+          "kr": "닭",
+          "pron": "닥",
+          "es": "Pollo"
+        }
+      },
+      {
+        "char": "ㄻ",
+        "jongIdx": 10,
+        "parts": [
+          "ㄹ",
+          "ㅁ"
+        ],
+        "soundSide": "right",
+        "rep": "ㅁ",
+        "top5": true,
+        "noteEs": "Suena la derecha (ㅁ): 삶 → [삼].",
+        "sample": {
+          "kr": "삶",
+          "pron": "삼",
+          "es": "Vida"
+        }
+      },
+      {
+        "char": "ㅄ",
+        "jongIdx": 18,
+        "parts": [
+          "ㅂ",
+          "ㅅ"
+        ],
+        "soundSide": "left",
+        "rep": "ㅂ",
+        "top5": true,
+        "noteEs": "Suena la izquierda (ㅂ): 값 → [갑]; ante -다, la ㄷ se tensa (없다 → [업따]).",
+        "sample": {
+          "kr": "값",
+          "pron": "갑",
+          "es": "Precio / Valor"
+        }
+      },
+      {
+        "char": "ㄵ",
+        "jongIdx": 5,
+        "parts": [
+          "ㄴ",
+          "ㅈ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄴ",
+        "top5": true,
+        "noteEs": "Suena la izquierda (ㄴ) en la raíz; en 앉다, la ㄷ siguiente se tensa → [안따].",
+        "sample": {
+          "kr": "앉다",
+          "pron": "안따",
+          "es": "Sentarse"
+        }
+      },
+      {
+        "char": "ㄼ",
+        "jongIdx": 11,
+        "parts": [
+          "ㄹ",
+          "ㅂ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄹ",
+        "top5": true,
+        "noteEs": "Por regla general suena la izquierda (ㄹ: 여덟 → [여덜]); excepción frecuente: 밟다 [밥따].",
+        "sample": {
+          "kr": "여덟",
+          "pron": "여덜",
+          "es": "Ocho"
+        }
+      },
+      {
+        "char": "ㄳ",
+        "jongIdx": 3,
+        "parts": [
+          "ㄱ",
+          "ㅅ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄱ",
+        "top5": false,
+        "noteEs": "Suena la izquierda (ㄱ): 몫 → [목].",
+        "sample": {
+          "kr": "몫",
+          "pron": "목",
+          "es": "Parte / Cuota"
+        }
+      },
+      {
+        "char": "ㄶ",
+        "jongIdx": 6,
+        "parts": [
+          "ㄴ",
+          "ㅎ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄴ",
+        "top5": false,
+        "noteEs": "Suena la izquierda (ㄴ); ante -다, la ㅎ se fusiona con ㄷ y produce ㅌ (많다 → [만타]).",
+        "sample": {
+          "kr": "많다",
+          "pron": "만타",
+          "es": "Ser mucho"
+        }
+      },
+      {
+        "char": "ㄽ",
+        "jongIdx": 12,
+        "parts": [
+          "ㄹ",
+          "ㅅ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄹ",
+        "top5": false,
+        "noteEs": "Suena la izquierda (ㄹ): 외곬 → [외골].",
+        "sample": {
+          "kr": "외곬",
+          "pron": "외골",
+          "es": "Un solo camino"
+        }
+      },
+      {
+        "char": "ㄾ",
+        "jongIdx": 13,
+        "parts": [
+          "ㄹ",
+          "ㅌ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄹ",
+        "top5": false,
+        "noteEs": "Suena la izquierda (ㄹ); ante -다, la ㄷ siguiente se tensa (핥다 → [할따]).",
+        "sample": {
+          "kr": "핥다",
+          "pron": "할따",
+          "es": "Lamer"
+        }
+      },
+      {
+        "char": "ㄿ",
+        "jongIdx": 14,
+        "parts": [
+          "ㄹ",
+          "ㅍ"
+        ],
+        "soundSide": "right",
+        "rep": "ㅂ",
+        "top5": false,
+        "noteEs": "Suena la derecha (ㅍ → representante ㅂ); ante -다, la ㄷ se tensa (읊다 → [읍따]).",
+        "sample": {
+          "kr": "읊다",
+          "pron": "읍따",
+          "es": "Recitar"
+        }
+      },
+      {
+        "char": "ㅀ",
+        "jongIdx": 15,
+        "parts": [
+          "ㄹ",
+          "ㅎ"
+        ],
+        "soundSide": "left",
+        "rep": "ㄹ",
+        "top5": false,
+        "noteEs": "Suena la izquierda (ㄹ); ante -다, la ㅎ se fusiona con ㄷ y produce ㅌ (싫다 → [실타]).",
+        "sample": {
+          "kr": "싫다",
+          "pron": "실타",
+          "es": "No gustar / Detestar"
+        }
+      }
+    ]
+  },
+  "practiceWords": {
+    "part1": [
+      {
+        "kr": "바나나",
+        "es": "Banana",
+        "readingHint": "ㅂ+ㅏ · ㄴ+ㅏ · ㄴ+ㅏ"
+      },
+      {
+        "kr": "커피",
+        "es": "Café",
+        "readingHint": "ㅋ+ㅓ · ㅍ+ㅣ"
+      },
+      {
+        "kr": "우유",
+        "es": "Leche",
+        "readingHint": "ㅇ+ㅜ · ㅇ+ㅠ"
+      },
+      {
+        "kr": "피자",
+        "es": "Pizza",
+        "readingHint": "ㅍ+ㅣ · ㅈ+ㅏ"
+      },
+      {
+        "kr": "드라마",
+        "es": "Drama / Serie",
+        "readingHint": "ㄷ+ㅡ · ㄹ+ㅏ · ㅁ+ㅏ"
+      },
+      {
+        "kr": "라디오",
+        "es": "Radio",
+        "readingHint": "ㄹ+ㅏ · ㄷ+ㅣ · ㅇ+ㅗ"
+      },
+      {
+        "kr": "모자",
+        "es": "Gorra / Sombrero",
+        "readingHint": "ㅁ+ㅗ · ㅈ+ㅏ"
+      },
+      {
+        "kr": "나무",
+        "es": "Árbol",
+        "readingHint": "ㄴ+ㅏ · ㅁ+ㅜ"
+      },
+      {
+        "kr": "바다",
+        "es": "Mar",
+        "readingHint": "ㅂ+ㅏ · ㄷ+ㅏ"
+      },
+      {
+        "kr": "어머니",
+        "es": "Madre",
+        "readingHint": "ㅇ+ㅓ · ㅁ+ㅓ · ㄴ+ㅣ"
+      },
+      {
+        "kr": "가수",
+        "es": "Cantante",
+        "readingHint": "ㄱ+ㅏ · ㅅ+ㅜ"
+      },
+      {
+        "kr": "지도",
+        "es": "Mapa",
+        "readingHint": "ㅈ+ㅣ · ㄷ+ㅗ"
+      },
+      {
+        "kr": "치마",
+        "es": "Falda",
+        "readingHint": "ㅊ+ㅣ · ㅁ+ㅏ"
+      },
+      {
+        "kr": "요리",
+        "es": "Cocina",
+        "readingHint": "ㅇ+ㅛ · ㄹ+ㅣ"
+      },
+      {
+        "kr": "나비",
+        "es": "Mariposa",
+        "readingHint": "ㄴ+ㅏ · ㅂ+ㅣ"
+      },
+      {
+        "kr": "비",
+        "es": "Lluvia",
+        "readingHint": "ㅂ+ㅣ"
+      }
+    ],
+    "part2": [
+      {
+        "kr": "오빠",
+        "es": "Hermano mayor (de mujer)",
+        "readingHint": "ㅇ+ㅗ · ㅃ+ㅏ"
+      },
+      {
+        "kr": "아빠",
+        "es": "Papá",
+        "readingHint": "ㅇ+ㅏ · ㅃ+ㅏ"
+      },
+      {
+        "kr": "꼬리",
+        "es": "Cola (de animal)",
+        "readingHint": "ㄲ+ㅗ · ㄹ+ㅣ"
+      },
+      {
+        "kr": "과자",
+        "es": "Galleta / Snack",
+        "readingHint": "ㄱ+ㅘ · ㅈ+ㅏ"
+      },
+      {
+        "kr": "사과",
+        "es": "Manzana / Disculpa",
+        "readingHint": "ㅅ+ㅏ · ㄱ+ㅘ"
+      },
+      {
+        "kr": "시계",
+        "es": "Reloj",
+        "readingHint": "ㅅ+ㅣ · ㄱ+ㅖ"
+      },
+      {
+        "kr": "회사",
+        "es": "Empresa / Oficina",
+        "readingHint": "ㅎ+ㅚ · ㅅ+ㅏ"
+      },
+      {
+        "kr": "의사",
+        "es": "Médico/a",
+        "readingHint": "ㅇ+ㅢ · ㅅ+ㅏ"
+      },
+      {
+        "kr": "귀",
+        "es": "Oreja / Oído",
+        "readingHint": "ㄱ+ㅟ"
+      },
+      {
+        "kr": "배",
+        "es": "Pera / Barco / Barriga",
+        "readingHint": "ㅂ+ㅐ"
+      },
+      {
+        "kr": "네",
+        "es": "Sí",
+        "readingHint": "ㄴ+ㅔ"
+      },
+      {
+        "kr": "왜",
+        "es": "¿Por qué?",
+        "readingHint": "ㅇ+ㅙ"
+      },
+      {
+        "kr": "뭐",
+        "es": "¿Qué?",
+        "readingHint": "ㅁ+ㅝ"
+      },
+      {
+        "kr": "돼지",
+        "es": "Cerdo",
+        "readingHint": "ㄷ+ㅙ · ㅈ+ㅣ"
+      },
+      {
+        "kr": "쓰다",
+        "es": "Escribir / Ser amargo",
+        "readingHint": "ㅆ+ㅡ · ㄷ+ㅏ"
+      },
+      {
+        "kr": "짜다",
+        "es": "Ser salado",
+        "readingHint": "ㅉ+ㅏ · ㄷ+ㅏ"
+      }
+    ],
+    "part3": [
+      {
+        "kr": "책",
+        "pron": "책",
+        "rep": "ㄱ",
+        "batchimType": "single",
+        "es": "Libro"
+      },
+      {
+        "kr": "밖",
+        "pron": "박",
+        "rep": "ㄱ",
+        "batchimType": "single",
+        "es": "Afuera"
+      },
+      {
+        "kr": "부엌",
+        "pron": "부억",
+        "rep": "ㄱ",
+        "batchimType": "single",
+        "es": "Cocina (espacio)"
+      },
+      {
+        "kr": "산",
+        "pron": "산",
+        "rep": "ㄴ",
+        "batchimType": "single",
+        "es": "Montaña"
+      },
+      {
+        "kr": "손",
+        "pron": "손",
+        "rep": "ㄴ",
+        "batchimType": "single",
+        "es": "Mano"
+      },
+      {
+        "kr": "옷",
+        "pron": "옫",
+        "rep": "ㄷ",
+        "batchimType": "single",
+        "es": "Ropa"
+      },
+      {
+        "kr": "꽃",
+        "pron": "꼳",
+        "rep": "ㄷ",
+        "batchimType": "single",
+        "es": "Flor"
+      },
+      {
+        "kr": "낮",
+        "pron": "낟",
+        "rep": "ㄷ",
+        "batchimType": "single",
+        "es": "Día (horas de luz)"
+      },
+      {
+        "kr": "물",
+        "pron": "물",
+        "rep": "ㄹ",
+        "batchimType": "single",
+        "es": "Agua"
+      },
+      {
+        "kr": "달",
+        "pron": "달",
+        "rep": "ㄹ",
+        "batchimType": "single",
+        "es": "Luna / Mes"
+      },
+      {
+        "kr": "밤",
+        "pron": "밤",
+        "rep": "ㅁ",
+        "batchimType": "single",
+        "es": "Noche / Castaña"
+      },
+      {
+        "kr": "밥",
+        "pron": "밥",
+        "rep": "ㅂ",
+        "batchimType": "single",
+        "es": "Arroz / Comida"
+      },
+      {
+        "kr": "앞",
+        "pron": "압",
+        "rep": "ㅂ",
+        "batchimType": "single",
+        "es": "Delante / Frente"
+      },
+      {
+        "kr": "방",
+        "pron": "방",
+        "rep": "ㅇ",
+        "batchimType": "single",
+        "es": "Habitación"
+      },
+      {
+        "kr": "닭",
+        "pron": "닥",
+        "rep": "ㄱ",
+        "batchimType": "double",
+        "es": "Pollo"
+      },
+      {
+        "kr": "삶",
+        "pron": "삼",
+        "rep": "ㅁ",
+        "batchimType": "double",
+        "es": "Vida"
+      },
+      {
+        "kr": "값",
+        "pron": "갑",
+        "rep": "ㅂ",
+        "batchimType": "double",
+        "es": "Precio / Valor"
+      },
+      {
+        "kr": "여덟",
+        "pron": "여덜",
+        "rep": "ㄹ",
+        "batchimType": "double",
+        "es": "Ocho"
+      }
+    ]
+  },
+  "miniChecks": {
+    "part1": [
+      {
+        "promptEs": "¿Qué palabra dice aquí?",
+        "promptKr": "바나나",
+        "answer": "Banana",
+        "options": [
+          "Café",
+          "Leche",
+          "Banana",
+          "Pizza"
+        ],
+        "explainEs": "ㅂ+ㅏ · ㄴ+ㅏ · ㄴ+ㅏ."
+      },
+      {
+        "promptEs": "¿Qué palabra dice aquí?",
+        "promptKr": "커피",
+        "answer": "Café",
+        "options": [
+          "Café",
+          "Drama",
+          "Radio",
+          "Pizza"
+        ],
+        "explainEs": "ㅋ+ㅓ (k con aire + ㅓ abierta) · ㅍ+ㅣ (p con aire + i)."
+      },
+      {
+        "promptEs": "¿Cómo se escribe la sílaba con ㄱ + ㅗ?",
+        "promptKr": "ㄱ + ㅗ",
+        "answer": "고",
+        "options": [
+          "가",
+          "구",
+          "거",
+          "고"
+        ],
+        "explainEs": "ㅗ es una vocal horizontal, por eso se coloca debajo de ㄱ → 고."
+      },
+      {
+        "promptEs": "¿Cómo suena ㅇ al inicio de la sílaba 아?",
+        "promptKr": "아",
+        "answer": "No tiene sonido (como la H muda)",
+        "options": [
+          "Suena como '-ng' nasal",
+          "No tiene sonido (como la H muda)",
+          "Suena como la J fuerte",
+          "Suena como 'm'"
+        ],
+        "explainEs": "Al inicio de sílaba, ㅇ solo acompaña a la vocal y es completamente muda."
+      },
+      {
+        "promptEs": "¿Qué palabra dice aquí?",
+        "promptKr": "드라마",
+        "answer": "Drama",
+        "options": [
+          "Radio",
+          "Leche",
+          "Drama",
+          "Mapa"
+        ],
+        "explainEs": "ㄷ+ㅡ (t/d suave al inicio + ㅡ con sonrisa) · ㄹ+ㅏ (r suave + a) · ㅁ+ㅏ (m + a)."
+      }
+    ],
+    "part2": [
+      {
+        "promptEs": "¿Qué vocal compuesta se forma al unir ㅗ + ㅏ?",
+        "promptKr": "ㅗ + ㅏ",
+        "answer": "ㅘ",
+        "options": [
+          "ㅝ",
+          "ㅘ",
+          "ㅚ",
+          "ㅟ"
+        ],
+        "explainEs": "ㅗ + ㅏ se unen en ㅘ y suenan como 'ua' en 'agua'."
+      },
+      {
+        "promptEs": "¿Qué vocal suena igual que ㅐ en el coreano actual?",
+        "promptKr": "ㅐ",
+        "answer": "ㅔ",
+        "options": [
+          "ㅏ",
+          "ㅓ",
+          "ㅣ",
+          "ㅔ"
+        ],
+        "explainEs": "En el habla cotidiana moderna, ㅐ y ㅔ suenan prácticamente iguales ('e')."
+      },
+      {
+        "promptEs": "¿Qué consonante de la familia ㅂ suelta más aire?",
+        "promptKr": "ㅂ · ㅃ · ㅍ",
+        "answer": "ㅍ",
+        "options": [
+          "ㅍ",
+          "ㅂ",
+          "ㅃ",
+          "ㅁ"
+        ],
+        "explainEs": "ㅍ es la consonante aspirada: libera una ráfaga clara de aire."
+      },
+      {
+        "promptEs": "¿Qué vocal suena como 'ue' aunque se escriba con ㅗ + ㅣ?",
+        "promptKr": "회사",
+        "answer": "ㅚ",
+        "options": [
+          "ㅟ",
+          "ㅢ",
+          "ㅚ",
+          "ㅘ"
+        ],
+        "explainEs": "ㅚ no se lee 'oi'; en coreano moderno suena 'ue' (회사)."
+      },
+      {
+        "promptEs": "¿Qué consonante doble aparece en '오빠'?",
+        "promptKr": "오빠",
+        "answer": "ㅃ",
+        "options": [
+          "ㄲ",
+          "ㅃ",
+          "ㄸ",
+          "ㅉ"
+        ],
+        "explainEs": "오빠 se forma con ㅇ+ㅗ y ㅃ+ㅏ (P tensa sin aire)."
+      }
+    ],
+    "part3": [
+      {
+        "promptEs": "¿Con cuál de los 7 sonidos finales se pronuncia 꽃?",
+        "promptKr": "꽃",
+        "answer": "ㄷ ([꼳])",
+        "options": [
+          "ㄱ ([꼭])",
+          "ㅂ ([꼽])",
+          "ㄹ ([꼴])",
+          "ㄷ ([꼳])"
+        ],
+        "explainEs": "ㅊ pertenece al grupo del sonido final representante ㄷ → [꼳]."
+      },
+      {
+        "promptEs": "¿Cómo suena ㄹ cuando aparece abajo como batchim (물)?",
+        "promptKr": "물",
+        "answer": "Como L final (igual que en 'sol')",
+        "options": [
+          "Como RR fuerte",
+          "Como L final (igual que en 'sol')",
+          "No tiene sonido",
+          "Como N nasal"
+        ],
+        "explainEs": "En posición de batchim, ㄹ siempre suena como L lateral."
+      },
+      {
+        "promptEs": "¿Cómo suena ㅇ cuando aparece abajo como batchim (방)?",
+        "promptKr": "방",
+        "answer": "Sonido nasal '-ng' (como en 'mango')",
+        "options": [
+          "Es muda igual que al inicio",
+          "Suena como M",
+          "Sonido nasal '-ng' (como en 'mango')",
+          "Suena como K detenida"
+        ],
+        "explainEs": "Al inicio es muda, pero abajo como batchim produce la nasal velar [ŋ] ('-ng')."
+      },
+      {
+        "promptEs": "¿Cuál es la pronunciación final de 밖?",
+        "promptKr": "밖",
+        "answer": "[박] (representante ㄱ)",
+        "options": [
+          "[박] (representante ㄱ)",
+          "[받] (representante ㄷ)",
+          "[밥] (representante ㅂ)",
+          "[방] (representante ㅇ)"
+        ],
+        "explainEs": "ㄱ, ㅋ y ㄲ en batchim se neutralizan en el representante ㄱ → [박]."
+      },
+      {
+        "promptEs": "En el doble batchim ㄺ de 닭, ¿qué consonante suena?",
+        "promptKr": "닭",
+        "answer": "La derecha: ㄱ ([닥])",
+        "options": [
+          "La izquierda: ㄹ ([달])",
+          "Suenan ambas a la vez",
+          "Ninguna suena",
+          "La derecha: ㄱ ([닥])"
+        ],
+        "explainEs": "Por regla general en ㄺ suena la consonante derecha (ㄱ): 닭 → [닥]."
+      }
+    ]
+  }
+}

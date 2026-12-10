@@ -497,45 +497,61 @@
     $$("section h2").filter(h => !h.closest(".rv") && !h.classList.contains("somos-title") && !h.classList.contains("sr-only")).forEach(h => h.classList.add("rv"));
     $$(".rv,.ls").forEach(el => RM ? el.classList.add("in") : io.observe(el));
 
-    /* 3 & 4. spotlight (--x, --y) & imán (.b --bx, --by) */
+    /* 3 & 4. spotlight (--x, --y) & imán (.b --bx, --by) — 마우스 전용 + 숨김 요소(0×0) 방어 */
     (() => {
       let ticking = false;
       let latestEvent = null;
 
+      const resetMagnet = (el) => {
+        el.style.removeProperty("--bx");
+        el.style.removeProperty("--by");
+      };
+
       addEventListener("pointermove", e => {
-        latestEvent = e; // 1. 최신 마우스 위치만 기억해둠
-        
+        if (e.pointerType !== "mouse") return;
+        latestEvent = e;
+
         if (!ticking) {
-          requestAnimationFrame(() => { // 2. 브라우저 렌더링 주기에 맞춤
-            if (!latestEvent) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
             const ev = latestEvent;
-            
+            latestEvent = null;
+            if (!ev || !ev.target || !ev.target.closest) return;
+
             const t = ev.target;
-            const c = t.closest && t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card");
+            const c = t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card");
             if (c) {
-              const r = c.getBoundingClientRect(); // 3. 부하가 걸리지 않도록 주기에 맞춰 안전하게 실행
-              c.style.setProperty("--x", ev.clientX - r.left + "px");
-              c.style.setProperty("--y", ev.clientY - r.top + "px");
+              const r = c.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0) {
+                c.style.setProperty("--x", ev.clientX - r.left + "px");
+                c.style.setProperty("--y", ev.clientY - r.top + "px");
+              }
             }
-            
-            const q = t.closest && t.closest(".b");
+
+            const q = t.closest(".b");
             if (q && !RM) {
               const r = q.getBoundingClientRect();
-              q.style.setProperty("--bx", (ev.clientX - r.left - r.width / 2) * .18 + "px");
-              q.style.setProperty("--by", (ev.clientY - r.top - r.height / 2) * .28 + "px");
+              if (r.width > 0 && r.height > 0) {
+                q.style.setProperty("--bx", (ev.clientX - r.left - r.width / 2) * .18 + "px");
+                q.style.setProperty("--by", (ev.clientY - r.top - r.height / 2) * .28 + "px");
+              } else {
+                resetMagnet(q);
+              }
             }
-            
-            ticking = false; // 4. 다음 움직임을 받을 준비 완료
           });
-          
-          ticking = true;
         }
       }, { passive: true });
-      
-      $$(".b").forEach(q => q.addEventListener("pointerleave", () => {
-        q.style.setProperty("--bx", "0px");
-        q.style.setProperty("--by", "0px");
-      }));
+
+      addEventListener("click", e => {
+        const q = e.target && e.target.closest && e.target.closest(".b");
+        if (q) {
+          latestEvent = null;
+          resetMagnet(q);
+        }
+      }, { capture: true, passive: true });
+
+      $$(".b").forEach(q => q.addEventListener("pointerleave", () => resetMagnet(q)));
     })();
 
     /* 5. Cursos: 3-Set 순환 링 버퍼(좌측 복제 4 + 중앙 원본 4 + 우측 복제 4 = 총 12장) 및 전 구간 버튼 인터랙션 보장 */

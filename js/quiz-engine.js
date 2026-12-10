@@ -1025,6 +1025,8 @@
   function hideFeedback() {
     dom.feedback.hidden = true;
     dom.feedback.classList.remove("is-correct", "is-wrong");
+    dom.btnNext.style.removeProperty("--bx");
+    dom.btnNext.style.removeProperty("--by");
   }
 
   function showFeedback({ isCorrect, title, detail, exampleKr, exampleEs }) {
@@ -1047,6 +1049,8 @@
     const isLast = s && s.index >= s.questions.length - 1;
     dom.btnNext.querySelector("span").textContent = isLast ? "Ver resultados" : "Continúa";
 
+    dom.btnNext.style.removeProperty("--bx");
+    dom.btnNext.style.removeProperty("--by");
     dom.feedback.hidden = false;
   }
 

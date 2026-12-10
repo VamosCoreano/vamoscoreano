@@ -1548,6 +1548,8 @@
     right: 0;
     bottom: 0;
     width: auto;
+    max-height: 75vh;
+    max-height: 75dvh;
     transform: none;
     flex-direction: column;
     align-items: stretch;
@@ -1560,9 +1562,15 @@
     animation: qzSheetUp 0.24s var(--ez-out) both;
   }
 
+  .qz-feedback-copy {
+    overflow-y: auto;
+    min-height: 0;
+  }
+
   .qz-next-btn {
     width: 100%;
     justify-content: center;
+    translate: none;
   }
 
   .qz-summary-card {

@@ -335,7 +335,7 @@
   min-height: 0;
   object-fit: contain;
   object-position: center bottom;
-  background: var(--text-on-feature);
+  background: transparent;
   display: block;
 }
 
