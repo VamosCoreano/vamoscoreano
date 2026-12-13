@@ -765,11 +765,6 @@
   color: var(--text-primary);
 }
 
-/* 기존 h2 밑줄 장식 제거 (중앙 대형 타이틀이므로 깔끔하게 유지) */
-.unete-title::after {
-  display: none;
-}
-
 /* Vívelo. 텍스트에 브랜드 블루 -> 오렌지 그라데이션 착색 */
 .unete-grad {
   font-style: normal;
@@ -1053,7 +1048,7 @@
   height: 44px;
   border-radius: 14px;
   background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-highlight) 50%, var(--accent-secondary) 100%);
-  color: var(--bg-surface);
+  color: var(--text-on-accent);
   display: grid;
   place-items: center;
   font-weight: 800;

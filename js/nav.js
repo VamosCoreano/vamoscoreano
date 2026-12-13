@@ -38,6 +38,8 @@
     const saved = getSavedTheme();
     if (saved) {
       d.dataset.theme = saved;
+    } else {
+      delete d.dataset.theme;
     }
   }
 
@@ -74,7 +76,7 @@
 
     const currentPath = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const logoHref = document.querySelector("header .logo")?.getAttribute("href") || "index.html";
-    const basePrefix = logoHref.startsWith("../") ? "../" : "";
+    const basePrefix = logoHref.startsWith("/") ? "/" : logoHref.startsWith("../") ? "../" : "";
     const activeNavHref = document.querySelector("header nav a.on")?.getAttribute("href") || "";
 
     // 1. 우측 상단 둥둥 떠 있는 햄버거 버튼 생성
@@ -300,151 +302,55 @@
   }
 
   /* ==========================================================================
-     [재사용 모듈] 서브 상단 캡슐 스위처 (SUB_NAV_GROUPS & mountSubCapsuleNav)
-     - Cursos / Recursos 및 향후 확장될 섹션에서 공통으로 재사용 가능한 선언형 구조
-     - 데스크톱 전용(모바일은 CSS에서 생략, 추후 햄버거 상세메뉴에 SUB_NAV_GROUPS 재사용 가능)
-     - 스크롤을 내리면 숨겨지고(.is-hidden), 올리면 다시 떠오르는 방향 감지 엔진 내장
+     [재사용 모듈] 공통 2단 서브바(.sub-bar) 미출시 항목 토스트 안내
+     - .sub-bar-tab.is-soon[data-soon-label] 클릭 시 Próximamente 안내 표시
      ========================================================================== */
-  const SUB_NAV_GROUPS = {
-    cursos: {
-      ariaLabel: "Submenú de cursos",
-      items: [
-        { id: "despegue", label: "Despegue", href: "class/despegue.html" },
-        { id: "ascenso", label: "Ascenso", href: "class/ascenso.html" },
-        { id: "viaje", label: "Viaje", href: "class/viaje.html" },
-        { id: "conversacion", label: "Conversación", href: "class/conversacion.html" }
-      ]
-    },
-    recursos: {
-      ariaLabel: "Submenú de recursos",
-      items: [
-        { id: "pdf", label: "Materiales PDF", href: "resource/pdf.html" },
-        { id: "guia", label: "Guías de Estudio", href: "resource/guia.html" },
-        { id: "podcast", label: "Podcast", href: "resource/podcast.html" }
-      ]
-    }
-  };
+  function mountSubBarSoonToast() {
+    const soonButtons = document.querySelectorAll(".sub-bar-tab.is-soon[data-soon-label]");
+    if (!soonButtons.length) return;
 
-  function resolveSubNavKey(currentPath, activeNavHref) {
-    const explicitKey = document.body.dataset.subnav?.toLowerCase();
-    if (explicitKey && SUB_NAV_GROUPS[explicitKey]) return explicitKey;
+    const toast = document.createElement("div");
+    toast.className = "sub-bar-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.hidden = true;
+    document.body.appendChild(toast);
 
-    if (
-      document.body.dataset.course ||
-      activeNavHref.endsWith("class.html") ||
-      currentPath === "class.html"
-    ) {
-      return "cursos";
-    }
+    let toastTimer = null;
+    let toastHideTimer = null;
 
-    if (
-      activeNavHref.endsWith("resource.html") ||
-      currentPath === "resource.html" ||
-      currentPath.endsWith("-resource.html")
-    ) {
-      return "recursos";
-    }
-
-    return null;
-  }
-
-  function mountSubCapsuleNav() {
-    if (document.querySelector(".sub-capsule-wrap")) return;
-    const header = document.querySelector("header");
-    if (!header) return;
-
-    const currentPath = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    const logoHref = document.querySelector("header .logo")?.getAttribute("href") || "index.html";
-    const basePrefix = logoHref.startsWith("../") ? "../" : "";
-    const activeNavHref = document.querySelector("header nav a.on")?.getAttribute("href") || "";
-
-    const groupKey = resolveSubNavKey(currentPath, activeNavHref);
-    if (!groupKey) return;
-
-    const group = SUB_NAV_GROUPS[groupKey];
-    if (!group || !group.items.length) return;
-
-    const activeCourseId = (
-      document.body.dataset.course ||
-      document.body.dataset.subitem ||
-      ""
-    ).toLowerCase();
-
-    const wrap = document.createElement("div");
-    wrap.className = "sub-capsule-wrap";
-
-    const capsule = document.createElement("div");
-    capsule.className = "sub-capsule";
-    capsule.setAttribute("role", "navigation");
-    capsule.setAttribute("aria-label", group.ariaLabel);
-
-    const frag = document.createDocumentFragment();
-    group.items.forEach((item, idx) => {
-      if (idx > 0) {
-        const dot = document.createElement("span");
-        dot.className = "sub-capsule-dot";
-        dot.setAttribute("aria-hidden", "true");
-        frag.appendChild(dot);
-      }
-
-      const itemFile = item.href.split("/").pop().toLowerCase();
-      const isActive = activeCourseId === item.id || currentPath === itemFile;
-
-      const a = document.createElement("a");
-      a.className = "sub-capsule-link" + (isActive ? " is-active" : "");
-      a.href = basePrefix + item.href;
-      a.textContent = item.label;
-      if (isActive) {
-        a.setAttribute("aria-current", "page");
-      }
-      frag.appendChild(a);
-    });
-
-    capsule.appendChild(frag);
-    wrap.appendChild(capsule);
-    header.insertAdjacentElement("afterend", wrap);
-
-    // 스크롤 방향 감지: 아래로 내리면 숨기고(.is-hidden), 위로 올리면 다시 떠오름
-    let lastY = Math.max(0, window.scrollY);
-    let subNavTicking = false;
-
-    const updateSubCapsuleVisibility = () => {
-      subNavTicking = false;
-      const y = Math.max(0, window.scrollY);
-      const delta = y - lastY;
-
-      if (y <= 24) {
-        wrap.classList.remove("is-hidden");
-        lastY = y;
-      } else if (delta > 6 && y > 56) {
-        wrap.classList.add("is-hidden");
-        lastY = y;
-      } else if (delta < -6) {
-        wrap.classList.remove("is-hidden");
-        lastY = y;
-      }
+    const hideToast = () => {
+      clearTimeout(toastTimer);
+      clearTimeout(toastHideTimer);
+      toast.classList.remove("is-visible");
+      toastHideTimer = setTimeout(() => {
+        if (!toast.classList.contains("is-visible")) {
+          toast.hidden = true;
+        }
+      }, 240);
     };
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!subNavTicking) {
-          requestAnimationFrame(updateSubCapsuleVisibility);
-          subNavTicking = true;
-        }
-      },
-      { passive: true }
-    );
+    const showToast = (label) => {
+      clearTimeout(toastTimer);
+      clearTimeout(toastHideTimer);
+      toast.textContent = `${label} · Próximamente`;
+      toast.hidden = false;
+      void toast.offsetWidth;
+      toast.classList.add("is-visible");
+      toastTimer = setTimeout(hideToast, 2200);
+    };
 
-    // 키보드 Tab 포커스 진입 시 숨겨진 캡슐 즉시 표시 (접근성 보장)
-    wrap.addEventListener("focusin", () => {
-      wrap.classList.remove("is-hidden");
+    soonButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const label = btn.dataset.soonLabel || btn.textContent.trim();
+        if (label) showToast(label);
+      });
     });
   }
 
   function initNavigation() {
     mountStripeMobileNav();
-    mountSubCapsuleNav();
+    mountSubBarSoonToast();
   }
 
   if (document.readyState === "loading") {
@@ -494,7 +400,6 @@
       io.unobserve(e.target);
     }), { threshold: .25 });
 
-    $$("section h2").filter(h => !h.closest(".rv") && !h.classList.contains("somos-title") && !h.classList.contains("sr-only")).forEach(h => h.classList.add("rv"));
     $$(".rv,.ls").forEach(el => RM ? el.classList.add("in") : io.observe(el));
 
     /* 3 & 4. spotlight (--x, --y) & imán (.b --bx, --by) — 마우스 전용 + 숨김 요소(0×0) 방어 */
@@ -520,7 +425,7 @@
             if (!ev || !ev.target || !ev.target.closest) return;
 
             const t = ev.target;
-            const c = t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card");
+            const c = t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card,.t1-action-card");
             if (c) {
               const r = c.getBoundingClientRect();
               if (r.width > 0 && r.height > 0) {

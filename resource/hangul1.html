@@ -3,20 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
     content="Hangul 1 para hispanohablantes: aprende las 10 vocales básicas, 14 consonantes básicas y combina tus primeras sílabas CV en coreano sin depender del inglés.">
   <title>Hangul 1 · Vocales, Consonantes y CV | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../css/token.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/resource.css">
-  <!-- Phase 3에서 공통 스타일 ../css/hangul.css 연결 예정 -->
+  <link rel="stylesheet" href="../css/hangul.css">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
@@ -44,14 +44,12 @@
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
-<body class="res-no-subnav" data-hangul-part="1">
+<body data-hangul-part="1">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -78,11 +76,10 @@
   </header>
 
   <main id="contenido" class="hg-main">
-    <div class="w hg-wrap">
-
-      <!-- [0] 상단 복귀 링크 & 한글 3부작 릴레이 스텝바 -->
-      <div class="hg-top-bar">
-        <a href="../resource.html" class="hg-back-link">
+    <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬) -->
+    <div class="sub-bar">
+      <div class="w sub-bar-inner">
+        <a href="../resource.html" class="sub-bar-back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -90,39 +87,96 @@
           <span>Volver a Recursos</span>
         </a>
 
-        <nav class="hg-series-nav" aria-label="Serie de Hangul">
-          <a href="hangul1.html" class="hg-step is-current" aria-current="page">1. Básicos (CV)</a>
-          <a href="hangul2.html" class="hg-step">2. Dobles y Compuestas</a>
-          <a href="hangul3.html" class="hg-step">3. Batchim</a>
+        <nav class="sub-bar-nav" aria-label="Serie de Hangul">
+          <a href="hangul1.html" class="sub-bar-tab is-current" aria-current="page">Parte I</a>
+          <a href="hangul2.html" class="sub-bar-tab">Parte II</a>
+          <a href="hangul3.html" class="sub-bar-tab">Parte III</a>
         </nav>
       </div>
+    </div>
 
-      <!-- [1] Hero 헤더 -->
+    <div class="w hg-wrap">
+
+      <!-- [1] Hero 헤더 (따뜻한 Tutear 온보딩) -->
       <section id="hg-hero" class="hg-hero" aria-labelledby="hg-title">
-        <span class="hg-part-badge">PARTE 1 DE 3</span>
-        <h1 id="hg-title" class="hg-title">Hangul 1 · Los 24 bloques básicos</h1>
+        <span class="hg-part-badge">PARTE 1 DE 3 · TU PRIMER PASO</span>
+        <h1 id="hg-title" class="hg-title">¿Primera vez con el coreano?<br>Llegaste al lugar correcto.</h1>
         <p class="hg-lead">
-          Aprende las 10 vocales básicas y 14 consonantes básicas, y combina tus primeras sílabas CV en coreano.
+          En serio, no te preocupes. Al principio parece un dibujo, pero te prometemos que es mucho más fácil de
+          lo que imaginas. Te lo explicamos paso a paso y desde el inicio.
         </p>
+        <nav class="hg-index" aria-label="Secciones de Hangul 1">
+          <a href="#hg-intro" class="hg-index-link"><span class="hg-index-num">00</span><span>¿Qué es el
+              Hangul?</span></a>
+          <a href="#hg-learn" class="hg-index-link"><span class="hg-index-num">01</span><span>Las 24 letras</span></a>
+          <a href="#hg-lab" class="hg-index-link"><span class="hg-index-num">02</span><span>Combina sílabas</span></a>
+          <a href="#hg-check" class="hg-index-link"><span class="hg-index-num">03</span><span>Prueba rápida</span></a>
+        </nav>
       </section>
 
-      <!-- [2] 기본 자모음 24자 학습 섹션 (Phase 3 구현 슬롯) -->
+      <!-- [00] 부담 덜어주기 인트로 — 한글이 뭐냐고? -->
+      <section id="hg-intro" class="hg-section hg-intro" aria-labelledby="hg-intro-title">
+        <div class="hg-intro-inner">
+          <span class="hg-sec-kicker">00 · Antes de empezar</span>
+          <h2 id="hg-intro-title" class="hg-sec-title">¿Qué es el Hangul (<span lang="ko">한글</span>)?</h2>
+          <p class="hg-intro-copy">
+            Piénsalo súper simple: es el <strong>alfabeto del coreano</strong>. Cada trazo representa un sonido, igual
+            que nuestras letras en español. Sí, tiene historia, lógica fonética y varios detalles fascinantes… pero
+            dejemos todo eso a un lado por ahora y vayamos directo a leer.
+          </p>
+
+          <details class="hg-aside">
+            <summary class="hg-aside-trigger">
+              <span>No, quiero saber más sobre el Hangul</span>
+              <svg class="hg-aside-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+
+            <div class="hg-aside-panel">
+              <ul class="hg-aside-list">
+                <li>
+                  <strong>No son «dibujos» que memorizar uno por uno:</strong> a diferencia de los caracteres chinos,
+                  aquí no memorizas miles de símbolos. Con las 24 letras básicas que verás hoy ya puedes leer cientos de
+                  palabras reales.
+                </li>
+                <li>
+                  <strong>Fue diseñado a propósito para aprenderse rápido:</strong> en 1443 el rey Sejong impulsó su
+                  creación para que cualquier persona pudiera aprender a leer sin años de estudio.
+                </li>
+                <li>
+                  <strong>Se agrupa en bloques, no en fila:</strong> en vez de escribir
+                  <span lang="ko">ㅎ-ㅏ-ㄴ</span> suelto, las letras se encajan en un cuadrito por sílaba →
+                  <strong lang="ko">한</strong>. Eso es exactamente lo que vas a probar en un minuto.
+                </li>
+              </ul>
+              <p class="hg-aside-close">
+                ¿Ves? Cero misterio. Ahora sí, bajemos a conocer las letras.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- [2] 기본 자모음 24자 학습 섹션 -->
       <section id="hg-learn" class="hg-section" aria-label="Vocales y consonantes básicas">
-        <!-- 기본 모음 10 / 기본 자음 14 카드 영역 -->
+        <div class="hg-status-box">Cargando los 24 bloques básicos…</div>
       </section>
 
-      <!-- [3] CV 실시간 조합 인터랙션 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-lab" class="hg-section" aria-label="Laboratorio de combinación CV">
-        <!-- 자음 14 × 모음 10 CV 블록 조합기 영역 -->
-      </section>
+      <!-- [3] CV 실시간 조합 인터랙션 섹션 -->
+      <section id="hg-lab" class="hg-section" aria-label="Laboratorio de combinación CV"></section>
 
-      <!-- [4] 초미니 CV 읽기 체크 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-check" class="hg-section" aria-label="Comprobación rápida CV">
-        <!-- 받침 없는 기초 단어 5문제 미니 체크 영역 -->
-      </section>
+      <!-- [4] 초미니 CV 읽기 체크 섹션 -->
+      <section id="hg-check" class="hg-section" aria-label="Comprobación rápida CV"></section>
 
       <!-- [5] 다음 파트 릴레이 CTA -->
       <section id="hg-next" class="hg-relay" aria-label="Siguiente paso">
+        <div class="hg-relay-copy">
+          <span class="hg-relay-kicker">Siguiente paso · Parte 2 de 3</span>
+          <p class="hg-relay-title">Consonantes dobles, comparación triple y vocales compuestas</p>
+          <p class="hg-relay-note">¿Qué tal? No era tan difícil, ¿verdad?</p>
+        </div>
         <a href="hangul2.html" class="b p">
           <span>Continúa con Hangul 2</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -142,7 +196,7 @@
     </div>
   </footer>
 
-  <!-- Phase 3에서 공통 인터랙션 엔진 ../js/hangul-engine.js 연결 예정 -->
+  <script src="../js/hangul-engine.js"></script>
   <script src="../js/nav.js"></script>
 </body>
 

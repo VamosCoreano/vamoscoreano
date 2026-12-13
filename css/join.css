@@ -49,13 +49,13 @@
 
 .join-hero .lead {
   font-size: clamp(var(--fs-sub), 2.2vw, var(--fs-title));
-  color: var(--mu);
+  color: var(--text-secondary);
   max-width: 36ch;
   margin: 0 auto;
 }
 
 .join-hero .lead strong {
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .scroll-indicator {
@@ -69,7 +69,7 @@
 .mouse {
   width: 24px;
   height: 38px;
-  border: 2px solid var(--mu);
+  border: 2px solid var(--text-secondary);
   border-radius: 99px;
   position: relative;
 }
@@ -82,7 +82,7 @@
   transform: translateX(-50%);
   width: 4px;
   height: 6px;
-  background: var(--mu);
+  background: var(--text-secondary);
   border-radius: 99px;
   animation: scrollWheel 1.5s infinite;
 }
@@ -104,7 +104,7 @@
 
 .problem-title {
   font-size: clamp(var(--fs-title), 4vw, var(--fs-hero));
-  color: var(--mu);
+  color: var(--text-secondary);
   margin-bottom: var(--s3);
   max-width: none;
 }
@@ -114,7 +114,7 @@
   font-family: var(--font-head);
   font-weight: 800;
   line-height: 1.2;
-  color: var(--ink);
+  color: var(--text-primary);
   max-width: 22ch;
   margin: 0 auto;
   letter-spacing: -0.02em;
@@ -150,16 +150,16 @@
 
 .feature-text p {
   font-size: var(--fs-sub);
-  color: var(--mu);
+  color: var(--text-secondary);
 }
 
 /* 5. Apple Style Mockup Windows */
 .glass-panel {
   position: relative;
-  background: color-mix(in srgb, var(--sf) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid color-mix(in srgb, var(--ln) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 40%, transparent);
   border-radius: 20px;
   box-shadow: 0 40px 80px -20px color-mix(in srgb, var(--shadow-ink) 50%, transparent);
   overflow: hidden;
@@ -343,11 +343,11 @@
 
 .boarding-pass {
   display: flex;
-  background: color-mix(in srgb, var(--sf) 85%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   border-radius: 24px;
-  border: 1px solid var(--ln);
+  border: 1px solid var(--border-subtle);
   box-shadow: 0 40px 100px -20px color-mix(in srgb, var(--shadow-ink) 60%, transparent);
   position: relative;
   overflow: hidden;
@@ -365,26 +365,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--text-primary);
   padding-bottom: var(--s2);
   margin-bottom: var(--s4);
 }
 
 .bp-logo   { margin-right: 0; }
-.bp-class { font-weight: 800; letter-spacing: 0.1em; color: var(--co); font-size: var(--fs-micro); }
+.bp-class { font-weight: 800; letter-spacing: 0.1em; color: var(--accent-secondary); font-size: var(--fs-micro); }
 
 .bp-title-area h2 { font-size: var(--fs-hero); margin-bottom: var(--s1); max-width: none; }
-.bp-title-area p { color: var(--mu); font-size: var(--fs-body); }
+.bp-title-area p { color: var(--text-secondary); font-size: var(--fs-body); }
 
 .bp-benefits { margin-top: var(--s4); }
 .bp-benefits ul { list-style: none; padding: 0; display: grid; gap: var(--s2); }
-.bp-benefits li { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-body); color: var(--ink); }
+.bp-benefits li { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-body); color: var(--text-primary); }
 .bp-benefits strong { color: var(--accent-primary); }
 
 /* Perforation Divider */
 .bp-divider {
   width: 2px;
-  background: repeating-linear-gradient(to bottom, var(--ln) 0, var(--ln) 8px, transparent 8px, transparent 16px);
+  background: repeating-linear-gradient(to bottom, var(--border-subtle) 0, var(--border-subtle) 8px, transparent 8px, transparent 16px);
   position: relative;
 }
 .bp-divider::before, .bp-divider::after {
@@ -396,7 +396,7 @@
   background: var(--bg-canvas);
   border-radius: 50%;
   transform: translateX(-50%);
-  border: 1px solid var(--ln);
+  border: 1px solid var(--border-subtle);
 }
 .bp-divider::before { top: -17px; border-top-color: transparent; border-left-color: transparent; transform: translateX(-50%) rotate(45deg); }
 .bp-divider::after { bottom: -17px; border-bottom-color: transparent; border-right-color: transparent; transform: translateX(-50%) rotate(45deg); }
@@ -412,10 +412,10 @@
   text-align: center;
 }
 
-.bp-price { margin-bottom: var(--s4); color: var(--ink); }
+.bp-price { margin-bottom: var(--s4); color: var(--text-primary); }
 .bp-price .currency { font-size: var(--fs-title); font-weight: 800; vertical-align: top; }
 .bp-price .amount { font-size: var(--fs-hero-impact); font-family: var(--font-head); font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
-.bp-price .period { display: block; font-size: var(--fs-micro); color: var(--mu); font-weight: 600; margin-top: 4px; }
+.bp-price .period { display: block; font-size: var(--fs-micro); color: var(--text-secondary); font-weight: 600; margin-top: 4px; }
 
 .barcode {
   display: flex;
@@ -425,7 +425,7 @@
   justify-content: center;
   margin-bottom: var(--s3);
 }
-.barcode i { background: var(--ink); height: 100%; }
+.barcode i { background: var(--text-primary); height: 100%; }
 .barcode i:nth-child(1) { width: 2px; } .barcode i:nth-child(2) { width: 6px; } .barcode i:nth-child(3) { width: 3px; }
 .barcode i:nth-child(4) { width: 8px; } .barcode i:nth-child(5) { width: 2px; } .barcode i:nth-child(6) { width: 5px; }
 .barcode i:nth-child(7) { width: 4px; } .barcode i:nth-child(8) { width: 2px; } .barcode i:nth-child(9) { width: 7px; }
@@ -485,7 +485,7 @@
 .guarantee {
   margin-top: var(--s4);
   font-size: var(--fs-micro);
-  color: var(--mu);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -554,7 +554,7 @@
   .feature-grid, .feature-grid.reverse { grid-template-columns: 1fr; gap: var(--s6); }
   .feature-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
   .boarding-pass { flex-direction: column; }
-  .bp-divider { width: 100%; height: 2px; background: repeating-linear-gradient(to right, var(--ln) 0, var(--ln) 8px, transparent 8px, transparent 16px); }
+  .bp-divider { width: 100%; height: 2px; background: repeating-linear-gradient(to right, var(--border-subtle) 0, var(--border-subtle) 8px, transparent 8px, transparent 16px); }
   .bp-divider::before { top: 50%; left: -17px; transform: translateY(-50%) rotate(45deg); }
   .bp-divider::after { top: 50%; right: -17px; left: auto; transform: translateY(-50%) rotate(45deg); }
   .bp-stub { width: 100%; border-top: none; }

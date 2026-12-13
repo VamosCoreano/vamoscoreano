@@ -3,12 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
     content="Curso Despegue: Tu coreano despega desde cero. Nivel PRE-A1 - A1. Domina el Hangul y logra tu primera comunicación básica.">
   <title>Despegue | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
@@ -41,14 +42,12 @@
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
-<body data-subnav="cursos" data-course="despegue">
+<body data-course="despegue">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -74,6 +73,29 @@
   </header>
 
   <main id="contenido">
+    <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬) -->
+    <div class="sub-bar is-flush">
+      <div class="w sub-bar-inner">
+        <a href="../class.html" class="sub-bar-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Volver a Cursos</span>
+        </a>
+
+        <nav class="sub-bar-nav" aria-label="Submenú de cursos">
+          <a href="despegue.html" class="sub-bar-tab is-current" aria-current="page">Despegue</a>
+          <button type="button" class="sub-bar-tab is-soon" aria-disabled="true" data-soon-label="Ascenso"
+            title="Próximamente">Ascenso</button>
+          <button type="button" class="sub-bar-tab is-soon" aria-disabled="true" data-soon-label="Viaje"
+            title="Próximamente">Viaje</button>
+          <button type="button" class="sub-bar-tab is-soon" aria-disabled="true" data-soon-label="Conversación"
+            title="Próximamente">Conversación</button>
+        </nav>
+      </div>
+    </div>
+
     <!-- [Section 1: HERO] -->
     <section class="course-hero">
       <div class="w course-hero-inner">
@@ -92,7 +114,7 @@
           <!-- Part 1: ¿Para quién es? -->
           <article class="prog-card prog-swoop rv" style="--d:1">
             <span class="prog-num" aria-hidden="true">01</span>
-            <h2 class="prog-question">¿Para quién es?</h2>
+            <h2 class="prog-question h2-bar">¿Para quién es?</h2>
             <p class="prog-copy">Para los que empiezan literalmente desde cero.</p>
             <p class="prog-desc">
               Desde las vocales y consonantes del Hangul, construyendo una base sólida paso a paso sin complicaciones.
@@ -102,7 +124,7 @@
           <!-- Part 2: ¿Qué lograremos? -->
           <article class="prog-card prog-swoop rv" style="--d:2">
             <span class="prog-num" aria-hidden="true">02</span>
-            <h2 class="prog-question">¿Qué lograremos?</h2>
+            <h2 class="prog-question h2-bar">¿Qué lograremos?</h2>
             <p class="prog-copy">Dominar el Hangul y lograr tu primera comunicación básica.</p>
             <p class="prog-desc">
               Aprenderás a leer y pronunciar correctamente el alfabeto coreano y a construir frases esenciales para
@@ -116,7 +138,7 @@
     <!-- [Section 3: PLAN DE VUELO (커리큘럼 아코디언 - 알약 필터 제거, 아코디언 원본 100% 유지)] -->
     <section id="temario" class="course-temario">
       <div class="w">
-        <h2 class="rv">Despegue, sesión por sesión</h2>
+        <h2 class="h2-bar rv">Despegue, sesión por sesión</h2>
         <p class="rv" style="--d:1">Abre cada clase para ver su gramática, contenidos y ejemplos.</p>
         <div class="tl" id="tl">
           <div class="rail"><i></i></div>
@@ -129,7 +151,7 @@
     <section id="modalidad" class="course-modalidad">
       <div class="w">
         <div class="modalidad-head">
-          <h2 class="rv">¿Cómo aprendemos?</h2>
+          <h2 class="h2-bar rv">¿Cómo aprendemos?</h2>
           <p class="modalidad-lead rv" style="--d:1">
             Elige la modalidad que mejor se adapte a tu ritmo y estilo de aprendizaje.
           </p>

@@ -1,24 +1,10 @@
 /* ==========================================================================
    js/resource.js — 리소스 페이지 전용 인터랙션 (메인 허브 + 서브페이지 공용)
-   1) .res-no-subnav 페이지에서 글로벌 nav.js의 상단 호버 알약 마운트를 무수정 차단
-   2) resource/pdf.html (#pdf-list) 확장형 아코디언 카드 이벤트 위임 (기존 로직 100% 보존)
-   3) resource.html (#res-filter-bar / #res-feed) 드롭다운·난이도·유형·등록순 필터 엔진
+   1) resource/pdf.html (#pdf-list) 확장형 아코디언 카드 이벤트 위임
+   2) resource.html (#res-filter-bar / #res-feed) 드롭다운·난이도·유형·등록순 필터 엔진
    ========================================================================== */
 
-/* 1. 상단 플로팅 호버 알약(.sub-capsule-wrap) 리소스 계열 전용 마운트 차단 가드
-   - js/nav.js 및 css/style.css를 일절 수정하지 않고, mountSubCapsuleNav() 첫 줄 가드를 통해
-     캡슐 DOM 생성과 스크롤 방향 감지 rAF 리스너 등록을 원천 차단합니다. */
-(function () {
-  if (!document.body || !document.body.classList.contains("res-no-subnav")) return;
-  if (document.querySelector(".sub-capsule-wrap")) return;
-
-  const guard = document.createElement("template");
-  guard.className = "sub-capsule-wrap";
-  guard.dataset.subnavGuard = "1";
-  document.body.appendChild(guard);
-})();
-
-/* 2. 리소스 서브페이지(resource/pdf.html) 전용 아코디언 인터랙션 (100% 보존) */
+/* 1. 리소스 서브페이지(resource/pdf.html) 전용 아코디언 인터랙션 */
 (function () {
   const list = document.getElementById("pdf-list");
   if (!list) return;

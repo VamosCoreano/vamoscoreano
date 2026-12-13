@@ -4,12 +4,6 @@
    y sistema de espaciado 8pt (--s1 a --s14).
    ========================================================================== */
 
-/* 상단 플로팅 호버 알약(.sub-capsule-wrap) 리소스 계열 전용 이중 방어 규칙
-   (글로벌 css/style.css 및 js/nav.js 무수정 보존) */
-.res-no-subnav .sub-capsule-wrap {
-  display: none !important;
-}
-
 /* ---------- [Sección 1] Hero Section — 1페이지 웰컴 스크린 정중앙 정렬 ---------- */
 .res-hero {
   min-height: calc(100svh - var(--header-h));
@@ -40,7 +34,7 @@
 .res-hero-lead {
   font-size: clamp(var(--fs-sub), 2.2vw, var(--fs-title));
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-primary);
   line-height: 1.35;
   max-width: 38ch;
   margin: 0 auto;
@@ -648,8 +642,8 @@
   position: relative;
   overflow: hidden;
   border-radius: 32px;
-  background: var(--sf);
-  border: 1px solid var(--ln);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   padding: var(--s8) var(--s6);
   text-align: center;
   display: flex;
@@ -671,7 +665,7 @@
   font-size: clamp(var(--fs-title), 4.8vw, var(--fs-hero));
   max-width: 20ch;
   margin-bottom: var(--s2);
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .res-trampolin-card h2::after {
@@ -681,14 +675,14 @@
 .res-trampolin-lead {
   font-size: var(--fs-sub);
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-primary);
   max-width: 42ch;
   margin: var(--s2) auto var(--s2);
 }
 
 .res-trampolin-sub {
   font-size: var(--fs-body);
-  color: var(--mu);
+  color: var(--text-secondary);
   max-width: 50ch;
   margin: 0 auto var(--s5);
 }
@@ -788,7 +782,7 @@
    ========================================================================== */
 .pdf-archive-main {
   min-height: calc(100svh - var(--header-h));
-  padding: var(--s11) 0 var(--s8);
+  padding: 0 0 var(--s8);
 }
 
 .pdf-archive-wrap {
@@ -798,6 +792,7 @@
 
 .pdf-page-head {
   text-align: center;
+  padding-top: var(--s3);
   margin-bottom: var(--s6);
 }
 
@@ -911,10 +906,6 @@
   max-width: none;
 }
 
-.pdf-card-title::after {
-  display: none;
-}
-
 /* 우측 끝 토글 아이콘 (+) */
 .pdf-card-toggle {
   width: 36px;
@@ -1026,7 +1017,7 @@
 
 @media (max-width: 760px) {
   .pdf-archive-main {
-    padding: var(--s9) 0 var(--s6);
+    padding: 0 0 var(--s6);
   }
 
   .pdf-card-trigger {
@@ -1135,10 +1126,6 @@
   color: var(--text-primary);
   margin: 0 0 var(--s1) 0;
   max-width: none;
-}
-
-.pod-title::after {
-  display: none;
 }
 
 .pod-meta {

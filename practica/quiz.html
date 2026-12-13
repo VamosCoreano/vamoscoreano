@@ -3,12 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
     content="Quiz interactivo y tarjetas de memoria en coreano de Vamos Coreano: practica vocabulario, lectura rápida, pares y flashcards sin registro, 100% para hispanohablantes.">
-  <title>Quiz y Memoria | VAMOS COREANO</title>
+  <title>Quiz y Memoria | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
@@ -44,11 +45,9 @@
 <body>
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -74,23 +73,35 @@
   </header>
 
   <main id="contenido" class="qz-main">
+    <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬 · 아레나 모드 시 자동 숨김) -->
+    <div id="qz-subbar" class="sub-bar">
+      <div class="w sub-bar-inner">
+        <a href="../practica.html" id="qz-subbar-home" class="sub-bar-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Volver a Práctica</span>
+        </a>
+        <button type="button" id="qz-btn-back-decks" class="sub-bar-back" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Cambiar tema</span>
+        </button>
+
+        <span id="qz-subbar-meta" class="sub-bar-meta">Sin registro · Práctica libre</span>
+        <span id="qz-setup-deck-badge" class="sub-bar-meta" hidden>TOPIK 1–2</span>
+      </div>
+    </div>
+
     <div class="w qz-wrap">
 
       <!-- =====================================================================
            [SCREEN 1] 글로벌 퀴즈 테마(덱) 선택
            ===================================================================== -->
       <section id="qz-screen-decks" class="qz-screen" aria-labelledby="qz-decks-title">
-        <div class="qz-top-bar">
-          <a href="../practica.html" class="qz-back-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Volver a Práctica</span>
-          </a>
-          <span class="qz-pill-badge">Sin registro · Práctica libre</span>
-        </div>
-
         <div class="qz-head">
           <h1 id="qz-decks-title" class="qz-title">Elige un tema de quiz</h1>
           <p class="qz-lead">
@@ -109,17 +120,6 @@
            [SCREEN 2] 모듈(Todos / Módulo 1~N) & 모드·문제 수 설정
            ===================================================================== -->
       <section id="qz-screen-setup" class="qz-screen" aria-labelledby="qz-setup-title" hidden>
-        <div class="qz-top-bar">
-          <button type="button" id="qz-btn-back-decks" class="qz-back-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Cambiar tema</span>
-          </button>
-          <span id="qz-setup-deck-badge" class="qz-pill-badge">TOPIK 1–2</span>
-        </div>
-
         <div class="qz-head">
           <h1 id="qz-setup-title" class="qz-title">TOPIK I · Vocabulario 1500</h1>
           <p id="qz-setup-subtitle" class="qz-lead">

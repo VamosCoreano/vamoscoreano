@@ -3,20 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
     content="Hangul 3 para hispanohablantes: domina el Batchim (las 7 consonantes finales representativas) y practica combinaciones CVC y CVCC en coreano.">
   <title>Hangul 3 · Batchim, 7 Sonidos Finales y CVC/CVCC | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../css/token.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/resource.css">
-  <!-- Phase 3에서 공통 스타일 ../css/hangul.css 연결 예정 -->
+  <link rel="stylesheet" href="../css/hangul.css">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
@@ -44,14 +44,12 @@
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
-<body class="res-no-subnav" data-hangul-part="3">
+<body data-hangul-part="3">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -78,11 +76,10 @@
   </header>
 
   <main id="contenido" class="hg-main">
-    <div class="w hg-wrap">
-
-      <!-- [0] 상단 복귀 링크 & 한글 3부작 릴레이 스텝바 -->
-      <div class="hg-top-bar">
-        <a href="../resource.html" class="hg-back-link">
+    <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬) -->
+    <div class="sub-bar">
+      <div class="w sub-bar-inner">
+        <a href="../resource.html" class="sub-bar-back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -90,49 +87,118 @@
           <span>Volver a Recursos</span>
         </a>
 
-        <nav class="hg-series-nav" aria-label="Serie de Hangul">
-          <a href="hangul1.html" class="hg-step">1. Básicos (CV)</a>
-          <a href="hangul2.html" class="hg-step">2. Dobles y Compuestas</a>
-          <a href="hangul3.html" class="hg-step is-current" aria-current="page">3. Batchim</a>
+        <nav class="sub-bar-nav" aria-label="Serie de Hangul">
+          <a href="hangul1.html" class="sub-bar-tab">Parte I</a>
+          <a href="hangul2.html" class="sub-bar-tab">Parte II</a>
+          <a href="hangul3.html" class="sub-bar-tab is-current" aria-current="page">Parte III</a>
         </nav>
       </div>
+    </div>
 
-      <!-- [1] Hero 헤더 -->
+    <div class="w hg-wrap">
+
+      <!-- [1] Hero 헤더 (따뜻한 Tutear 최종 단계) -->
       <section id="hg-hero" class="hg-hero" aria-labelledby="hg-title">
-        <span class="hg-part-badge">PARTE 3 DE 3</span>
-        <h1 id="hg-title" class="hg-title">Hangul 3 · Batchim y combinaciones CVC · CVCC</h1>
+        <span class="hg-part-badge">PARTE 3 DE 3 · EL ÚLTIMO BLOQUE</span>
+        <h1 id="hg-title" class="hg-title">Último paso: el Batchim (<span lang="ko">받침</span>).</h1>
         <p class="hg-lead">
-          Descubre cómo los 27 batchim se reducen a solo 7 sonidos finales y practica combinaciones CVC y CVCC.
+          Parece la parte más temida del Hangul, pero tiene un secreto brutal: aunque existan 27 consonantes finales por
+          escrito, al pronunciar todas se reducen a solo 7 sonidos.
         </p>
+        <nav class="hg-index" aria-label="Secciones de Hangul 3">
+          <a href="#hg-intro" class="hg-index-link"><span class="hg-index-num">00</span><span>¿Qué es el Batchim?</span></a>
+          <a href="#hg-learn" class="hg-index-link"><span class="hg-index-num">01</span><span>Los 7 sonidos finales</span></a>
+          <a href="#hg-doubles" class="hg-index-link"><span class="hg-index-num">02</span><span>Doble batchim (CVCC)</span></a>
+          <a href="#hg-lab" class="hg-index-link"><span class="hg-index-num">03</span><span>Combinador 3 pisos</span></a>
+          <a href="#hg-check" class="hg-index-link"><span class="hg-index-num">04</span><span>Prueba final</span></a>
+        </nav>
       </section>
 
-      <!-- [2] 7종성 대표음 & CVCC 겹받침 학습 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-learn" class="hg-section" aria-label="Las 7 consonantes finales y doble batchim">
-        <!-- 7종성 대표음 압축 맵 & 빈출 겹받침(CVCC) 실전 보드 영역 -->
+      <!-- [00] 친근한 인트로 — 받침이 뭐냐고? -->
+      <section id="hg-intro" class="hg-section hg-intro" aria-labelledby="hg-intro-title">
+        <div class="hg-intro-inner">
+          <span class="hg-sec-kicker">00 · Antes de empezar</span>
+          <h2 id="hg-intro-title" class="hg-sec-title">¿Qué es el Batchim y por qué es más fácil de lo que parece?</h2>
+          <p class="hg-intro-copy">
+            <strong>Batchim (<span lang="ko">받침</span>)</strong> significa literalmente «base» o «soporte»: es la
+            consonante que se apoya debajo de una sílaba (como la <strong lang="ko">ㄴ</strong> en
+            <strong lang="ko">한</strong> o la <strong lang="ko">ㅂ</strong> en <strong lang="ko">밥</strong>).
+            No tienes que memorizar 27 sonidos distintos: solo domina <strong>7 sonidos finales</strong> y una regla de
+            oro — <strong>no sueltes aire al final</strong>.
+          </p>
+
+          <details class="hg-aside">
+            <summary class="hg-aside-trigger">
+              <span>Quiero entender la regla de oro de los «sonidos detenidos»</span>
+              <svg class="hg-aside-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+
+            <div class="hg-aside-panel">
+              <ul class="hg-aside-list">
+                <li>
+                  <strong>4 sonidos fáciles y continuos (<span lang="ko">ㄴ, ㄹ, ㅁ, ㅇ</span>):</strong> suenan limpios
+                  como en español (<em>pan, sol, álbum, mango</em>). Recuerda solo dos giros: abajo,
+                  <strong lang="ko">ㄹ</strong> es siempre <strong>L</strong> y <strong lang="ko">ㅇ</strong> despierta
+                  como <strong>-ng</strong>.
+                </li>
+                <li>
+                  <strong>3 sonidos detenidos (<span lang="ko">ㄱ, ㄷ, ㅂ</span>):</strong> colocas la lengua o los
+                  labios para hacer K, T o P… y te detienes ahí sin abrir la boca ni añadir ninguna vocal. Por eso
+                  <strong lang="ko">옷</strong> (ropa), <strong lang="ko">꽃</strong> (flor) y
+                  <strong lang="ko">낮</strong> (día) cierran exactamente igual en <strong lang="ko">ㄷ [t̚]</strong>.
+                </li>
+                <li>
+                  <strong>¿Y cuando hay dos letras abajo (<span lang="ko">닭, 값</span>)?</strong> En sílaba aislada no
+                  se pronuncian las dos a la vez: solo sobrevive una. Abajo verás el Top 5 que cubre casi todo el
+                  coreano cotidiano.
+                </li>
+              </ul>
+              <p class="hg-aside-close">
+                Con esto tienes el mapa entero. Explora los 7 sonidos abajo y pruébalos en vivo.
+              </p>
+            </div>
+          </details>
+        </div>
       </section>
 
-      <!-- [3] CVC · CVCC 3단 블록 조합기 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-lab" class="hg-section" aria-label="Laboratorio de combinación CVC y CVCC">
-        <!-- 초성 + 모음 + 받침 3단 블록 조합기 & 대표음 발음 변환 영역 -->
+      <!-- [01] 7종성 대표음 압축 맵 섹션 -->
+      <section id="hg-learn" class="hg-section" aria-label="Las 7 consonantes finales representativas">
+        <div class="hg-status-box">Cargando el mapa de los 7 sonidos finales…</div>
       </section>
 
-      <!-- [4] 받침·CVC/CVCC 미니 체크 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-check" class="hg-section" aria-label="Comprobación rápida de Batchim">
-        <!-- 받침 대표음 및 CVC/CVCC 읽기 5문제 미니 체크 영역 -->
-      </section>
+      <!-- [02] CVCC 겹받침 실전 보드 섹션 -->
+      <section id="hg-doubles" class="hg-section" aria-label="Doble batchim CVCC"></section>
 
-      <!-- [5] 시리즈 완료 후 다음 단계 릴레이 CTA -->
+      <!-- [03] CVC · CVCC 3단 블록 조합기 섹션 -->
+      <section id="hg-lab" class="hg-section" aria-label="Laboratorio de combinación CVC y CVCC"></section>
+
+      <!-- [04] 받침·CVC/CVCC 최종 미니 체크 섹션 -->
+      <section id="hg-check" class="hg-section" aria-label="Comprobación final de Batchim"></section>
+
+      <!-- [05] 시리즈 완료 후 다음 단계 릴레이 CTA -->
       <section id="hg-next" class="hg-relay" aria-label="Siguiente paso después del Hangul">
-        <a href="hangul2.html" class="b">
-          <span>Repasa Hangul 2</span>
-        </a>
-        <a href="topik1.html" class="b p">
-          <span>Explora TOPIK I · 1500</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+        <div class="hg-relay-copy">
+          <span class="hg-relay-kicker">¡Serie Hangul completada!</span>
+          <p class="hg-relay-title">Ya lees cualquier palabra coreana. Da el salto al vocabulario esencial.</p>
+        </div>
+        <div class="hg-relay-actions">
+          <a href="hangul2.html" class="b">
+            <span>Repasa Hangul 2</span>
+          </a>
+          <a href="../practica/quiz.html" class="b">
+            <span>Practica con el Quiz</span>
+          </a>
+          <a href="topik1.html" class="b p">
+            <span>Explora TOPIK I · 1500</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
       </section>
 
     </div>
@@ -145,7 +211,7 @@
     </div>
   </footer>
 
-  <!-- Phase 3에서 공통 인터랙션 엔진 ../js/hangul-engine.js 연결 예정 -->
+  <script src="../js/hangul-engine.js"></script>
   <script src="../js/nav.js"></script>
 </body>
 

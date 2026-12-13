@@ -203,12 +203,12 @@
    [Despegue / Course Detail] Section 1: HERO (.course-hero)
    ========================================================================== */
 .course-hero {
-  min-height: calc(100svh - var(--header-h));
+  min-height: calc(100svh - var(--header-h) - var(--s6) - 1px);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--s8) 0 var(--s7);
+  padding: var(--s7) 0 var(--s7);
   overflow: hidden;
 }
 
@@ -519,7 +519,7 @@
 [aria-expanded=true] .pl {
   transform: rotate(135deg);
   background: var(--accent-secondary);
-  color: var(--bg-surface);
+  color: var(--text-on-accent);
 }
 
 .pn {
@@ -577,12 +577,12 @@
   border: 0;
 }
 
-.it.fin .no, .it.fin small { color: color-mix(in srgb, var(--bg-surface) 80%, transparent); }
+.it.fin .no, .it.fin small { color: color-mix(in srgb, var(--text-on-accent) 80%, transparent); }
 
 .rk {
   width: 30px;
   height: 30px;
-  color: var(--bg-surface);
+  color: var(--text-on-accent);
   animation: lf 1.8s ease-in-out infinite;
 }
 

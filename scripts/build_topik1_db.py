@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scripts/build_topik1_db.py
-TOPIK 1_E - DATABASE.csv (Single Source of Truth) -> 정제된 JSON / JS DB 자동 변환기
+scripts/source/TOPIK 1_E - DATABASE.csv (Single Source of Truth) -> 정제된 JSON / JS DB 자동 변환기
 
 사용법:
   python scripts/build_topik1_db.py
@@ -27,7 +27,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_CSV = ROOT_DIR / "TOPIK 1_E - DATABASE.csv"
+DEFAULT_CSV = ROOT_DIR / "scripts" / "source" / "TOPIK 1_E - DATABASE.csv"
 DEFAULT_OUT_DIR = ROOT_DIR / "data"
 
 REQUIRED_COLUMNS = [

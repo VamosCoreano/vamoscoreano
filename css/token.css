@@ -84,22 +84,9 @@
   --accent-secondary: var(--p-orange-500);
   --accent-highlight: var(--p-coral-500);
 
-  /* Semantic Spacing & Layout Aliases */
+  /* Semantic Spacing & Layout */
   --space-section-y:  var(--s12);
-  --space-card-pad:   var(--s3);
-  --space-stack-gap:  var(--s2);
   --header-h:         49px;
-
-  /* Short Aliases (Synchronized with Semantic Tokens) */
-  --bg:  var(--bg-canvas);
-  --sf:  var(--bg-surface);
-  --so:  var(--bg-tint-primary);
-  --ink: var(--text-primary);
-  --mu:  var(--text-secondary);
-  --ln:  var(--border-subtle);
-  --bl:  var(--accent-primary);
-  --co:  var(--accent-secondary);
-  --cr:  var(--accent-highlight);
 }
 
 /* 1. Desktop Only (761px+): Dark Mode Allowed */
@@ -123,14 +110,6 @@
 
       --accent-primary:   var(--p-blue-400);
       --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
-
-      --bg:  var(--bg-canvas);
-      --sf:  var(--bg-surface);
-      --so:  var(--bg-tint-primary);
-      --ink: var(--text-primary);
-      --mu:  var(--text-secondary);
-      --ln:  var(--border-subtle);
-      --bl:  var(--accent-primary);
     }
   }
 
@@ -152,14 +131,6 @@
 
     --accent-primary:   var(--p-blue-400);
     --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
-
-    --bg:  var(--bg-canvas);
-    --sf:  var(--bg-surface);
-    --so:  var(--bg-tint-primary);
-    --ink: var(--text-primary);
-    --mu:  var(--text-secondary);
-    --ln:  var(--border-subtle);
-    --bl:  var(--accent-primary);
   }
 }
 
@@ -182,14 +153,6 @@
 
   --accent-primary:   var(--p-blue-400);
   --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
-
-  --bg:  var(--bg-canvas);
-  --sf:  var(--bg-surface);
-  --so:  var(--bg-tint-primary);
-  --ink: var(--text-primary);
-  --mu:  var(--text-secondary);
-  --ln:  var(--border-subtle);
-  --bl:  var(--accent-primary);
 }
 
 /* 3. Mobile (760px and below) */
@@ -197,6 +160,5 @@
   :root {
     --header-h:        0px;
     --space-section-y: var(--s8);
-    --space-card-pad:  var(--s2);
   }
 }

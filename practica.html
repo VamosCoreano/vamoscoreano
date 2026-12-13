@@ -5,11 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
-    content="Practica coreano de forma interactiva en Vamos Coreano: quizzes, tarjetas de memoria y ejercicios dinámicos 100% para hispanohablantes, sin registro.">
+    content="Practica coreano de forma interactiva en Vamos Coreano: quizzes de vocabulario TOPIK I, laboratorio interactivo de Hangul en 3 partes y tarjetas de memoria 100% para hispanohablantes, sin registro.">
   <meta name="theme-color" content="#2563EB">
-  <title>Práctica | VAMOS COREANO</title>
+  <title>Práctica | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
@@ -29,7 +30,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://vamoscoreano.link/practica.html">
   <meta property="og:title" content="Práctica Interactiva de Coreano | Vamos Coreano">
-  <meta property="og:description" content="Toca, falla y domina el coreano. Entrena vocabulario y lectura en módulos interactivos gratuitos, 100% en español y sin registro.">
+  <meta property="og:description" content="Toca, falla y domina el coreano. Entrena vocabulario TOPIK I y combina bloques de Hangul en módulos interactivos gratuitos, 100% en español y sin registro.">
   <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -37,18 +38,16 @@
   <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Práctica Interactiva de Coreano | Vamos Coreano">
-  <meta name="twitter:description" content="Toca, falla y domina el coreano. Entrena vocabulario y lectura en módulos interactivos gratuitos, 100% en español y sin registro.">
+  <meta name="twitter:description" content="Toca, falla y domina el coreano. Entrena vocabulario TOPIK I y combina bloques de Hangul en módulos interactivos gratuitos, 100% en español y sin registro.">
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
 <body>
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -93,7 +92,7 @@
       <div class="w pr-modules-wrap">
         <div class="pr-section-head">
           <span class="pr-section-kicker">Módulos disponibles</span>
-          <h2 id="practica-modulos-title">Elige cómo entrenar</h2>
+          <h2 id="practica-modulos-title" class="h2-bar rv">Elige cómo entrenar</h2>
           <p>Herramientas prácticas diseñadas 100% para hispanohablantes. Entra y practica al instante.</p>
         </div>
 
@@ -133,8 +132,44 @@
             </div>
           </a>
 
-          <!-- [02] Próximamente (Slot de expansión futura) -->
-          <div class="pr-card pr-card-soon rv" style="--d:2" aria-disabled="true">
+          <!-- [02] Laboratorio de Hangul (Activo · enlace canónico a resource/hangul1.html) -->
+          <a href="resource/hangul1.html" class="pr-card pr-card-live rv" style="--d:2">
+            <span class="pr-card-watermark" aria-hidden="true" lang="ko">한글</span>
+
+            <div class="pr-card-top">
+              <div class="pr-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="8" height="8" rx="2" />
+                  <rect x="13" y="3" width="8" height="8" rx="2" />
+                  <rect x="3" y="13" width="18" height="8" rx="2" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="pr-card-body">
+              <h3>Laboratorio de Hangul</h3>
+              <p>
+                Aprende las 40 letras y el Batchim combinando bloques en tiempo real, con comparador de aire/tensión y
+                pruebas rápidas.
+              </p>
+              <p class="pr-mode-list">Parte 1: Básicos (CV) · Parte 2: Dobles y Compuestas · Parte 3: Batchim (CVC · CVCC)</p>
+            </div>
+
+            <div class="pr-card-foot">
+              <span class="pr-card-meta">Desde cero · 3 módulos</span>
+              <span class="pr-card-cta">
+                <span>Empieza con Hangul</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- [03] Próximamente (Slot de expansión futura) -->
+          <div class="pr-card pr-card-soon rv" style="--d:3" aria-disabled="true">
             <div class="pr-card-top">
               <div class="pr-card-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -147,10 +182,10 @@
             <div class="pr-card-body">
               <h3>Más laboratorios en camino</h3>
               <p>
-                Aquí sumaremos nuevas prácticas interactivas para construir bloques de Hangul, pronunciación y
-                gramática paso a paso.
+                Aquí sumaremos nuevas prácticas interactivas de pronunciación, reglas de sonido, gramática y
+                comprensión paso a paso.
               </p>
-              <p class="pr-mode-list">Hangul interactivo · Pronunciación · Gramática</p>
+              <p class="pr-mode-list">Reglas de pronunciación · Gramática · Comprensión</p>
             </div>
 
             <div class="pr-card-foot">

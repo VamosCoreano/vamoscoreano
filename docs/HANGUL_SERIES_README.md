@@ -125,5 +125,5 @@
 - [x] **Phase 0**: 3부작 아키텍처 설계 및 기준 문서(`docs/HANGUL_SERIES_README.md`) 고정
 - [x] **Phase 1**: `resource/hangul1.html`, `hangul2.html`, `hangul3.html` 기본 페이지 스캐폴딩 & SEO 메타 세팅
 - [x] **Phase 2**: 단일 통합 DB(`data/hangul-db.json`) 스키마 확정 및 데이터 구축
-- [ ] **Phase 3**: 공통 스타일(`css/hangul.css`) + 공통 인터랙션 엔진(`js/hangul-engine.js`) 구현 (Part 1 → Part 2 → Part 3 순차 적용)
-- [ ] **Phase 4**: `resource.html` 허브 카드 연결, `sitemap.xml` 등록 및 모바일/데스크톱 최종 검증
+- [x] **Phase 3**: 공통 스타일(`css/hangul.css`) + 공통 인터랙션 엔진(`js/hangul-engine.js`) 구현 (Part 1 → Part 2 → Part 3 순차 적용 완료)
+- [x] **Phase 4**: 진입점 연결 — **`resource.html` 공식 허브 카드(1장 → `hangul1.html`) + `practica.html` 2번 슬롯 바로가기(`resource/hangul1.html`, 3번 슬롯 `Próximamente` 유지) 동시 오픈**, `sitemap.xml` 등록 및 최종 검증 완료

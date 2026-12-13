@@ -5,11 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
-    content="Recursos gratuitos de coreano para hispanohablantes: materiales descargables en PDF, guías paso a paso y episodios de Vamos Coreano Podcast.">
-  <title>Recursos | VAMOS COREANO</title>
+    content="Recursos gratuitos de coreano para hispanohablantes: guía interactiva de Hangul en 3 partes, vocabulario TOPIK, materiales descargables en PDF y guías paso a paso.">
+  <title>Recursos | Vamos Coreano</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
@@ -30,7 +31,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://vamoscoreano.link/resource.html">
   <meta property="og:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta property="og:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: vocabulario TOPIK, PDFs descargables y guías.">
+  <meta property="og:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, vocabulario TOPIK y guías paso a paso.">
   <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -38,18 +39,16 @@
   <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta name="twitter:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: vocabulario TOPIK, PDFs descargables y guías.">
+  <meta name="twitter:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, vocabulario TOPIK y guías paso a paso.">
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
-<body class="res-hub-page res-no-subnav">
+<body class="res-hub-page">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -302,7 +301,7 @@
         <!-- 결과 건수 & 활성 필터 해제 칩 상태 줄 -->
         <div class="res-filter-status">
           <p class="res-result-count" id="res-result-count" aria-live="polite">
-            Mostrando <strong>1</strong> recurso
+            Mostrando <strong>2</strong> recursos
           </p>
           <div class="res-active-chips" id="res-active-chips" hidden></div>
         </div>
@@ -315,6 +314,31 @@
              data-date(YYYY-MM-DD)만 수정하면 JS 변경 없이 즉시 필터·정렬에 반영됩니다.
              ===================================================================== -->
         <div class="res-feed" id="res-feed">
+
+          <!-- [02] Guía · Desde cero (TOPIK 1–2) · 2026-12-13 -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-13">
+            <a href="resource/hangul1.html" class="res-card res-item-card" data-type="guia">
+              <div class="res-card-icon" aria-hidden="true" lang="ko">한</div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">Desde cero</span>
+                  <span class="res-badge res-badge-type">Guía</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <span class="res-card-extra">3 partes</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <time class="res-card-date" datetime="2026-12-13">13 dic 2026</time>
+                </div>
+                <h3>Hangul desde cero · Serie en 3 partes</h3>
+                <p>Domina las 40 letras y el Batchim paso a paso para oídos hispanohablantes: básicos (CV), dobles/compuestas y 7 sonidos finales.</p>
+              </div>
+              <span class="res-card-action" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </article>
 
           <!-- [01] Vocabulario · TOPIK 1–2 · 2026-12-08 -->
           <article class="res-card-wrap" data-level="topik-1-2" data-type="vocabulario" data-date="2026-12-08">
@@ -370,7 +394,7 @@
     <section class="res-trampolin">
       <div class="w">
         <div class="res-trampolin-card rv">
-          <h2 class="rv" style="--d:1">¿Te gustó el material gratuito?</h2>
+          <h2 class="h2-bar rv" style="--d:1">¿Te gustó el material gratuito?</h2>
           <p class="res-trampolin-lead rv" style="--d:2">
             Imagina lo que lograrás con nuestra comunidad privada.
           </p>

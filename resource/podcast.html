@@ -3,12 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description"
         content="Vamos Coreano Podcast: episodios en español sobre pronunciación, gramática y cultura coreana real. Escucha en línea o descarga cada episodio.">
     <title>Podcast | Vamos Coreano</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="../js/theme-init.js"></script>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
     <link rel="stylesheet"
@@ -25,14 +26,12 @@
     <link rel="manifest" href="../site.webmanifest">
 </head>
 
-<body class="res-no-subnav">
+<body>
     <div id="bar"></div>
     <div class="bg" aria-hidden="true">
-        <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-        <i class="orb"
-            style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-        <i class="orb"
-            style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+      <i class="orb"></i>
+      <i class="orb"></i>
+      <i class="orb"></i>
     </div>
 
     <header>
@@ -58,6 +57,20 @@
     </header>
 
     <main id="contenido" class="pdf-archive-main">
+        <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬) -->
+        <div class="sub-bar">
+            <div class="w sub-bar-inner">
+                <a href="../resource.html" class="sub-bar-back">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver a Recursos</span>
+                </a>
+                <span class="sub-bar-meta">Podcast</span>
+            </div>
+        </div>
+
         <div class="w pod-archive-wrap">
 
             <!-- [1] 심플한 페이지 타이틀 영역 (섹션 구분 없이 바로 에피소드 리스트로 이어짐) -->

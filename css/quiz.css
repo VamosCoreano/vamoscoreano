@@ -6,7 +6,7 @@
 
 .qz-main {
   min-height: calc(100svh - var(--header-h));
-  padding: var(--s4) 0 var(--s8);
+  padding: 0 0 var(--s8);
 }
 
 .qz-wrap {
@@ -23,12 +23,9 @@
   animation: qzScreenIn 0.28s var(--ez-out) both;
 }
 
-/* Neutralizar auto-reveal (.rv) que js/nav.js agrega a todos los section h2 */
-.qz-screen h2.rv,
-.qz-screen h2.rv:not(.in) {
-  opacity: 1;
-  transform: none;
-  transition: none;
+/* Screen 3 집중 아레나는 서브바가 숨겨지므로 상단 호흡 확보 */
+#qz-screen-arena {
+  padding-top: var(--s4);
 }
 
 @keyframes qzScreenIn {
@@ -42,48 +39,7 @@
   }
 }
 
-/* ---------- Barra superior común (Screen 1 y Screen 2) ---------- */
-.qz-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  margin-bottom: var(--s4);
-}
-
-.qz-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s1);
-  min-height: 40px;
-  padding: var(--s1) var(--s2);
-  border-radius: 99px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    color var(--dur-base) var(--ez-out),
-    border-color var(--dur-base) var(--ez-out),
-    background var(--dur-base) var(--ez-out),
-    transform var(--dur-fast) var(--ez-out);
-}
-
-.qz-back-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
-  transform: translateX(-2px);
-}
-
-.qz-back-btn svg {
-  flex: none;
-}
-
+/* 결과 카드 상단 뱃지 (#qz-summary-kicker) */
 .qz-pill-badge {
   display: inline-flex;
   align-items: center;
@@ -238,10 +194,6 @@
   max-width: none;
 }
 
-.qz-deck-body h2::after {
-  display: none;
-}
-
 .qz-deck-body p {
   font-size: var(--fs-micro);
   line-height: 1.55;
@@ -301,10 +253,6 @@
   color: var(--text-primary);
   margin: 0;
   max-width: none;
-}
-
-.qz-block-title::after {
-  display: none;
 }
 
 .qz-block-meta {
@@ -1432,10 +1380,6 @@
   max-width: none;
 }
 
-.qz-mistakes-title::after {
-  display: none;
-}
-
 .qz-mistakes-list {
   display: flex;
   flex-direction: column;
@@ -1495,7 +1439,11 @@
 /* ---------- Responsive: Breakpoint 2 (760px — Móvil Oficial) ---------- */
 @media (max-width: 760px) {
   .qz-main {
-    padding: var(--s8) 0 var(--s6);
+    padding: 0 0 var(--s6);
+  }
+
+  #qz-screen-arena {
+    padding-top: var(--s9);
   }
 
   .qz-title {

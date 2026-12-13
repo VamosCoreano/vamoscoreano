@@ -3,20 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
     content="Hangul 2 para hispanohablantes: domina las 5 consonantes dobles, las 11 vocales compuestas y compara los 3 tipos de consonantes del coreano de forma interactiva.">
   <title>Hangul 2 · Consonantes Dobles y Vocales Compuestas | Vamos Coreano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../css/token.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/resource.css">
-  <!-- Phase 3에서 공통 스타일 ../css/hangul.css 연결 예정 -->
+  <link rel="stylesheet" href="../css/hangul.css">
   <meta name="theme-color" content="#2563EB">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
@@ -44,14 +44,12 @@
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
-<body class="res-no-subnav" data-hangul-part="2">
+<body data-hangul-part="2">
   <div id="bar"></div>
   <div class="bg" aria-hidden="true">
-    <i class="orb" style="--c:var(--accent-primary);width:46vmax;height:46vmax;left:-12vmax;top:-10vmax"></i>
-    <i class="orb"
-      style="--c:var(--accent-secondary);width:38vmax;height:38vmax;right:-12vmax;top:30vh;animation-delay:-7s"></i>
-    <i class="orb"
-      style="--c:var(--accent-highlight);width:34vmax;height:34vmax;left:20vw;bottom:-16vmax;animation-delay:-13s"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
   </div>
 
   <header>
@@ -78,11 +76,10 @@
   </header>
 
   <main id="contenido" class="hg-main">
-    <div class="w hg-wrap">
-
-      <!-- [0] 상단 복귀 링크 & 한글 3부작 릴레이 스텝바 -->
-      <div class="hg-top-bar">
-        <a href="../resource.html" class="hg-back-link">
+    <!-- [0] 2단 풀폭 서브바 (헤더 49px · 1120px 수직 일직선 정렬) -->
+    <div class="sub-bar">
+      <div class="w sub-bar-inner">
+        <a href="../resource.html" class="sub-bar-back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -90,49 +87,111 @@
           <span>Volver a Recursos</span>
         </a>
 
-        <nav class="hg-series-nav" aria-label="Serie de Hangul">
-          <a href="hangul1.html" class="hg-step">1. Básicos (CV)</a>
-          <a href="hangul2.html" class="hg-step is-current" aria-current="page">2. Dobles y Compuestas</a>
-          <a href="hangul3.html" class="hg-step">3. Batchim</a>
+        <nav class="sub-bar-nav" aria-label="Serie de Hangul">
+          <a href="hangul1.html" class="sub-bar-tab">Parte I</a>
+          <a href="hangul2.html" class="sub-bar-tab is-current" aria-current="page">Parte II</a>
+          <a href="hangul3.html" class="sub-bar-tab">Parte III</a>
         </nav>
       </div>
+    </div>
 
-      <!-- [1] Hero 헤더 -->
+    <div class="w hg-wrap">
+
+      <!-- [1] Hero 헤더 (따뜻한 Tutear 이어받기) -->
       <section id="hg-hero" class="hg-hero" aria-labelledby="hg-title">
-        <span class="hg-part-badge">PARTE 2 DE 3</span>
-        <h1 id="hg-title" class="hg-title">Hangul 2 · Consonantes dobles y vocales compuestas</h1>
+        <span class="hg-part-badge">PARTE 2 DE 3 · LOS 16 BLOQUES RESTANTES</span>
+        <h1 id="hg-title" class="hg-title">¿Ya lees las 24 básicas?<br>Ahora completamos las 40.</h1>
         <p class="hg-lead">
-          Compara los 3 tipos de consonantes del coreano y entiende las 11 vocales compuestas con fórmulas visuales claras.
+          No te asustes al ver letras dobles o compuestas: no empiezas de cero. Las 5 consonantes dobles y 11 vocales
+          compuestas nacen de combinar exactamente lo que ya viste en Hangul 1.
         </p>
+        <nav class="hg-index" aria-label="Secciones de Hangul 2">
+          <a href="#hg-intro" class="hg-index-link"><span class="hg-index-num">00</span><span>El truco de hoy</span></a>
+          <a href="#hg-learn" class="hg-index-link"><span class="hg-index-num">01</span><span>Compara consonantes</span></a>
+          <a href="#hg-vowels" class="hg-index-link"><span class="hg-index-num">02</span><span>11 vocales compuestas</span></a>
+          <a href="#hg-lab" class="hg-index-link"><span class="hg-index-num">03</span><span>Combinador 19 × 21</span></a>
+          <a href="#hg-check" class="hg-index-link"><span class="hg-index-num">04</span><span>Prueba rápida</span></a>
+        </nav>
       </section>
 
-      <!-- [2] 자음 3중 비교 & 복합 모음 공식 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-learn" class="hg-section" aria-label="Comparación de consonantes y vocales compuestas">
-        <!-- 평음·격음·경음 5계열 비교기 & 복합 모음 11자 공식 카드 영역 -->
+      <!-- [00] 친근한 인트로 — 왜 어렵지 않은가 -->
+      <section id="hg-intro" class="hg-section hg-intro" aria-labelledby="hg-intro-title">
+        <div class="hg-intro-inner">
+          <span class="hg-sec-kicker">00 · Antes de empezar</span>
+          <h2 id="hg-intro-title" class="hg-sec-title">La buena noticia: no hay que memorizar desde cero</h2>
+          <p class="hg-intro-copy">
+            Si ya reconoces <strong lang="ko">ㄱ</strong>, ya entiendes <strong lang="ko">ㄲ</strong>. Si ya sabes
+            <strong lang="ko">ㅗ</strong> y <strong lang="ko">ㅏ</strong>, al juntarlos sale
+            <strong lang="ko">ㅘ</strong>. Hoy el secreto no es estudiar el doble, sino sentir
+            <strong>cuánto aire</strong> y <strong>cuánta tensión</strong> pones al pronunciar.
+          </p>
+
+          <details class="hg-aside">
+            <summary class="hg-aside-trigger">
+              <span>Quiero entender los 3 niveles de consonantes en 20 segundos</span>
+              <svg class="hg-aside-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+
+            <div class="hg-aside-panel">
+              <ul class="hg-aside-list">
+                <li>
+                  <strong>Suaves (<span lang="ko">ㄱ ㄷ ㅂ ㅅ ㅈ</span>):</strong> salen relajadas, con un poco de aire
+                  natural y sin apretar la garganta.
+                </li>
+                <li>
+                  <strong>Tensas / Dobles (<span lang="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span>):</strong> aprietas un instante y sueltas
+                  en seco con <strong>cero aire</strong> — en realidad se parecen muchísimo a nuestra P, T y K secas del
+                  español.
+                </li>
+                <li>
+                  <strong>Con aire (<span lang="ko">ㅋ ㅌ ㅍ ㅊ</span>):</strong> misma posición de la boca, pero
+                  liberando una ráfaga clara de aire frente a tus labios (nota que <span lang="ko">ㅅ / ㅆ</span> forma
+                  un par binario, sin versión aspirada).
+                </li>
+              </ul>
+              <p class="hg-aside-close">
+                Ahora compáralas cara a cara abajo y vas a ver la diferencia al instante.
+              </p>
+            </div>
+          </details>
+        </div>
       </section>
 
-      <!-- [3] 확장 CV 조합 인터랙션 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-lab" class="hg-section" aria-label="Laboratorio extendido CV">
-        <!-- 19자음 × 21모음 확장 CV 블록 조합기 영역 -->
+      <!-- [01] 자음 5계열 3중 대립 비교 섹션 -->
+      <section id="hg-learn" class="hg-section" aria-label="Comparación de consonantes">
+        <div class="hg-status-box">Cargando el comparador de consonantes…</div>
       </section>
 
-      <!-- [4] 쌍자음·복합모음 미니 체크 섹션 (Phase 3 구현 슬롯) -->
-      <section id="hg-check" class="hg-section" aria-label="Comprobación rápida de dobles y compuestas">
-        <!-- 쌍자음·복합모음 5문제 미니 체크 영역 -->
-      </section>
+      <!-- [02] 복합 모음 11자 공식 분해 섹션 -->
+      <section id="hg-vowels" class="hg-section" aria-label="Vocales compuestas"></section>
 
-      <!-- [5] 이전/다음 파트 릴레이 CTA -->
+      <!-- [03] 확장 19 × 21 CV 조합 인터랙션 섹션 -->
+      <section id="hg-lab" class="hg-section" aria-label="Laboratorio extendido CV"></section>
+
+      <!-- [04] 쌍자음·복합모음 미니 체크 섹션 -->
+      <section id="hg-check" class="hg-section" aria-label="Comprobación rápida de dobles y compuestas"></section>
+
+      <!-- [05] 이전/다음 파트 릴레이 CTA -->
       <section id="hg-next" class="hg-relay" aria-label="Navegación de la serie">
-        <a href="hangul1.html" class="b">
-          <span>Repasa Hangul 1</span>
-        </a>
-        <a href="hangul3.html" class="b p">
-          <span>Continúa con Hangul 3</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+        <div class="hg-relay-copy">
+          <span class="hg-relay-kicker">Siguiente paso · Parte 3 de 3</span>
+          <p class="hg-relay-title">Consonantes finales (Batchim), 7 sonidos y bloques CVC · CVCC</p>
+        </div>
+        <div class="hg-relay-actions">
+          <a href="hangul1.html" class="b">
+            <span>Repasa Hangul 1</span>
+          </a>
+          <a href="hangul3.html" class="b p">
+            <span>Continúa con Hangul 3</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
       </section>
 
     </div>
@@ -145,7 +204,7 @@
     </div>
   </footer>
 
-  <!-- Phase 3에서 공통 인터랙션 엔진 ../js/hangul-engine.js 연결 예정 -->
+  <script src="../js/hangul-engine.js"></script>
   <script src="../js/nav.js"></script>
 </body>
 

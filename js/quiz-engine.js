@@ -612,6 +612,10 @@
     screenArena: document.getElementById("qz-screen-arena"),
     screenSummary: document.getElementById("qz-screen-summary"),
 
+    subbar: document.getElementById("qz-subbar"),
+    subbarHome: document.getElementById("qz-subbar-home"),
+    subbarMeta: document.getElementById("qz-subbar-meta"),
+
     deckGrid: document.getElementById("qz-deck-grid"),
     loadError: document.getElementById("qz-load-error"),
 
@@ -723,6 +727,13 @@
     dom.screenSetup.hidden = name !== "setup";
     dom.screenArena.hidden = name !== "arena";
     dom.screenSummary.hidden = name !== "summary";
+
+    if (dom.subbar) dom.subbar.hidden = name === "arena";
+    if (dom.subbarHome) dom.subbarHome.hidden = name === "setup";
+    if (dom.btnBackDecks) dom.btnBackDecks.hidden = name !== "setup";
+    if (dom.subbarMeta) dom.subbarMeta.hidden = name === "setup";
+    if (dom.setupBadge) dom.setupBadge.hidden = name !== "setup";
+
     if (name !== "arena") hideFeedback();
     window.scrollTo({ top: 0, behavior: "instant" });
   }

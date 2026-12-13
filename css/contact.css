@@ -31,33 +31,6 @@
   }
 }
 
-/* ---------- Orbes de fondo (aurora) ---------- */
-.contact-page .orb-a {
-  --c: var(--accent-primary);
-  width: 46vmax;
-  height: 46vmax;
-  left: -12vmax;
-  top: -10vmax;
-}
-
-.contact-page .orb-b {
-  --c: var(--accent-secondary);
-  width: 38vmax;
-  height: 38vmax;
-  right: -12vmax;
-  top: 30vh;
-  animation-delay: -7s;
-}
-
-.contact-page .orb-c {
-  --c: var(--accent-highlight);
-  width: 34vmax;
-  height: 34vmax;
-  left: 20vw;
-  bottom: -16vmax;
-  animation-delay: -13s;
-}
-
 /* ---------- [Sección 1] Hero: El Saludo ---------- */
 .contact-hero {
   min-height: calc(88svh - var(--header-h));
@@ -80,7 +53,7 @@
   font-size: var(--fs-sub);
   font-weight: 500;
   line-height: 1.45;
-  color: var(--mu);
+  color: var(--text-secondary);
 }
 
 /* ---------- [Sección 2] Los Canales ---------- */
@@ -259,11 +232,11 @@
   gap: var(--s4);
   padding: var(--s6) var(--s5);
   border-radius: 32px;
-  border: 1px solid var(--ln);
-  background: color-mix(in srgb, var(--sf) 88%, transparent);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 28px 60px -20px color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 28px 60px -20px color-mix(in srgb, var(--shadow-ink) 14%, transparent);
   transition: border-color .35s;
 }
 
@@ -274,7 +247,7 @@
 .cta-banner-card h3 {
   max-width: 20ch;
   font-size: clamp(var(--fs-sub), 3vw, var(--fs-title));
-  color: var(--ink);
+  color: var(--text-primary);
   text-wrap: balance;
 }
 
@@ -303,8 +276,8 @@
   gap: var(--s4);
   padding: var(--s5) var(--s4);
   border-radius: 32px;
-  border: 1px solid var(--ln);
-  background: var(--sf);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   transition: border-color .35s, box-shadow .35s;
 }
 
@@ -352,7 +325,7 @@
   font-size: var(--fs-sub);
   font-weight: 800;
   letter-spacing: -.02em;
-  color: var(--bg);
+  color: var(--text-on-accent);
 }
 
 .julio-avatar img {
@@ -367,7 +340,7 @@
 .julio-text h3 {
   max-width: 24ch;
   font-size: clamp(var(--fs-sub), 3.2vw, var(--fs-title));
-  color: var(--ink);
+  color: var(--text-primary);
   text-wrap: balance;
 }
 
@@ -389,7 +362,7 @@
   font-size: var(--fs-body);
   font-weight: 800;
   letter-spacing: -.01em;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .julio-actions-row {

@@ -67,7 +67,7 @@
 
 /* 앞면(기본 상태): 'Hyunho Lee.' 정면 표시 */
 .name-es {
-  color: var(--ink);
+  color: var(--text-primary);
   transform-origin: 50% 0%;
   transform: rotateX(0deg) translateY(0);
   opacity: 1;
@@ -75,7 +75,7 @@
 
 /* 뒷면(대기 상태): '이현호.' 아래쪽에서 90도 접혀 대기 */
 .name-kr {
-  color: var(--ink);
+  color: var(--text-primary);
   font-weight: 800;
   letter-spacing: -0.02em;
   transform-origin: 50% 100%;
@@ -120,7 +120,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--s2);             /* 01, 02, 03 각 줄 사이 간격 16px */
-  border-left: 2px solid var(--ln); /* 좌측에 얇은 수직 가이드라인을 두어 좌정렬 기준선을 시각적으로 고정 */
+  border-left: 2px solid var(--border-subtle); /* 좌측에 얇은 수직 가이드라인을 두어 좌정렬 기준선을 시각적으로 고정 */
   padding-left: var(--s3);    /* 가이드라인에서 24px 띄움 */
 }
 
@@ -154,7 +154,7 @@
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 /* [키프레임 A] 왼쪽에서 날아와 감속(이징)하며 좌정렬 기준선에 착! 붙는 모션 */
@@ -220,7 +220,7 @@
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--co);
+  color: var(--accent-secondary);
 }
 
 .story .big { margin-bottom: var(--s2); }
@@ -238,7 +238,7 @@
   display: flex;
   gap: var(--s2);
   align-items: baseline;
-  color: var(--mu);
+  color: var(--text-secondary);
 }
 
 .enemy li::before {
@@ -246,10 +246,10 @@
   flex: none;
   font-family: var(--font-head);
   font-weight: 800;
-  color: var(--co);
+  color: var(--accent-secondary);
 }
 
-.enemy strong { color: var(--ink); }
+.enemy strong { color: var(--text-primary); }
 
 /* La Misión */
 .story .q { margin: var(--s2) 0 0; }
@@ -258,7 +258,7 @@
   font-size: var(--fs-sub);
   font-weight: 600;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 /* Tarjetas de valores: se revelan en cascada */
@@ -379,11 +379,6 @@
   clip-path: inset(-0.25em 0% -0.08em 0);
 }
 
-/* 기존 h2 하단 주황색 짧은 바 제거 */
-.mision-sec .somos-title::after {
-  display: none;
-}
-
 /* 왕큰글씨 본문: Bricolage Grotesque 헤드라인 폰트 + 묵직한 타이틀 스케일 */
 .mision-giant {
   font-family: var(--font-head);
@@ -432,7 +427,7 @@
   font-weight: 800;
   font-size: var(--fs-hero-impact);
   letter-spacing: -0.04em;
-  color: var(--bg-surface); /* [수정] 미정의 --light-sf -> --bg-surface */
+  color: var(--text-on-accent);
 }
 
 .julio-photo img {
@@ -488,7 +483,7 @@
   font-size: var(--fs-sub);
   font-weight: 800;
   letter-spacing: -.02em;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 @media(max-width: 760px) {
@@ -500,5 +495,5 @@
 .about-cta .b.p {
   background: var(--accent-secondary);
   border-color: var(--accent-secondary);
-  color: var(--bg-surface);
+  color: var(--text-on-accent);
 }
