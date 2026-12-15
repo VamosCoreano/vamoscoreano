@@ -12,6 +12,9 @@ _site/
 dist/
 build/
 assets/pdf/*.pdf
+normas_staging/
+token_fire/
+audit_staging/
 
 # OS & editor files
 .DS_Store

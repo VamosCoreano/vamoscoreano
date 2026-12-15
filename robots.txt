@@ -3,5 +3,6 @@ Allow: /
 Disallow: /imshi/
 Disallow: /scripts/
 Disallow: /docs/
+Disallow: /token_fire/
 
 Sitemap: https://vamoscoreano.link/sitemap.xml
