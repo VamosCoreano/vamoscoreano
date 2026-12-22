@@ -518,7 +518,8 @@
 
 .res-card[data-type="audio"] .res-badge-type {
   background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-  color: var(--accent-secondary);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 35%, transparent);
 }
 
 .res-card[data-type="guia"] .res-badge-type {
@@ -1098,6 +1099,23 @@
 
 .pod-card:hover .pod-cover img {
   transform: scale(1.04);
+}
+
+.pod-cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  color: var(--text-secondary);
+}
+
+.pod-cover-ep {
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
 }
 
 /* 우측: 에피소드 타이틀 + 메타(듀레이션) + 하단 액션 바 */

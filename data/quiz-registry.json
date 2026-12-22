@@ -15,6 +15,21 @@
       "moduleCount": 12,
       "status": "active",
       "supportedModes": ["mixed", "mc", "tf", "match", "flashcard"]
+    },
+    {
+      "id": "particulas",
+      "title": "Partículas Esenciales · 180 Frases",
+      "subtitle": "Entrena las 10 familias clave de partículas coreanas (은/는, 이/가, 을/를, 에/에서, (으)로, 도/만, 에게, 부터~까지, 의, 보다) en 10 módulos progresivos.",
+      "badge": "TOPIK 1–2",
+      "accent": "orange",
+      "dataUrl": "../data/particulas-quiz-deck.json",
+      "fallbackScript": "../data/particulas-quiz-deck.js",
+      "fallbackGlobal": "PARTICULAS_QUIZ_DB",
+      "moduleLabel": "Módulo",
+      "wordCount": 180,
+      "moduleCount": 10,
+      "status": "active",
+      "supportedModes": ["mixed", "mc", "tf", "match", "flashcard"]
     }
   ]
 }

@@ -402,6 +402,10 @@
 /* ==========================================================================
    [Despegue / Course Detail] Section 3: PLAN DE VUELO (syllabus / .course-temario)
    ========================================================================== */
+.course-temario {
+  overflow-x: clip;
+}
+
 .course-temario .tl {
   margin-top: var(--s5);
 }
@@ -572,12 +576,12 @@
 }
 
 .it.fin .rw {
-  background: linear-gradient(120deg, var(--accent-primary), var(--accent-highlight));
+  background: var(--accent-primary);
   color: var(--text-on-accent);
   border: 0;
 }
 
-.it.fin .no, .it.fin small { color: color-mix(in srgb, var(--text-on-accent) 80%, transparent); }
+.it.fin .no, .it.fin small { color: color-mix(in srgb, var(--text-on-accent) 92%, transparent); }
 
 .rk {
   width: 30px;

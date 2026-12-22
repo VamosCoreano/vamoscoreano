@@ -37,6 +37,19 @@ body::before {
   font-family: var(--font-body);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -723,13 +736,11 @@ nav.sub-bar-nav button.sub-bar-tab.is-soon:hover {
   text-align: center;
 }
 
-.live-dot,
-.res-wave-dot {
+.live-dot {
   position: relative;
 }
 
-.live-dot::before,
-.res-wave-dot::before {
+.live-dot::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -982,12 +993,6 @@ h1 em {
   color: var(--accent-secondary);
 }
 
-@media(max-width: 760px) {
-  .contact-actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 #copy-toast {
   position: fixed;
   bottom: 24px;
@@ -1188,7 +1193,7 @@ footer p {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--text-on-accent) 40%, transparent) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--text-on-feature) 40%, transparent) 50%, transparent 65%);
   transform: translateX(-120%);
 }
 
@@ -1201,37 +1206,10 @@ footer p {
   will-change: transform;
 }
 
-
-.course-card h2 {
-  max-width: 20ch;
-  font-size: var(--fs-title);
-}
-
-.course-card>p {
-  font-size: var(--fs-body);
-}
-
-
-.course-card .b.p {
-  background: var(--accent-secondary);
-  border-color: var(--accent-secondary);
-}
-
 .course-all {
   display: flex;
   justify-content: center;
   margin-top: var(--s4);
-}
-
-@media(max-width: 760px) {
-  .course-card {
-    padding: var(--s5) var(--s3) var(--s4);
-  }
-
-  .course-foot .b {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 /* Unified Reduced Motion Accessibility Block (Moved to bottom) */
@@ -1462,9 +1440,7 @@ footer p {
 
   .gl,
   .orb,
-  .mq div,
-  .cs::before,
-  .cs::after {
+  .mq div {
     animation: none !important;
   }
 
@@ -1475,7 +1451,6 @@ footer p {
   .rv,
   h1 .ch,
   .hero p.lead,
-  .btns,
   .ex .k span,
   .ex .e {
     opacity: 1 !important;

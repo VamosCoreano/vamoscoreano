@@ -1,0 +1,666 @@
+{
+  "meta": {
+    "version": "1.0",
+    "viewBox": "0 0 100 100",
+    "count": 24,
+    "source": "data/hangul-db.json"
+  },
+  "jamo": {
+    "ㅏ": {
+      "char": "ㅏ",
+      "type": "vowel",
+      "layout": "vertical",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 44 18 L 44 82",
+          "start": [44, 18],
+          "end": [44, 82],
+          "badge": [30, 22],
+          "arrow": { "x": 44, "y": 82, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 44 50 L 74 50",
+          "start": [44, 50],
+          "end": [74, 50],
+          "badge": [58, 36],
+          "arrow": { "x": 74, "y": 50, "angle": 0 }
+        }
+      ]
+    },
+    "ㅑ": {
+      "char": "ㅑ",
+      "type": "vowel",
+      "layout": "vertical",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 44 18 L 44 82",
+          "start": [44, 18],
+          "end": [44, 82],
+          "badge": [30, 22],
+          "arrow": { "x": 44, "y": 82, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 44 38 L 74 38",
+          "start": [44, 38],
+          "end": [74, 38],
+          "badge": [58, 25],
+          "arrow": { "x": 74, "y": 38, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 44 62 L 74 62",
+          "start": [44, 62],
+          "end": [74, 62],
+          "badge": [58, 75],
+          "arrow": { "x": 74, "y": 62, "angle": 0 }
+        }
+      ]
+    },
+    "ㅓ": {
+      "char": "ㅓ",
+      "type": "vowel",
+      "layout": "vertical",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 50 L 56 50",
+          "start": [26, 50],
+          "end": [56, 50],
+          "badge": [26, 36],
+          "arrow": { "x": 56, "y": 50, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 56 18 L 56 82",
+          "start": [56, 18],
+          "end": [56, 82],
+          "badge": [70, 22],
+          "arrow": { "x": 56, "y": 82, "angle": 90 }
+        }
+      ]
+    },
+    "ㅕ": {
+      "char": "ㅕ",
+      "type": "vowel",
+      "layout": "vertical",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 38 L 56 38",
+          "start": [26, 38],
+          "end": [56, 38],
+          "badge": [26, 25],
+          "arrow": { "x": 56, "y": 38, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 26 62 L 56 62",
+          "start": [26, 62],
+          "end": [56, 62],
+          "badge": [26, 75],
+          "arrow": { "x": 56, "y": 62, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 56 18 L 56 82",
+          "start": [56, 18],
+          "end": [56, 82],
+          "badge": [70, 22],
+          "arrow": { "x": 56, "y": 82, "angle": 90 }
+        }
+      ]
+    },
+    "ㅗ": {
+      "char": "ㅗ",
+      "type": "vowel",
+      "layout": "horizontal",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 50 28 L 50 56",
+          "start": [50, 28],
+          "end": [50, 56],
+          "badge": [36, 30],
+          "arrow": { "x": 50, "y": 56, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 18 56 L 82 56",
+          "start": [18, 56],
+          "end": [82, 56],
+          "badge": [24, 70],
+          "arrow": { "x": 82, "y": 56, "angle": 0 }
+        }
+      ]
+    },
+    "ㅛ": {
+      "char": "ㅛ",
+      "type": "vowel",
+      "layout": "horizontal",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 38 28 L 38 56",
+          "start": [38, 28],
+          "end": [38, 56],
+          "badge": [25, 30],
+          "arrow": { "x": 38, "y": 56, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 62 28 L 62 56",
+          "start": [62, 28],
+          "end": [62, 56],
+          "badge": [75, 30],
+          "arrow": { "x": 62, "y": 56, "angle": 90 }
+        },
+        {
+          "order": 3,
+          "d": "M 18 56 L 82 56",
+          "start": [18, 56],
+          "end": [82, 56],
+          "badge": [24, 70],
+          "arrow": { "x": 82, "y": 56, "angle": 0 }
+        }
+      ]
+    },
+    "ㅜ": {
+      "char": "ㅜ",
+      "type": "vowel",
+      "layout": "horizontal",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 18 44 L 82 44",
+          "start": [18, 44],
+          "end": [82, 44],
+          "badge": [24, 30],
+          "arrow": { "x": 82, "y": 44, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 50 44 L 50 74",
+          "start": [50, 44],
+          "end": [50, 74],
+          "badge": [36, 62],
+          "arrow": { "x": 50, "y": 74, "angle": 90 }
+        }
+      ]
+    },
+    "ㅠ": {
+      "char": "ㅠ",
+      "type": "vowel",
+      "layout": "horizontal",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 18 44 L 82 44",
+          "start": [18, 44],
+          "end": [82, 44],
+          "badge": [24, 30],
+          "arrow": { "x": 82, "y": 44, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 38 44 L 38 74",
+          "start": [38, 44],
+          "end": [38, 74],
+          "badge": [25, 62],
+          "arrow": { "x": 38, "y": 74, "angle": 90 }
+        },
+        {
+          "order": 3,
+          "d": "M 62 44 L 62 74",
+          "start": [62, 44],
+          "end": [62, 74],
+          "badge": [75, 62],
+          "arrow": { "x": 62, "y": 74, "angle": 90 }
+        }
+      ]
+    },
+    "ㅡ": {
+      "char": "ㅡ",
+      "type": "vowel",
+      "layout": "horizontal",
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 18 50 L 82 50",
+          "start": [18, 50],
+          "end": [82, 50],
+          "badge": [24, 36],
+          "arrow": { "x": 82, "y": 50, "angle": 0 }
+        }
+      ]
+    },
+    "ㅣ": {
+      "char": "ㅣ",
+      "type": "vowel",
+      "layout": "vertical",
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 50 18 L 50 82",
+          "start": [50, 18],
+          "end": [50, 82],
+          "badge": [36, 24],
+          "arrow": { "x": 50, "y": 82, "angle": 90 }
+        }
+      ]
+    },
+    "ㄱ": {
+      "char": "ㄱ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 24 26 L 76 26 L 76 78",
+          "start": [24, 26],
+          "end": [76, 78],
+          "badge": [24, 14],
+          "arrow": { "x": 76, "y": 78, "angle": 90 }
+        }
+      ]
+    },
+    "ㄴ": {
+      "char": "ㄴ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 22 L 26 76 L 78 76",
+          "start": [26, 22],
+          "end": [78, 76],
+          "badge": [14, 24],
+          "arrow": { "x": 78, "y": 76, "angle": 0 }
+        }
+      ]
+    },
+    "ㄷ": {
+      "char": "ㄷ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 24 L 74 24",
+          "start": [26, 24],
+          "end": [74, 24],
+          "badge": [40, 12],
+          "arrow": { "x": 74, "y": 24, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 26 24 L 26 76 L 76 76",
+          "start": [26, 24],
+          "end": [76, 76],
+          "badge": [14, 40],
+          "arrow": { "x": 76, "y": 76, "angle": 0 }
+        }
+      ]
+    },
+    "ㄹ": {
+      "char": "ㄹ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 24 20 L 76 20 L 76 50",
+          "start": [24, 20],
+          "end": [76, 50],
+          "badge": [34, 10],
+          "arrow": { "x": 76, "y": 50, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 24 50 L 76 50",
+          "start": [24, 50],
+          "end": [76, 50],
+          "badge": [44, 38],
+          "arrow": { "x": 76, "y": 50, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 24 50 L 24 80 L 76 80",
+          "start": [24, 50],
+          "end": [76, 80],
+          "badge": [13, 66],
+          "arrow": { "x": 76, "y": 80, "angle": 0 }
+        }
+      ]
+    },
+    "ㅁ": {
+      "char": "ㅁ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 24 24 L 24 76",
+          "start": [24, 24],
+          "end": [24, 76],
+          "badge": [13, 40],
+          "arrow": { "x": 24, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 24 24 L 76 24 L 76 76",
+          "start": [24, 24],
+          "end": [76, 76],
+          "badge": [48, 12],
+          "arrow": { "x": 76, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 3,
+          "d": "M 24 76 L 76 76",
+          "start": [24, 76],
+          "end": [76, 76],
+          "badge": [50, 88],
+          "arrow": { "x": 76, "y": 76, "angle": 0 }
+        }
+      ]
+    },
+    "ㅂ": {
+      "char": "ㅂ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 4,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 20 L 26 76",
+          "start": [26, 20],
+          "end": [26, 76],
+          "badge": [14, 30],
+          "arrow": { "x": 26, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 74 20 L 74 76",
+          "start": [74, 20],
+          "end": [74, 76],
+          "badge": [86, 30],
+          "arrow": { "x": 74, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 3,
+          "d": "M 26 48 L 74 48",
+          "start": [26, 48],
+          "end": [74, 48],
+          "badge": [50, 36],
+          "arrow": { "x": 74, "y": 48, "angle": 0 }
+        },
+        {
+          "order": 4,
+          "d": "M 26 76 L 74 76",
+          "start": [26, 76],
+          "end": [74, 76],
+          "badge": [50, 88],
+          "arrow": { "x": 74, "y": 76, "angle": 0 }
+        }
+      ]
+    },
+    "ㅅ": {
+      "char": "ㅅ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 50 20 Q 48 54 20 78",
+          "start": [50, 20],
+          "end": [20, 78],
+          "badge": [36, 24],
+          "arrow": { "x": 20, "y": 78, "angle": 139 }
+        },
+        {
+          "order": 2,
+          "d": "M 44 46 Q 56 60 80 78",
+          "start": [44, 46],
+          "end": [80, 78],
+          "badge": [66, 44],
+          "arrow": { "x": 80, "y": 78, "angle": 37 }
+        }
+      ]
+    },
+    "ㅇ": {
+      "char": "ㅇ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 1,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 50 18 A 32 32 0 1 0 50 82 A 32 32 0 1 0 50 18",
+          "start": [50, 18],
+          "end": [50, 18],
+          "badge": [66, 11],
+          "arrow": { "x": 50, "y": 18, "angle": 180 }
+        }
+      ]
+    },
+    "ㅈ": {
+      "char": "ㅈ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 24 26 L 76 26",
+          "start": [24, 26],
+          "end": [76, 26],
+          "badge": [32, 14],
+          "arrow": { "x": 76, "y": 26, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 50 26 Q 46 56 22 78",
+          "start": [50, 26],
+          "end": [22, 78],
+          "badge": [28, 46],
+          "arrow": { "x": 22, "y": 78, "angle": 137 }
+        },
+        {
+          "order": 3,
+          "d": "M 44 50 Q 58 64 78 78",
+          "start": [44, 50],
+          "end": [78, 78],
+          "badge": [68, 48],
+          "arrow": { "x": 78, "y": 78, "angle": 35 }
+        }
+      ]
+    },
+    "ㅊ": {
+      "char": "ㅊ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 4,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 44 16 L 56 23",
+          "start": [44, 16],
+          "end": [56, 23],
+          "badge": [32, 14],
+          "arrow": { "x": 56, "y": 23, "angle": 30 }
+        },
+        {
+          "order": 2,
+          "d": "M 24 32 L 76 32",
+          "start": [24, 32],
+          "end": [76, 32],
+          "badge": [14, 36],
+          "arrow": { "x": 76, "y": 32, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 50 32 Q 46 60 22 80",
+          "start": [50, 32],
+          "end": [22, 80],
+          "badge": [28, 52],
+          "arrow": { "x": 22, "y": 80, "angle": 140 }
+        },
+        {
+          "order": 4,
+          "d": "M 43 54 Q 57 67 78 80",
+          "start": [43, 54],
+          "end": [78, 80],
+          "badge": [68, 52],
+          "arrow": { "x": 78, "y": 80, "angle": 32 }
+        }
+      ]
+    },
+    "ㅋ": {
+      "char": "ㅋ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 2,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 24 24 L 76 24 L 76 78",
+          "start": [24, 24],
+          "end": [76, 78],
+          "badge": [32, 12],
+          "arrow": { "x": 76, "y": 78, "angle": 90 }
+        },
+        {
+          "order": 2,
+          "d": "M 26 50 L 76 50",
+          "start": [26, 50],
+          "end": [76, 50],
+          "badge": [14, 50],
+          "arrow": { "x": 76, "y": 50, "angle": 0 }
+        }
+      ]
+    },
+    "ㅌ": {
+      "char": "ㅌ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 26 22 L 76 22",
+          "start": [26, 22],
+          "end": [76, 22],
+          "badge": [40, 11],
+          "arrow": { "x": 76, "y": 22, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 26 49 L 72 49",
+          "start": [26, 49],
+          "end": [72, 49],
+          "badge": [46, 36],
+          "arrow": { "x": 72, "y": 49, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 26 22 L 26 78 L 76 78",
+          "start": [26, 22],
+          "end": [76, 78],
+          "badge": [14, 62],
+          "arrow": { "x": 76, "y": 78, "angle": 0 }
+        }
+      ]
+    },
+    "ㅍ": {
+      "char": "ㅍ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 4,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 20 24 L 80 24",
+          "start": [20, 24],
+          "end": [80, 24],
+          "badge": [50, 12],
+          "arrow": { "x": 80, "y": 24, "angle": 0 }
+        },
+        {
+          "order": 2,
+          "d": "M 36 24 L 36 76",
+          "start": [36, 24],
+          "end": [36, 76],
+          "badge": [22, 50],
+          "arrow": { "x": 36, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 3,
+          "d": "M 64 24 L 64 76",
+          "start": [64, 24],
+          "end": [64, 76],
+          "badge": [78, 50],
+          "arrow": { "x": 64, "y": 76, "angle": 90 }
+        },
+        {
+          "order": 4,
+          "d": "M 20 76 L 80 76",
+          "start": [20, 76],
+          "end": [80, 76],
+          "badge": [50, 88],
+          "arrow": { "x": 80, "y": 76, "angle": 0 }
+        }
+      ]
+    },
+    "ㅎ": {
+      "char": "ㅎ",
+      "type": "consonant",
+      "layout": "consonant",
+      "strokeCount": 3,
+      "strokes": [
+        {
+          "order": 1,
+          "d": "M 44 15 L 56 22",
+          "start": [44, 15],
+          "end": [56, 22],
+          "badge": [32, 14],
+          "arrow": { "x": 56, "y": 22, "angle": 30 }
+        },
+        {
+          "order": 2,
+          "d": "M 22 32 L 78 32",
+          "start": [22, 32],
+          "end": [78, 32],
+          "badge": [12, 34],
+          "arrow": { "x": 78, "y": 32, "angle": 0 }
+        },
+        {
+          "order": 3,
+          "d": "M 50 44 A 20 20 0 1 0 50 84 A 20 20 0 1 0 50 44",
+          "start": [50, 44],
+          "end": [50, 44],
+          "badge": [79, 64],
+          "arrow": { "x": 50, "y": 44, "angle": 180 }
+        }
+      ]
+    }
+  }
+}

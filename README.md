@@ -87,8 +87,8 @@ Exactamente 6 elementos. El orden no es aleatorio.
 * CONTACTO: Contacto
 * [ ÚNETE ]: El destino final (Botón CTA con color de acento, destacado a la derecha).
 ### 2. Estructura de archivos HTML (Gateway)
-* 7 páginas raíz: `index.html`, `about.html`, `class.html`, `resource.html`, `practica.html`, `contact.html`, `join.html`
-* Subpáginas por categoría: `class/` (`despegue.html`), `resource/` (`topik1.html`, etc.) y `practica/` (`quiz.html` y futuros módulos).
+* 7 páginas raíz + error: `index.html`, `about.html`, `class.html`, `resource.html`, `practica.html`, `contact.html`, `join.html`, `404.html`
+* Subpáginas por categoría: `class/` (`despegue.html`), `resource/` (`hangul1.html`, `hangul2.html`, `hangul3.html`, `particulas.html`, `topik1.html`, etc.) y `practica/` (`quiz.html` y futuros módulos).
 
 ## Instrucciones para index.html
 ### 1. ¿Qué es este archivo?
@@ -165,7 +165,7 @@ Copy (Sugerencia):
    *    * Copy de Categoría A (PDFs):
    * 
    * Materiales Descargables (PDF)
-   * Desde el Hangeul básico hasta vocabulario avanzado. Descarga materiales en múltiples formatos y estudia sin la barrera del inglés.
+   * Desde el Hangul básico hasta vocabulario avanzado. Descarga materiales en múltiples formatos y estudia sin la barrera del inglés.
    *    * Copy de Categoría B (Podcast):
    * 
    * VAMOS COREANO Podcast

@@ -1,17 +1,3 @@
-/* ---------- Utilidades ---------- */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Retrasos de entrada en cascada (sustituyen a style="--d:N") */
 .contact-page .d-1 { --d: 1; }
 .contact-page .d-2 { --d: 2; }

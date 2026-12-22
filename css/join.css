@@ -314,7 +314,7 @@
 .active-link { stroke: var(--accent-secondary); stroke-dasharray: 4; animation: dash 20s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -100; } }
 .node        { fill: var(--text-secondary); transition: .3s; }
-.node-label  { fill: var(--text-secondary); font-size: var(--fs-micro); font-weight: 500; font-family: var(--font-body); }
+.node-label  { fill: var(--text-secondary); font-size: var(--fs-micro); font-weight: 500; font-family: var(--font-body); text-anchor: middle; }
 .node-center { fill: var(--accent-primary); }
 .node-accent { fill: var(--accent-secondary); }
 

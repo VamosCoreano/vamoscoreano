@@ -28,6 +28,21 @@
         moduleCount: 12,
         status: "active",
         supportedModes: ["mixed", "mc", "tf", "match", "flashcard"]
+      },
+      {
+        id: "particulas",
+        title: "Partículas Esenciales · 180 Frases",
+        subtitle: "Entrena las 10 familias clave de partículas coreanas (은/는, 이/가, 을/를, 에/에서, (으)로, 도/만, 에게, 부터~까지, 의, 보다) en 10 módulos progresivos.",
+        badge: "TOPIK 1–2",
+        accent: "orange",
+        dataUrl: "../data/particulas-quiz-deck.json",
+        fallbackScript: "../data/particulas-quiz-deck.js",
+        fallbackGlobal: "PARTICULAS_QUIZ_DB",
+        moduleLabel: "Módulo",
+        wordCount: 180,
+        moduleCount: 10,
+        status: "active",
+        supportedModes: ["mixed", "mc", "tf", "match", "flashcard"]
       }
     ]
   };
@@ -751,6 +766,13 @@
   /* ========================================================================
      [SCREEN 1] Renderizado de Temas Globales
      ======================================================================== */
+  function getDeckUnit(deckMeta) {
+    if (deckMeta && deckMeta.id === "particulas") {
+      return { plural: "frases", singular: "frase", short: "fr." };
+    }
+    return { plural: "palabras", singular: "palabra", short: "pal." };
+  }
+
   function renderDecksScreen() {
     dom.deckGrid.replaceChildren();
     clearLoadError();
@@ -780,7 +802,8 @@
       );
 
       const foot = el("div", "qz-deck-foot");
-      const statsText = `${formatNumber(deckMeta.wordCount)} palabras · ${deckMeta.moduleCount} ${(deckMeta.moduleLabel || "Módulo").toLowerCase()}s`;
+      const unit = getDeckUnit(deckMeta);
+      const statsText = `${formatNumber(deckMeta.wordCount)} ${unit.plural} · ${deckMeta.moduleCount} ${(deckMeta.moduleLabel || "Módulo").toLowerCase()}s`;
       const cta = el("span", "qz-deck-cta");
       cta.append(el("span", "", "Elegir módulos"), createSvgIcon("arrow"));
       foot.append(el("span", "", statsText), cta);
@@ -811,6 +834,9 @@
       renderSetupScreen();
       showScreen("setup");
     } catch (err) {
+      if (dom.deckGrid.children.length === 0) {
+        renderDecksScreen();
+      }
       showLoadError("No pudimos cargar los datos de este tema. Recarga la página e inténtalo de nuevo.");
       console.error("[VamosQuiz] Error al cargar mazo:", err);
     }
@@ -838,6 +864,7 @@
     const deck = appState.activeDeck;
     const meta = appState.activeDeckMeta;
     const modLabel = meta.moduleLabel || "Módulo";
+    const unit = getDeckUnit(meta);
 
     dom.setupBadge.textContent = meta.badge || "QUIZ";
     dom.setupTitle.textContent = meta.title;
@@ -855,7 +882,7 @@
       el("span", "qz-module-num", "TODOS"),
       el("span", "qz-module-name", `Todo el temario (${deck.modules.length} ${modLabel.toLowerCase()}s)`)
     );
-    allBtn.append(allTop, el("span", "qz-module-count", `${formatNumber(deck.items.length)} palabras`));
+    allBtn.append(allTop, el("span", "qz-module-count", `${formatNumber(deck.items.length)} ${unit.plural}`));
     allBtn.addEventListener("click", () => selectModule("all"));
     dom.moduleGrid.appendChild(allBtn);
 
@@ -868,7 +895,7 @@
       const top = el("div", "qz-module-top");
       top.append(
         el("span", "qz-module-num", `${modLabel} ${mod.id}`),
-        el("span", "qz-module-count", `${mod.count} pal.`)
+        el("span", "qz-module-count", `${mod.count} ${unit.short}`)
       );
       btn.append(top, el("span", "qz-module-name", mod.name));
       btn.addEventListener("click", () => selectModule(String(mod.id)));
@@ -929,7 +956,8 @@
       ? deck.items.length
       : (deck.modules.find((m) => m.id === Number(appState.selectedModuleId))?.count || 0);
 
-    dom.moduleHint.textContent = `${formatNumber(scopeCount)} palabras en este alcance`;
+    const unit = getDeckUnit(appState.activeDeckMeta);
+    dom.moduleHint.textContent = `${formatNumber(scopeCount)} ${scopeCount === 1 ? unit.singular : unit.plural} en este alcance`;
 
     [...dom.moduleGrid.querySelectorAll(".qz-module-btn")].forEach((btn) => {
       const selected = btn.dataset.moduleId === String(appState.selectedModuleId);
@@ -1139,10 +1167,11 @@
       el("span", "qz-pos-tag", q.item.posLabel || "Vocabulario")
     );
 
+    const unit = getDeckUnit(appState.activeDeckMeta);
     const instr = el(
       "p",
       "qz-prompt-instruction",
-      q.direction === "kr-es" ? "Elige el significado correcto:" : "Elige la palabra en coreano:"
+      q.direction === "kr-es" ? "Elige el significado correcto:" : `Elige la ${unit.singular} en coreano:`
     );
 
     const promptMain = el(
@@ -1212,7 +1241,8 @@
       el("span", "qz-pos-tag", q.item.posLabel || "Vocabulario")
     );
 
-    const instr = el("p", "qz-prompt-instruction", "¿Corresponde esta palabra a su significado?");
+    const unit = getDeckUnit(appState.activeDeckMeta);
+    const instr = el("p", "qz-prompt-instruction", `¿Corresponde esta ${unit.singular} a su significado?`);
 
     const pairBox = el("div", "qz-tf-pair");
     const krEl = el("div", "qz-tf-kr", q.shownKr);
@@ -1281,7 +1311,8 @@
       el("span", "qz-pos-tag", "Toca cada par")
     );
 
-    const instr = el("p", "qz-prompt-instruction", "Toca una palabra coreana y luego su significado en español.");
+    const unit = getDeckUnit(appState.activeDeckMeta);
+    const instr = el("p", "qz-prompt-instruction", `Toca una ${unit.singular} coreana y luego su significado en español.`);
     const statusRow = el("div", "qz-match-status");
     const matchedText = el("span", "", `Pares encontrados: 0 / ${q.items.length}`);
     const errorText = el("span", "", "Errores: 0");
@@ -1334,7 +1365,7 @@
             missedItems: missedArr,
             feedbackDetail: perfectBoard
               ? `¡Tablero perfecto! Uniste los ${q.items.length} pares sin errores.`
-              : `Completaste el tablero con ${boardMistakeCount} fallo${boardMistakeCount === 1 ? "" : "s"}. Revisa las palabras al final.`,
+              : `Completaste el tablero con ${boardMistakeCount} fallo${boardMistakeCount === 1 ? "" : "s"}. Revisa las ${unit.plural} al final.`,
             exampleItem: null
           });
         }
@@ -1662,11 +1693,23 @@
   });
 
   /* ========================================================================
-     Arranque: siempre comienza en Screen 1 (Selector Global de Temas)
+     Arranque: abre Screen 2 si ?deck=<id> es válido; si no, Screen 1
      ======================================================================== */
   async function init() {
     try {
       appState.registry = await loadRegistry();
+      const requestedDeckId = typeof URLSearchParams === "function"
+        ? (new URLSearchParams(window.location.search).get("deck") || "").trim()
+        : "";
+      const matchedDeck = requestedDeckId
+        ? (appState.registry.decks || []).find((d) => d.id === requestedDeckId && d.status === "active")
+        : null;
+
+      if (matchedDeck) {
+        await openDeckSetup(matchedDeck);
+        return;
+      }
+
       renderDecksScreen();
     } catch (err) {
       showLoadError("No se pudo inicializar el catálogo de quizzes. Intenta recargar la página.");

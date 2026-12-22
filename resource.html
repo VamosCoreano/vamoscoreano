@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
-    content="Recursos gratuitos de coreano para hispanohablantes: guía interactiva de Hangul en 3 partes, vocabulario TOPIK, materiales descargables en PDF y guías paso a paso.">
+    content="Recursos gratuitos de coreano para hispanohablantes: guía interactiva de Hangul en 3 partes, guía interactiva de partículas, vocabulario TOPIK, materiales descargables en PDF y guías paso a paso.">
   <title>Recursos | Vamos Coreano</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://vamoscoreano.link/resource.html">
   <meta property="og:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta property="og:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, vocabulario TOPIK y guías paso a paso.">
+  <meta property="og:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, guía interactiva de partículas, vocabulario TOPIK y guías paso a paso.">
   <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
   <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta name="twitter:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, vocabulario TOPIK y guías paso a paso.">
+  <meta name="twitter:description" content="Aprende sin barreras con materiales gratuitos diseñados 100% para hispanohablantes: guía interactiva de Hangul, guía interactiva de partículas, vocabulario TOPIK y guías paso a paso.">
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
@@ -62,7 +62,7 @@
         <a href="contact.html">Contacto</a>
         <a href="join.html" class="nav-cta-pill">Únete</a>
       </nav>
-      <button id="th" aria-label="Cambiar tema claro u oscuro">
+      <button type="button" id="th" aria-label="Cambiar tema claro u oscuro">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
           stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.5" />
@@ -89,8 +89,9 @@
     </section>
 
     <!-- [Sección 2] 필터 메뉴 바 + 1열 1아이템 통합 리소스 아카이브 -->
-    <section id="explorar" class="res-hub-section">
+    <section id="explorar" class="res-hub-section" aria-labelledby="res-catalogo-titulo">
       <div class="w res-archive-wrap">
+        <h2 id="res-catalogo-titulo" class="sr-only">Catálogo de recursos</h2>
 
         <!-- 필터 컨트롤 바 (데스크톱 Sticky / 모바일 일반 플로우로 햄버거 버튼 비간섭) -->
         <div class="res-filter-bar rv" id="res-filter-bar" role="region" aria-label="Filtros de recursos">
@@ -301,7 +302,7 @@
         <!-- 결과 건수 & 활성 필터 해제 칩 상태 줄 -->
         <div class="res-filter-status">
           <p class="res-result-count" id="res-result-count" aria-live="polite">
-            Mostrando <strong>2</strong> recursos
+            Mostrando <strong>3</strong> recursos
           </p>
           <div class="res-active-chips" id="res-active-chips" hidden></div>
         </div>
@@ -314,6 +315,31 @@
              data-date(YYYY-MM-DD)만 수정하면 JS 변경 없이 즉시 필터·정렬에 반영됩니다.
              ===================================================================== -->
         <div class="res-feed" id="res-feed">
+
+          <!-- [03] Guía · TOPIK 1–2 · Partículas Coreanas -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-20">
+            <a href="resource/particulas.html" class="res-card res-item-card" data-type="guia">
+              <div class="res-card-icon" aria-hidden="true" lang="ko">은</div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
+                  <span class="res-badge res-badge-type">Guía</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <span class="res-card-extra">10 módulos · Laboratorio</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <time class="res-card-date" datetime="2026-12-20">20 dic 2026</time>
+                </div>
+                <h3>Partículas esenciales del coreano · Guía y laboratorio</h3>
+                <p>Entiende de una vez <span lang="ko">은/는 vs 이/가</span>, <span lang="ko">에 vs 에서</span> y <span lang="ko">(으)로</span> con laboratorio de Batchim, matices en vivo y 180 frases prácticas.</p>
+              </div>
+              <span class="res-card-action" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </article>
 
           <!-- [02] Guía · Desde cero (TOPIK 1–2) · 2026-12-13 -->
           <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-13">

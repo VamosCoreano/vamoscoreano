@@ -429,14 +429,14 @@ V00427,427,"Ciudad, transporte y viajes",3,차¹,차,"Coche, Carro, Auto",Sustan
 V00428,428,"Ciudad, transporte y viajes",3,버스,버스,"Autobús, Bus",Sustantivo,학교에 갈 때 항상 100번 버스를 타요.,Cuando voy a la escuela siempre tomo el autobús número 100.
 V00429,429,"Ciudad, transporte y viajes",3,지하철,지하철,"Metro, Subterráneo",Sustantivo,출근 시간에는 지하철이 버스보다 훨씬 빨라요.,"En hora pico, el metro es mucho más rápido que el autobús."
 V00430,430,"Ciudad, transporte y viajes",3,택시,택씨,Taxi,Sustantivo,시간이 너무 늦어서 집까지 택시를 타고 가요.,"Es demasiado tarde, así que tomo un taxi hasta casa."
-V00431,431,"Ciudad, transporte y viajes",3,기차,기차,Tren,Sustantivo,주말에 기차를 타고 부산에 여행을 가요.,El fin de semana voy de viaje a Busan en tren.
+V00431,431,"Ciudad, transporte y viajes",3,기차,기차,Tren,Sustantivo,주말에 기차를 타고 부산에 여행을 가요.,El fin de semana voy de viaje a Busán en tren.
 V00432,432,"Ciudad, transporte y viajes",3,비행기,비행기,Avión,Sustantivo,다음 주에 비행기를 타고 한국에 갈 거예요.,La próxima semana iré a Corea en avión.
 V00433,433,"Ciudad, transporte y viajes",3,자전거,자전거,Bicicleta,Sustantivo,날씨가 시원해서 공원에서 자전거를 타요.,"El clima está fresco, así que ando en bicicleta en el parque."
 V00434,434,"Ciudad, transporte y viajes",3,오토바이,오토바이,"Motocicleta, Moto",Sustantivo,길에서 배달 오토바이가 빠르게 지나가요.,Una motocicleta de reparto pasa rápido por la calle.
 V00435,435,"Ciudad, transporte y viajes",3,배²,배,"Barco, Bote",Sustantivo,제주도에 갈 때 큰 배를 타 보았어요.,"Cuando fui a la isla de Jeju, probé viajar en un barco grande."
 V00436,436,"Ciudad, transporte y viajes",3,역,역,Estación (de metro o tren),Sustantivo,서울역에서 친구를 만나기로 약속했어요.,Acordé encontrarme con mi amigo en la estación de Seúl.
 V00437,437,"Ciudad, transporte y viajes",3,정류장,정뉴장,Parada (de autobús / taxi),Sustantivo,집 앞 버스 정류장에서 10분 동안 기다렸어요.,Esperé durante diez minutos en la parada de autobús frente a mi casa.
-V00438,438,"Ciudad, transporte y viajes",3,터미널,터미널,Terminal (de autobuses / aeropuerto),Sustantivo,고속버스 터미널에서 부산 가는 표를 샀어요.,Compré un boleto hacia Busan en la terminal de autobuses.
+V00438,438,"Ciudad, transporte y viajes",3,터미널,터미널,Terminal (de autobuses / aeropuerto),Sustantivo,고속버스 터미널에서 부산 가는 표를 샀어요.,Compré un boleto hacia Busán en la terminal de autobuses.
 V00439,439,"Ciudad, transporte y viajes",3,공항,공항,Aeropuerto,Sustantivo,비행기를 타기 두 시간 전에 인천 공항에 도착했어요.,Llegué al aeropuerto de Incheon dos horas antes de tomar el avión.
 V00440,440,"Ciudad, transporte y viajes",3,출구,출구,Salida (de estación / edificio),Sustantivo,지하철역 3번 출구 앞에서 다섯 시에 만나요.,Nos vemos a las cinco frente a la salida 3 de la estación del metro.
 V00441,441,"Ciudad, transporte y viajes",3,입구,입꾸,Entrada,Sustantivo,공원 입구에서 친구를 기다리고 있어요.,Estoy esperando a mi amigo en la entrada del parque.
@@ -487,7 +487,7 @@ V00485,485,"Ciudad, transporte y viajes",5,바다,바다,Mar,Sustantivo,여름�
 V00486,486,"Ciudad, transporte y viajes",5,산,산,Montaña,Sustantivo,주말에 가족과 함께 높은 산에 올라갔어요.,El fin de semana subí a una montaña alta junto con mi familia.
 V00487,487,"Ciudad, transporte y viajes",5,섬,섬,Isla,Sustantivo,한국에는 배를 타고 갈 수 있는 아름다운 섬이 많아요.,En Corea hay muchas islas hermosas a las que se puede ir en barco.
 V00488,488,"Ciudad, transporte y viajes",5,제주도,제주도,Isla de Jeju,Sustantivo,다음 달에 가족들과 제주도로 여행을 떠나요.,El próximo mes salgo de viaje a la isla de Jeju con mi familia.
-V00489,489,"Ciudad, transporte y viajes",5,부산,부산,Busan,Sustantivo,기차를 타고 맛있는 음식이 많은 부산에 갔어요.,"Fui en tren a Busan, donde hay mucha comida deliciosa."
+V00489,489,"Ciudad, transporte y viajes",5,부산,부산,Busán,Sustantivo,기차를 타고 맛있는 음식이 많은 부산에 갔어요.,"Fui en tren a Busán, donde hay mucha comida deliciosa."
 V00490,490,"Ciudad, transporte y viajes",5,관광지,관광지,"Lugar turístico, Atracción turística",Sustantivo,경복궁은 서울에서 가장 유명한 관광지 중 하나예요.,El palacio Gyeongbokgung es uno de los lugares turísticos más famosos de Seúl.
 V00491,491,"Ciudad, transporte y viajes",5,기념품,기념품,Recuerdo (Souvenir),Sustantivo,친구들에게 줄 예쁜 한국 기념품을 샀어요.,Compré bonitos recuerdos coreanos para regalar a mis amigos.
 V00492,492,"Ciudad, transporte y viajes",5,여행하다,여행하다,Viajar,Verbo,대학생 때 혼자서 여러 나라를 여행했어요.,"Cuando era estudiante universitaria, viajé sola por varios países."
@@ -1235,7 +1235,7 @@ V01233,1233,Emociones y relaciones,5,서류,서류,"Documento, Papeles",Sustanti
 V01234,1234,Emociones y relaciones,5,출근하다,출근하다,"Ir a trabajar, Presentarse a la oficina",Verbo,저는 매일 아침 여덟 시에 지하철을 타고 출근해요.,Todos los días voy a trabajar en metro a las ocho de la mañana.
 V01235,1235,Emociones y relaciones,5,퇴근하다,퇴근하다,"Salir de trabajar, Concluir la jornada laboral",Verbo,오늘은 여섯 시에 퇴근해서 바로 헬스장에 갈 거예요.,Hoy saldré de trabajar a las seis e iré directo al gimnasio.
 V01236,1236,Emociones y relaciones,5,발표하다,발표하다,"Presentar, Exponer / Anunciar",Verbo,다음 주 월요일 수업 시간에 한국 문화에 대해 발표해요.,El próximo lunes en clase voy a hacer una presentación sobre la cultura coreana.
-V01237,1237,Emociones y relaciones,5,출장 가다,출짱 가다,Ir de viaje de negocios,Verbo,과장님은 다음 주 화요일에 부산으로 출장 가세요.,El jefe de sección va de viaje de negocios a Busan el próximo martes.
+V01237,1237,Emociones y relaciones,5,출장 가다,출짱 가다,Ir de viaje de negocios,Verbo,과장님은 다음 주 화요일에 부산으로 출장 가세요.,El jefe de sección va de viaje de negocios a Busán el próximo martes.
 V01238,1238,Emociones y relaciones,5,지각하다,지가카다,Llegar tarde (a la escuela o trabajo),Verbo,아침에 알람을 못 들어서 회사에 10분 지각했어요.,No escuché la alarma por la mañana y llegué diez minutos tarde al trabajo.
 V01239,1239,Emociones y relaciones,5,결석하다,결써카다,Faltar (a la escuela o al trabajo),Verbo,감기가 너무 심해서 오늘 불가피하게 수업에 결석했어요.,El resfriado era tan fuerte que hoy tuve que faltar a clase inevitablemente.
 V01240,1240,Emociones y relaciones,5,안내하다,안내하다,"Guiar, Informar, Indicar",Verbo,직원이 손님을 빈 자리로 친절하게 안내했어요.,El empleado guió amablemente al cliente hacia un asiento libre.

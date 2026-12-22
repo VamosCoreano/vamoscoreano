@@ -67,6 +67,8 @@
   --bg-feature-glow:  var(--p-blue-600);
   --text-on-feature:  var(--p-white);
   --text-on-feature-muted: var(--p-slate-400);
+
+  /* Accent Fill Foreground (Light: White / Dark: Slate 900 for WCAG AA/AAA) */
   --text-on-accent:   var(--p-white);
 
   /* Typography / Ink Roles */
@@ -103,6 +105,7 @@
       --text-primary:     var(--p-slate-50);
       --text-secondary:   var(--p-slate-400);
       --text-inverse:     var(--p-slate-900);
+      --text-on-accent:   var(--p-slate-900);
 
       --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
       --border-strong:    var(--p-slate-600);
@@ -124,6 +127,7 @@
     --text-primary:     var(--p-slate-50);
     --text-secondary:   var(--p-slate-400);
     --text-inverse:     var(--p-slate-900);
+    --text-on-accent:   var(--p-slate-900);
 
     --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
     --border-strong:    var(--p-slate-600);
@@ -146,6 +150,7 @@
   --text-primary:     var(--p-slate-50);
   --text-secondary:   var(--p-slate-400);
   --text-inverse:     var(--p-slate-900);
+  --text-on-accent:   var(--p-slate-900);
 
   --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
   --border-strong:    var(--p-slate-600);

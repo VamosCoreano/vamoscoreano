@@ -23,7 +23,7 @@
         ["부정 표현하기 2", "Expresar negación 2", "S은/는 S을/를 안 V", "Repaso de Hangul~Uso de la negación básica~Negación “안” con verbos~Concepto de partícula", "저는 밥을 안 먹어요=Yo no como;저는 커피를 안 마셔요=Yo no tomo café", 2],
         ["위치와 존재 말하기", "Expresar ubicación y existencia", "S이/가 S에 있어요/없어요", "Ubicación y existencia~Partícula de lugar -에", "우산이 있어요=Hay un paraguas;우산이 방에 있어요=Hay un paraguas en la habitación", 2],
         ["장소와 행동 말하기", "Hablar de acciones en un lugar", "-에/-에서", "Partículas de lugar: -에 vs. -에서~Sustantivos de ubicación", "어디에서 공부해요?=¿Dónde estudias?;집에서 한국어를 공부해요=Estudio coreano en casa", 2],
-        ["중간 점검 및 종합 연습", "Repaso intermedio y práctica general", "종합 복습 및 활용", "Repaso acumulativo de las sesiones 1–9~Juego de adivinar personajes~Hablar de objetos en una habitación~Escuchar y describir un espacio~Encontrar errores en oraciones", "컵이 책상 위에 있어요=La taza está sobre el escritorio", 2],
+        ["중간 점검 및 종합 연습", "Repaso intermedio y práctica general", "종합 복습 및 활용", "Repaso acumulativo de las sesiones 1–10~Juego de adivinar personajes~Hablar de objetos en una habitación~Escuchar y describir un espacio~Encontrar errores en oraciones", "컵이 책상 위에 있어요=La taza está sobre el escritorio", 2],
         ["숫자 읽기 1 (한자어)", "Leer los números 1 (sino-coreanos)", "숫자 (한자어)", "Números sino-coreanos 1–10, 100, 1.000, 10.000~Fechas y días de la semana", "오월 구 일이에요=Es el 9 de mayo", 3],
         ["숫자 읽기 2 (고유어)", "Leer los números 2 (nativos coreanos)", "숫자 (고유어) + 단위 명사 (개, 명, 살)", "Números nativos coreanos 1–100~Contadores (개, 명) y edad (살)", "딸기 한 개 얼마예요?=¿Cuánto cuesta una fresa?;사과 다섯 개는 오천 원이에요=Cinco manzanas cuestan 5.000 wones", 3],
         ["시간 묻고 물건 사기", "Preguntar la hora y hacer compras", "숫자(고유어) 시 + 숫자(한자어) 분", "Hora nativa + minutos sino-coreanos~Preguntar y responder la hora~Práctica general de los números", "몇 시예요?=¿Qué hora es?;세 시 사십오 분이에요=Son las 3 y 45", 3],
@@ -31,7 +31,7 @@
         ["현재 진행 상황 말하기", "Hablar de acciones en curso", "V + -고 있어요", "Describir acciones en curso (presente continuo)", "마리아는 지금 음악을 듣고 있어요=María está escuchando música ahora", 4],
         ["미래 계획 말하기", "Hablar de planes futuros", "V + -(으)ㄹ 거예요", "Adverbios de tiempo futuro~Hablar de planes o agendas futuras", "내일 학교에 갈 거예요=Mañana iré a la escuela", 4],
         ["시제 종합 연습 (과거/현재/미래)", "Práctica de tiempos verbales (pasado, presente, futuro)", "", "Práctica combinada de los 3 tiempos verbales~Uso de vocabulario de tiempo futuro", "아침에 밥을 먹었어요=Desayuné por la mañana", 4],
-        ["상태 및 감정 표현하기", "Expresar estados y emociones", "A + -아요/어요", "Uso de adjetivos básicos~Conjugación de adjetivos~Tener hambre, dolerse, estar cansado, etc.", "저는 배고파요=Tengo hambre;동생은 피곤해요=Mi hermano/a menor está cansado/a", 5],
+        ["상태 및 감정 표현하기", "Expresar estados y emociones", "A + -아요/어요", "Uso de adjetivos básicos~Conjugación de adjetivos~Tener hambre, sentir dolor (doler), estar cansado, etc.", "저는 배고파요=Tengo hambre;동생은 피곤해요=Mi hermano/a menor está cansado/a", 5],
         ["이유 말하기", "Expresar causas y motivos", "A/V + -아서/-어서", "Causas y motivos~Conectar oraciones con causa y efecto", "저는 피곤해서 지금 자요=Me duermo ahora porque estoy cansado", 5],
         ["희망사항 표현하기", "Expresar deseos", "V + -고 싶어요", "Deseos y planes con -고 싶어요~Hablar de lo que se quiere hacer", "저는 한국에 가고 싶어요=Quiero ir a Corea", 5],
         ["요청하기", "Hacer peticiones e instrucciones", "V + -(으)세요", "Instrucciones y peticiones~Pedir favores o dar indicaciones", "여기에 앉으세요=Tome asiento aquí, por favor", 5],
@@ -96,7 +96,7 @@
         : "";
 
       el.innerHTML = `
-        <button class="rw" aria-expanded="false">
+        <button type="button" class="rw" aria-expanded="false">
           <span class="no">${fin ? RK : i + 1}</span>
           <span><b>${es}</b><small class="kr">${kr}</small></span>
           <span class="pl">
