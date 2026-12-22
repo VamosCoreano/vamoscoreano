@@ -209,11 +209,87 @@ def render_stroke_svg(jamo_entry: dict[str, Any], size_mm: float = 12.5) -> str:
     )
 
 
+_SVG_TOKEN_RE: Final[re.Pattern[str]] = re.compile(
+    r"[A-Za-z]|[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?"
+)
+
+
+def _transform_svg_path_d(
+    d: str, tx: float, ty: float, sx: float, sy: float
+) -> str:
+    """Pre-transform absolute SVG path commands (M, L, H, V, Q, C, S, T, A, Z) into 0..100 viewBox space."""
+    tokens = _SVG_TOKEN_RE.findall(d)
+    out: list[str] = []
+    i = 0
+    cmd = ""
+    while i < len(tokens):
+        tk = tokens[i]
+        if tk.isalpha():
+            cmd = tk
+            i += 1
+            if cmd in ("Z", "z"):
+                out.append("Z")
+                continue
+        if not cmd or cmd.islower():
+            raise ValueError(f"Unsupported SVG path command {cmd!r} in {d!r}")
+
+        if cmd in ("M", "L", "T"):
+            x = tx + sx * float(tokens[i])
+            y = ty + sy * float(tokens[i + 1])
+            out.append(f"{cmd} {x:.2f} {y:.2f}")
+            i += 2
+            if cmd == "M":
+                cmd = "L"
+        elif cmd == "H":
+            x = tx + sx * float(tokens[i])
+            out.append(f"H {x:.2f}")
+            i += 1
+        elif cmd == "V":
+            y = ty + sy * float(tokens[i])
+            out.append(f"V {y:.2f}")
+            i += 1
+        elif cmd in ("Q", "S"):
+            c1x = tx + sx * float(tokens[i])
+            c1y = ty + sy * float(tokens[i + 1])
+            x = tx + sx * float(tokens[i + 2])
+            y = ty + sy * float(tokens[i + 3])
+            out.append(f"{cmd} {c1x:.2f} {c1y:.2f} {x:.2f} {y:.2f}")
+            i += 4
+        elif cmd == "C":
+            c1x = tx + sx * float(tokens[i])
+            c1y = ty + sy * float(tokens[i + 1])
+            c2x = tx + sx * float(tokens[i + 2])
+            c2y = ty + sy * float(tokens[i + 3])
+            x = tx + sx * float(tokens[i + 4])
+            y = ty + sy * float(tokens[i + 5])
+            out.append(
+                f"C {c1x:.2f} {c1y:.2f} {c2x:.2f} {c2y:.2f} {x:.2f} {y:.2f}"
+            )
+            i += 6
+        elif cmd == "A":
+            rx = sx * float(tokens[i])
+            ry = sy * float(tokens[i + 1])
+            x_rot = float(tokens[i + 2])
+            large_arc = int(float(tokens[i + 3]))
+            sweep = int(float(tokens[i + 4]))
+            x = tx + sx * float(tokens[i + 5])
+            y = ty + sy * float(tokens[i + 6])
+            rot_str = "0" if abs(x_rot) < 1e-9 else f"{x_rot:g}"
+            out.append(
+                f"A {rx:.2f} {ry:.2f} {rot_str} {large_arc} {sweep} {x:.2f} {y:.2f}"
+            )
+            i += 7
+        else:
+            raise ValueError(f"Unsupported SVG path command {cmd!r} in {d!r}")
+
+    return " ".join(out)
+
+
 def render_cv_stroke_svg(
     consonant_entry: dict[str, Any],
     vowel_entry: dict[str, Any],
     layout: Literal["vertical", "horizontal"],
-    size_mm: float = 12.5,
+    size_mm: float = 14.0,
 ) -> str:
     """Compose a deterministic 100x100 dual-Jamo CV stroke-order SVG from consonant & vowel entries."""
     if layout == "vertical":
@@ -231,8 +307,8 @@ def render_cv_stroke_svg(
     v_strokes = sorted(vowel_entry.get("strokes", []), key=lambda s: int(s.get("order", 0)))
 
     zones = [
-        (c_strokes, tx_c, ty_c, sx_c, sy_c, 1),
-        (v_strokes, tx_v, ty_v, sx_v, sy_v, len(c_strokes) + 1),
+        ("cv-c", c_strokes, tx_c, ty_c, sx_c, sy_c, 1),
+        ("cv-v", v_strokes, tx_v, ty_v, sx_v, sy_v, len(c_strokes) + 1),
     ]
 
     # Precompute transformed stroke geometry and start dots across both zones
@@ -240,15 +316,14 @@ def render_cv_stroke_svg(
     stroke_items: list[dict[str, Any]] = []
     all_starts: list[tuple[float, float]] = []
 
-    for strokes, tx, ty, sx, sy, start_order in zones:
+    for role, strokes, tx, ty, sx, sy, start_order in zones:
         paths: list[str] = []
         for idx, st in enumerate(strokes):
             order = start_order + idx
-            d = _esc(st.get("d", ""))
+            d_transformed = _transform_svg_path_d(str(st.get("d", "")), tx, ty, sx, sy)
             paths.append(
-                f'<path d="{d}" stroke="#0F172A" stroke-width="3.2" '
-                f'stroke-linecap="round" stroke-linejoin="round" fill="none" '
-                f'vector-effect="non-scaling-stroke"/>'
+                f'<path d="{_esc(d_transformed)}" stroke="#0F172A" stroke-width="3.2" '
+                f'stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
             )
 
             lsx, lsy = st.get("start", [50, 50])
@@ -280,10 +355,7 @@ def render_cv_stroke_svg(
                 }
             )
 
-        zone_paths.append(
-            f'<g transform="translate({tx:.2f} {ty:.2f}) scale({sx:.4f} {sy:.4f})">'
-            f'{"".join(paths)}</g>'
-        )
+        zone_paths.append(f'<g data-role="{role}">{"".join(paths)}</g>')
 
     placed_badges: list[tuple[float, float]] = []
     markers: list[str] = []
@@ -344,10 +416,10 @@ def render_cv_stroke_svg(
             f'<circle cx="{gsx:.2f}" cy="{gsy:.2f}" r="1.9" fill="#2563EB"/>'
             f'<polygon points="3.6,0 -2.6,-2.3 -2.6,2.3" fill="#2563EB" '
             f'transform="translate({gax:.2f},{gay:.2f}) rotate({gangle:.2f})"/>'
-            f'<circle cx="{cand_x:.2f}" cy="{cand_y:.2f}" r="4.0" fill="#2563EB"/>'
+            f'<circle cx="{cand_x:.2f}" cy="{cand_y:.2f}" r="4.2" fill="#2563EB"/>'
             f'<text x="{cand_x:.2f}" y="{cand_y:.2f}" text-anchor="middle" '
             f'dominant-baseline="central" fill="#FFFFFF" '
-            f'font-family="Pretendard, sans-serif" font-size="5.4" font-weight="800">{order}</text>'
+            f'font-family="Pretendard, sans-serif" font-size="6.0" font-weight="800">{order}</text>'
         )
 
     return (

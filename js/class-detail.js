@@ -56,8 +56,65 @@
     }
   };
 
-  const RK =
-    '<svg class="rk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM9 16l-3 4 4-1M15 16l3 4-4-1"/><circle cx="12" cy="10" r="1.6"/></svg>';
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const KO_SPLIT_RE = /([\uAC00-\uD7A3\u3131-\u3163]+)/;
+  const KO_TEST_RE = /[\uAC00-\uD7A3\u3131-\u3163]/;
+
+  function appendMixedKorean(parent, text) {
+    if (!text) return;
+    text.split(KO_SPLIT_RE).forEach((part) => {
+      if (!part) return;
+      if (KO_TEST_RE.test(part)) {
+        const span = document.createElement("span");
+        span.setAttribute("lang", "ko");
+        span.textContent = part;
+        parent.appendChild(span);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function createRocketSvg() {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "rk");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute(
+      "d",
+      "M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zM9 16l-3 4 4-1M15 16l3 4-4-1"
+    );
+    const circle = document.createElementNS(SVG_NS, "circle");
+    circle.setAttribute("cx", "12");
+    circle.setAttribute("cy", "10");
+    circle.setAttribute("r", "1.6");
+
+    svg.append(path, circle);
+    return svg;
+  }
+
+  function createPlusSvg() {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    svg.setAttribute("viewBox", "0 0 12 12");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", "M6 1v10M1 6h10");
+    svg.appendChild(path);
+    return svg;
+  }
 
   // 현재 페이지의 data-course 속성 감지 (기본값: despegue)
   const courseKey = (
@@ -82,47 +139,103 @@
       el.className = "it" + (fin ? " fin" : "");
       el.dataset.ph = ph;
 
-      const li = (a) =>
-        a ? "<ul>" + a.split("~").map((t) => `<li>${t}</li>`).join("") + "</ul>" : "";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rw";
+      btn.setAttribute("aria-expanded", "false");
 
-      const ex = x
-        ? x
-          .split(";")
-          .map((p) => {
-            const [a, b] = p.split("=");
-            return `<div class="xx">${a}<small>${b}</small></div>`;
-          })
-          .join("")
-        : "";
+      const numSpan = document.createElement("span");
+      numSpan.className = "no";
+      if (fin) {
+        numSpan.appendChild(createRocketSvg());
+      } else {
+        numSpan.textContent = String(i + 1);
+      }
 
-      el.innerHTML = `
-        <button type="button" class="rw" aria-expanded="false">
-          <span class="no">${fin ? RK : i + 1}</span>
-          <span><b>${es}</b><small class="kr">${kr}</small></span>
-          <span class="pl">
-            <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M6 1v10M1 6h10"/>
-            </svg>
-          </span>
-        </button>
-        <div class="pn">
-          <div>
-            <div class="pi">
-              <div>
-                ${g ? `<h4>Estructura gramatical</h4><span class="gm">${g}</span>` : ""}
-                ${c ? `<h4>Contenido de la clase</h4>${li(c)}` : `<h4>Contenido</h4><p>Ampliar oraciones combinando acción y objeto.</p>`}
-              </div>
-              <div>
-                ${ex ? `<h4>Ejemplos</h4>${ex}` : `<h4>${fin ? "Cierre" : "Ejemplos"}</h4><p>${fin ? course.graduationText : "Se practican en clase."}</p>`}
-              </div>
-            </div>
-          </div>
-        </div>`;
+      const titleSpan = document.createElement("span");
+      const titleEs = document.createElement("b");
+      titleEs.textContent = es;
+      const titleKr = document.createElement("small");
+      titleKr.className = "kr";
+      titleKr.setAttribute("lang", "ko");
+      titleKr.textContent = kr;
+      titleSpan.append(titleEs, titleKr);
 
-      $(".rw", el).onclick = (e) => {
+      const plusSpan = document.createElement("span");
+      plusSpan.className = "pl";
+      plusSpan.setAttribute("aria-hidden", "true");
+      plusSpan.appendChild(createPlusSvg());
+
+      btn.append(numSpan, titleSpan, plusSpan);
+
+      const pn = document.createElement("div");
+      pn.className = "pn";
+      const pnInner = document.createElement("div");
+      const pi = document.createElement("div");
+      pi.className = "pi";
+
+      const leftCol = document.createElement("div");
+      if (g) {
+        const h3Gram = document.createElement("h3");
+        h3Gram.textContent = "Estructura gramatical";
+        const gmSpan = document.createElement("span");
+        gmSpan.className = "gm";
+        appendMixedKorean(gmSpan, g);
+        leftCol.append(h3Gram, gmSpan);
+      }
+
+      if (c) {
+        const h3Cont = document.createElement("h3");
+        h3Cont.textContent = "Contenido de la clase";
+        const ul = document.createElement("ul");
+        c.split("~").forEach((t) => {
+          const li = document.createElement("li");
+          appendMixedKorean(li, t);
+          ul.appendChild(li);
+        });
+        leftCol.append(h3Cont, ul);
+      } else {
+        const h3Cont = document.createElement("h3");
+        h3Cont.textContent = "Contenido";
+        const pCont = document.createElement("p");
+        pCont.textContent = "Ampliar oraciones combinando acción y objeto.";
+        leftCol.append(h3Cont, pCont);
+      }
+
+      const rightCol = document.createElement("div");
+      if (x) {
+        const h3Ex = document.createElement("h3");
+        h3Ex.textContent = "Ejemplos";
+        rightCol.appendChild(h3Ex);
+        x.split(";").forEach((pair) => {
+          const [a, b] = pair.split("=");
+          const xxDiv = document.createElement("div");
+          xxDiv.className = "xx";
+          const koSpan = document.createElement("span");
+          koSpan.setAttribute("lang", "ko");
+          koSpan.textContent = a || "";
+          const esSmall = document.createElement("small");
+          esSmall.textContent = b || "";
+          xxDiv.append(koSpan, esSmall);
+          rightCol.appendChild(xxDiv);
+        });
+      } else {
+        const h3End = document.createElement("h3");
+        h3End.textContent = fin ? "Cierre" : "Ejemplos";
+        const pEnd = document.createElement("p");
+        pEnd.textContent = fin ? course.graduationText : "Se practican en clase.";
+        rightCol.append(h3End, pEnd);
+      }
+
+      pi.append(leftCol, rightCol);
+      pnInner.appendChild(pi);
+      pn.appendChild(pnInner);
+      el.append(btn, pn);
+
+      btn.addEventListener("click", (e) => {
         const o = el.classList.toggle("open");
-        e.currentTarget.setAttribute("aria-expanded", o);
-      };
+        e.currentTarget.setAttribute("aria-expanded", String(o));
+      });
       itemsFrag.appendChild(el);
     });
 

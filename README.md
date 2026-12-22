@@ -148,34 +148,34 @@ El tamaño del texto debe ir de MAYOR a menor: comenzamos con textos ENORMES y f
 ### [Sección 2] Cursos
    UX/UI: Se reutiliza el slider horizontal estilo ruleta (efecto Peek) de index.html. Al entrar en el viewport, gira dos vueltas durante 1.5 segundos y se detiene en el curso principal (DESPEGUE) para captar la atención del usuario.
 
-### [Sección 3] Temario (Acordeón de currículo)
-   UX/UI: Menú en forma de acordeón con un diseño de línea de tiempo vertical y chips de filtrado (Filtering Chips). Al hacer clic, se despliegan de forma fluida la estructura gramatical, el contenido de la clase y los ejemplos prácticos de cada lección.
+### [Sección 3] CTA Comunidad (`#comunidad`)
+   UX/UI: Sección de cierre a pantalla completa con tarjeta destacada (`.class-community-cta` / `.cta-banner-card`) que conecta el catálogo de cursos con la comunidad privada.
+   Copy: *"El curso es el mapa. La comunidad es el viaje."* + 3 pilares clave (Práctica en vivo 24/7 en Discord, Segundo Cerebro en Obsidian y feedback 1:1 de pronunciación).
+   Acción: Botón principal ➔ `[ Únete a la comunidad ]` (dirige a `join.html`).
+
+### Subpágina de detalle: `class/despegue.html`
+   Estructura: Sub-bar unificada 2-tier (`Volver a Cursos` + pestañas `Despegue` [activo] y `Ascenso`, `Viaje`, `Conversación` [Próximamente]), Hero (`DESPEGUE · Nivel: PRE-A1 – A1`), `#programa` (*¿Para quién es?* y *¿Qué lograremos?*), `#temario` y `#modalidad` (*Clases 1:1* y *Curso Grabado*).
+   `#temario` (Acordeón de currículo): Menú en forma de acordeón con diseño de línea de tiempo vertical (`#tl`, sin chips de filtrado). Al abrir cada sesión, se despliegan de forma fluida la estructura gramatical, el contenido de la clase y los ejemplos prácticos.
 
 ## Instrucciones para resource.html
 ### 1. [Sección 1] Main Landing (Hero Section)
    * Diseño: Impacto visual inmediato. Debe transmitir la sensación de "Aquí hay oro gratuito".
-Copy (Sugerencia):
-   * Aprende sin barreras. Crece sin límites.
-   * Desde recursos gratuitos esenciales hasta guías avanzadas. Todo diseñado 100% para hispanohablantes. 
-### 2. [Sección 2] Navegación de Categorías (Tab UI)
-   * Regla de Diseño: ¡NO crees nuevos archivos HTML para cada categoría! Mantén todo en recursos.html. (Se puede cambiar)
-   *    * UI: Usa un menú de pestañas (Tabs) elegante o botones de filtro interactivos justo debajo del Hero Section (Ej: [ Todos ] [ 📄 PDF ] [ 🎧 Podcast ]...). Al hacer clic, el contenido de abajo cambia suavemente sin recargar la página.
-### 3. [Sección 3] Listado de Recursos (Contenido)
-   * Diseño de Tarjetas (Cards): Cada recurso debe presentarse en una tarjeta minimalista, con un ícono claro (PDF o Audio) y un botón de "Descargar" o "Escuchar".
-   *    * Copy de Categoría A (PDFs):
-   * 
-   * Materiales Descargables (PDF)
-   * Desde el Hangul básico hasta vocabulario avanzado. Descarga materiales en múltiples formatos y estudia sin la barrera del inglés.
-   *    * Copy de Categoría B (Podcast):
-   * 
-   * VAMOS COREANO Podcast
-   * Conocimientos del idioma y la cultura coreana de forma sencilla y divertida. Perfecto para escuchar gratis mientras conduces o lavas los platos.
-   * 4. [Sección 4] El Trampolín Final (막단 방지 CTA)
-
-
-      * Objetivo: Si el usuario ya descargó un PDF o escuchó un podcast, está listo para el siguiente nivel.
-      *       * Copy: "¿Te gustó el material gratuito? Imagina lo que lograrás con nuestra comunidad privada."
-      *       * Acción: Botón gigante ➔ [ Únete a la comunidad ] (Dirige a join.html).
+   * Copy:
+     * Aprende sin barreras. Crece sin límites.
+     * Recursos diseñados 100% para hispanohablantes.
+### 2. [Sección 2] Barra de Filtros Desplegables (`#res-filter-bar`)
+   * UI: Barra de filtros con 3 menús desplegables interactivos justo debajo del Hero Section: `Nivel` (`Todos los niveles`, `TOPIK 1–2`, `TOPIK 3–4`, `TOPIK 5–6`), `Tipo` (`Todos los tipos`, `Vocabulario`, `PDF`, `Audio`, `Guía`) y `Orden` (`Más recientes`, `Más antiguos`). Incluye contador dinámico (`#res-result-count`), chips de filtros activos (`#res-active-chips`) y estado vacío (`#res-empty`, *"Próximamente"*) cuando una combinación no tiene resultados.
+### 3. [Sección 3] Feed Unificado de Recursos (`#res-feed`)
+   * Diseño de Tarjetas (Cards): Lista vertical de 1 columna × 1 ítem (`.res-card.res-item-card`) con ícono, etiquetas de nivel/tipo/fecha, resumen breve y enlace directo a la subpágina correspondiente bajo `resource/`.
+   * Recursos publicados actualmente en vivo (3):
+     1. `Partículas esenciales del coreano · Guía y laboratorio` (`resource/particulas.html`) — `TOPIK 1–2` · `[Guía]`
+     2. `Hangul desde cero · Serie en 3 partes` (`resource/hangul1.html`, con continuidad en `hangul2.html` y `hangul3.html`) — `Desde cero (TOPIK 1–2)` · `[Guía]`
+     3. `TOPIK 1-2 Vocabulario` (`resource/topik1.html`) — `TOPIK 1–2` · `[Vocabulario]`
+   * Subpáginas separadas en estado inactivo (dormant): `resource/pdf.html` y `resource/podcast.html` existen como páginas independientes fuera del feed activo de `resource.html`, pendientes de conectar archivos PDF descargables y episodios de audio reales.
+### 4. [Sección 4] El Trampolín Final (막단 방지 CTA)
+   * Objetivo: Si el usuario ya aprovechó los recursos gratuitos, está listo para el siguiente nivel.
+   * Copy: "¿Te gustó el material gratuito? Imagina lo que lograrás con nuestra comunidad privada."
+   * Acción: Botón gigante ➔ `[ Únete a la comunidad ]` (Dirige a `join.html`).
 
 ## Instrucciones para practica.html
 * Objetivo: Laboratorio interactivo 100% en español para practicar coreano al instante, sin registro ni login (stateless).

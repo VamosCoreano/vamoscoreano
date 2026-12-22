@@ -51,6 +51,28 @@
     return svg;
   }
 
+  function appendMixedKo(parent, text) {
+    const str = String(text ?? "");
+    const parts = str.split(/([\uAC00-\uD7A3\u3131-\u3163]+)/);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (/[\uAC00-\uD7A3\u3131-\u3163]/.test(part)) {
+        const span = document.createElement("span");
+        span.lang = "ko";
+        span.textContent = part;
+        parent.appendChild(span);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+    return parent;
+  }
+
+  function mixedEl(tag, className, text) {
+    const node = el(tag, className);
+    return appendMixedKo(node, text);
+  }
+
   function composeSyllable(choIdx, jungIdx, jongIdx = 0) {
     return String.fromCharCode(0xac00 + (choIdx * 21 + jungIdx) * 28 + jongIdx);
   }
@@ -73,6 +95,90 @@
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function restoreFocusByKey(container, focusKey) {
+    if (!container || !focusKey) return;
+    const nodes = container.querySelectorAll("[data-focus-key]");
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute("data-focus-key") === focusKey) {
+        nodes[i].focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  function bindTablist(tablistEl, panelEl) {
+    if (!tablistEl) return { sync: () => {} };
+    const panelId = panelEl ? panelEl.id : "";
+    if (panelEl && !panelEl.getAttribute("role")) {
+      panelEl.setAttribute("role", "tabpanel");
+    }
+
+    function getTabs() {
+      return Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+    }
+
+    function sync() {
+      const tabs = getTabs();
+      let activeTab = null;
+      tabs.forEach((tab, idx) => {
+        if (!tab.id && panelId) {
+          tab.id = `${panelId}-tab-${idx}`;
+        }
+        if (panelId) {
+          tab.setAttribute("aria-controls", panelId);
+        }
+        const selected = tab.getAttribute("aria-selected") === "true";
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected) activeTab = tab;
+      });
+      if (!activeTab && tabs.length) {
+        tabs[0].tabIndex = 0;
+        activeTab = tabs[0];
+      }
+      if (panelEl && activeTab && activeTab.id) {
+        panelEl.setAttribute("aria-labelledby", activeTab.id);
+      }
+    }
+
+    tablistEl.addEventListener("keydown", (e) => {
+      const tabs = getTabs();
+      if (!tabs.length) return;
+      const activeIdx = tabs.indexOf(document.activeElement);
+      const selectedIdx = tabs.findIndex(
+        (t) => t.getAttribute("aria-selected") === "true"
+      );
+      const baseIdx = activeIdx >= 0 ? activeIdx : (selectedIdx >= 0 ? selectedIdx : 0);
+      let nextIdx = -1;
+
+      if (e.key === "ArrowRight") {
+        nextIdx = (baseIdx + 1) % tabs.length;
+      } else if (e.key === "ArrowLeft") {
+        nextIdx = (baseIdx - 1 + tabs.length) % tabs.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = tabs.length - 1;
+      }
+
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        const targetTab = tabs[nextIdx];
+        targetTab.click();
+        sync();
+        targetTab.focus({ preventScroll: true });
+      }
+    });
+
+    return { sync };
   }
 
   function buildSectionHeader(kicker, title, desc, rightNode) {
@@ -152,12 +258,12 @@
     let score = 0;
     let answered = false;
 
-    function renderQuestion() {
+    function renderQuestion(shouldFocus = false) {
       card.textContent = "";
       answered = false;
 
       if (qIdx >= qs.length) {
-        renderSummary();
+        renderSummary(shouldFocus);
         return;
       }
 
@@ -173,7 +279,7 @@
       fill.style.width = `${(qIdx / qs.length) * 100}%`;
       track.appendChild(fill);
 
-      const prompt = el("p", "hg-quiz-prompt", q.promptEs);
+      const prompt = mixedEl("p", "hg-quiz-prompt", q.promptEs);
       const target = el("div", "hg-quiz-target", q.promptKr);
       target.lang = "ko";
 
@@ -186,7 +292,7 @@
       fbWrap.setAttribute("aria-live", "polite");
 
       shuffledOptions.forEach((optText) => {
-        const btn = el("button", "hg-quiz-opt", optText);
+        const btn = mixedEl("button", "hg-quiz-opt", optText);
         btn.type = "button";
         btn.addEventListener("click", () => {
           if (answered) return;
@@ -209,31 +315,35 @@
           fbWrap.className = "hg-quiz-feedback " + (isCorrect ? "is-ok" : "is-err");
           const copy = el("div", "hg-quiz-fb-copy");
           copy.append(
-            el("span", "hg-quiz-fb-verdict", isCorrect ? "¡Correcto!" : `Respuesta: ${q.answer}`),
-            el("p", "hg-quiz-fb-explain", q.explainEs)
+            mixedEl("span", "hg-quiz-fb-verdict", isCorrect ? "¡Correcto!" : `Respuesta: ${q.answer}`),
+            mixedEl("p", "hg-quiz-fb-explain", q.explainEs)
           );
           const nextBtn = el(
             "button",
             "hg-quiz-next",
-            qIdx + 1 < qs.length ? "Continúa" : "Ver resultado"
+            qIdx + 1 < qs.length ? "Continúa" : "Mira tu resultado"
           );
           nextBtn.type = "button";
           nextBtn.addEventListener("click", () => {
             qIdx += 1;
-            renderQuestion();
+            renderQuestion(true);
           });
           fbWrap.append(copy, nextBtn);
           fbWrap.hidden = false;
           fill.style.width = `${((qIdx + 1) / qs.length) * 100}%`;
+          nextBtn.focus({ preventScroll: true });
         });
         optBtns.push(btn);
         optsGrid.appendChild(btn);
       });
 
       card.append(top, track, prompt, target, optsGrid, fbWrap);
+      if (shouldFocus && optBtns.length) {
+        optBtns[0].focus({ preventScroll: true });
+      }
     }
 
-    function renderSummary() {
+    function renderSummary(shouldFocus = false) {
       const box = el("div", "hg-quiz-summary");
       const track = el("div", "hg-quiz-track");
       const fill = el("div", "hg-quiz-fill");
@@ -255,7 +365,7 @@
       retryBtn.addEventListener("click", () => {
         qIdx = 0;
         score = 0;
-        renderQuestion();
+        renderQuestion(true);
       });
       actions.appendChild(retryBtn);
 
@@ -267,9 +377,12 @@
         actions
       );
       card.appendChild(box);
+      if (shouldFocus) {
+        retryBtn.focus({ preventScroll: true });
+      }
     }
 
-    renderQuestion();
+    renderQuestion(false);
   }
 
   /* ==========================================================================
@@ -332,7 +445,7 @@
       }
       state.activeWordKr = null;
       updateLabUI();
-      labSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      labSec.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     }
 
     function sendLetterSampleToLab(kind, item) {
@@ -364,11 +477,13 @@
       tabBar.setAttribute("aria-label", "Categoría de letras básicas");
 
       const tabVowels = el("button", "hg-tab");
+      tabVowels.id = "hg-p1-tab-vowels";
       tabVowels.type = "button";
       tabVowels.setAttribute("role", "tab");
       tabVowels.append("Vocales básicas", el("span", "hg-tab-count", String(vowelsP1.length)));
 
       const tabCons = el("button", "hg-tab");
+      tabCons.id = "hg-p1-tab-consonants";
       tabCons.type = "button";
       tabCons.setAttribute("role", "tab");
       tabCons.append("Consonantes básicas", el("span", "hg-tab-count", String(consonantsP1.length)));
@@ -390,6 +505,8 @@
       );
 
       const gridPanel = el("div", "hg-grid-panel");
+      gridPanel.id = "hg-p1-learn-panel";
+      const learnTablist = bindTablist(tabBar, gridPanel);
       leftCol.append(learnHead, tabBar, gridPanel);
 
       const inspector = el("article", "hg-inspector");
@@ -411,6 +528,7 @@
             : state.selectedConsonant.char === item.char;
           const btn = el("button", "hg-char-tile" + (isVowel ? " is-vowel" : ""));
           btn.type = "button";
+          btn.dataset.focusKey = "p1-tile-" + item.char;
           btn.setAttribute("aria-pressed", String(isSelected));
           btn.setAttribute("aria-label", `${item.char}: ${item.esApprox}`);
 
@@ -426,7 +544,7 @@
           btn.addEventListener("click", () => {
             if (isVowel) state.selectedVowel = item;
             else state.selectedConsonant = item;
-            renderExplorerUI();
+            renderExplorerUI("p1-tile-" + item.char);
           });
           grid.appendChild(btn);
         });
@@ -523,7 +641,7 @@
               const btn = el("button", "hg-confuse-btn", other);
               btn.type = "button";
               btn.lang = "ko";
-              btn.setAttribute("aria-label", `Ver letra ${other}`);
+              btn.setAttribute("aria-label", `Compara con ${other}`);
               btn.addEventListener("click", () => {
                 if (inP1Vowel) {
                   state.activeTab = "vowels";
@@ -532,7 +650,7 @@
                   state.activeTab = "consonants";
                   state.selectedConsonant = consonantByChar.get(other);
                 }
-                renderExplorerUI();
+                renderExplorerUI("p1-tile-" + other);
               });
               row.appendChild(btn);
             } else {
@@ -565,10 +683,11 @@
         inspector.appendChild(foot);
       }
 
-      renderExplorerUI = () => {
+      renderExplorerUI = (focusKey) => {
         const isVowels = state.activeTab === "vowels";
         tabVowels.setAttribute("aria-selected", String(isVowels));
         tabCons.setAttribute("aria-selected", String(!isVowels));
+        learnTablist.sync();
 
         gridPanel.textContent = "";
         if (isVowels) {
@@ -585,6 +704,7 @@
         }
 
         renderInspector();
+        restoreFocusByKey(learnSec, focusKey);
       };
 
       tabVowels.addEventListener("click", () => {
@@ -926,7 +1046,7 @@
       }
       state.activeWordKr = null;
       updateLabUI();
-      labSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      labSec.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     }
 
     function sendItemToLab(kind, item) {
@@ -968,6 +1088,10 @@
       tabsWrap.setAttribute("role", "tablist");
       tabsWrap.setAttribute("aria-label", "Familias de oposición consonántica");
 
+      const familyPanel = el("div");
+      familyPanel.id = "hg-p2-family-panel";
+      const familyTablist = bindTablist(tabsWrap, familyPanel);
+
       const banner = el("div", "hg-family-banner");
       const bannerTitle = el("h3", "hg-family-banner-title");
       const bannerTip = el("p", "hg-family-banner-tip");
@@ -975,6 +1099,7 @@
 
       const grid = el("div", "hg-compare-grid");
       grid.setAttribute("aria-live", "polite");
+      familyPanel.append(banner, grid);
 
       const familyBtns = new Map();
 
@@ -985,6 +1110,7 @@
         familyBtns.forEach((btn, sid) => {
           btn.setAttribute("aria-selected", String(sid === fam.series_id));
         });
+        familyTablist.sync();
 
         bannerTitle.textContent = fam.labelEs;
         bannerTip.textContent = fam.contrastTipEs;
@@ -1002,7 +1128,7 @@
           const card = el("article", "hg-compare-card" + (c.laryngeal === "fortis" ? " is-fortis" : ""));
 
           const top = el("div", "hg-compare-top");
-          top.appendChild(el("span", "hg-laryngeal-tag" + lar.mod, lar.label));
+          top.appendChild(mixedEl("span", "hg-laryngeal-tag" + lar.mod, lar.label));
           const ipa = el("span", "hg-insp-ipa", `[${c.onset.ipa}]`);
           top.appendChild(ipa);
 
@@ -1062,7 +1188,7 @@
           const tryBtn = el("button", "hg-try-link");
           tryBtn.type = "button";
           tryBtn.append(
-            el("span", "", `Combina ${c.char}`),
+            mixedEl("span", "", `Combina ${c.char}`),
             svgIcon(["M12 5v14", "M5 12l7 7 7-7"], 14)
           );
           tryBtn.addEventListener("click", () => sendItemToLab("consonant", c));
@@ -1075,6 +1201,7 @@
 
       families.forEach((fam) => {
         const btn = el("button", "hg-family-tab");
+        btn.id = "hg-p2-fam-tab-" + fam.series_id;
         btn.type = "button";
         btn.setAttribute("role", "tab");
         const chars = el("span", "", fam.members.join(" · "));
@@ -1090,7 +1217,7 @@
         tabsWrap.appendChild(btn);
       });
 
-      learnSec.append(tabsWrap, banner, grid);
+      learnSec.append(tabsWrap, familyPanel);
       renderFamily();
     }
 
@@ -1128,6 +1255,7 @@
         items.forEach((v) => {
           const btn = el("button", "hg-char-tile is-vowel");
           btn.type = "button";
+          btn.dataset.focusKey = "p2-vowel-" + v.char;
           btn.setAttribute("aria-pressed", String(state.selectedVowel.char === v.char));
           btn.setAttribute("aria-label", `Vocal compuesta ${v.char}: ${v.esApprox}`);
 
@@ -1141,7 +1269,7 @@
           btn.append(glyph, fSpan, approx);
           btn.addEventListener("click", () => {
             state.selectedVowel = v;
-            renderCompoundUI();
+            renderCompoundUI("p2-vowel-" + v.char);
           });
           grid.appendChild(btn);
         });
@@ -1211,7 +1339,7 @@
             btn.addEventListener("click", () => {
               if (vowelByChar.has(peerChar)) {
                 state.selectedVowel = vowelByChar.get(peerChar);
-                renderCompoundUI();
+                renderCompoundUI("p2-vowel-" + peerChar);
               }
             });
             peers.appendChild(btn);
@@ -1243,7 +1371,7 @@
         const tryBtn = el("button", "hg-try-link");
         tryBtn.type = "button";
         tryBtn.append(
-          el("span", "", `Combina ${v.char}`),
+          mixedEl("span", "", `Combina ${v.char}`),
           svgIcon(["M12 5v14", "M5 12l7 7 7-7"], 15)
         );
         tryBtn.addEventListener("click", () => sendItemToLab("vowel", v));
@@ -1252,13 +1380,14 @@
         inspector.appendChild(foot);
       }
 
-      function renderCompoundUI() {
+      function renderCompoundUI(focusKey) {
         gridPanel.textContent = "";
         gridPanel.append(
           renderTileGroup("Verticales (4)", "A la derecha de C", vertComp),
           renderTileGroup("Mixtas / Envolventes (7)", "Abajo + derecha de C", mixComp)
         );
         renderInspector();
+        restoreFocusByKey(vowelsSec, focusKey);
       }
 
       renderCompoundUI();
@@ -1711,7 +1840,7 @@
 
     let updateLabUI = () => {};
 
-    function loadWordIntoCombiner(krWord) {
+    function loadWordIntoCombiner(krWord, opts = {}) {
       for (const ch of krWord) {
         const dec = decomposeSyllable(ch);
         if (!dec || dec.jongIdx === 0) continue;
@@ -1726,8 +1855,11 @@
           state.vTab = dv.part === 2 ? "compound" : "basic";
           state.bTab = dbat.type === "double" ? "double" : "single";
           state.activeWordKr = krWord;
-          updateLabUI();
-          labSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          const targetFocus = opts.focusKey || (opts.focusLab ? "p3-b-" + dbat.jongIdx : undefined);
+          updateLabUI(targetFocus);
+          if (opts.scroll !== false) {
+            labSec.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          }
           return;
         }
       }
@@ -1867,7 +1999,7 @@
           pron.lang = "ko";
           main.append(kr, pron);
           btn.append(main, el("span", "hg-ex-es", ex.es));
-          btn.addEventListener("click", () => loadWordIntoCombiner(ex.kr));
+          btn.addEventListener("click", () => loadWordIntoCombiner(ex.kr, { focusLab: true }));
           exList.appendChild(btn);
         });
         right.appendChild(exList);
@@ -1947,19 +2079,23 @@
 
           const tryBtn = el("button", "hg-try-link");
           tryBtn.type = "button";
+          const tryLabel = el("span");
+          const dCharSpan = el("span", "", d.char);
+          dCharSpan.lang = "ko";
+          tryLabel.append(document.createTextNode("Prueba "), dCharSpan);
           tryBtn.append(
-            el("span", "", `Probar ${d.char}`),
+            tryLabel,
             svgIcon(["M12 5v14", "M5 12l7 7 7-7"], 14)
           );
-          tryBtn.addEventListener("click", () => loadWordIntoCombiner(d.sample.kr));
+          tryBtn.addEventListener("click", () => loadWordIntoCombiner(d.sample.kr, { focusLab: true }));
           foot.append(sampleMain, tryBtn);
           card.appendChild(foot);
           grid.appendChild(card);
         });
 
         toggleBtn.textContent = state.showAllDoubles
-          ? "Mostrar solo las 5 esenciales"
-          : `Ver los otros ${doubleBatchimList.length - 5} dobles (11 en total)`;
+          ? "Muestra solo las 5 esenciales"
+          : `Mira los otros ${doubleBatchimList.length - 5} dobles (11 en total)`;
         toggleMeta.textContent = state.showAllDoubles
           ? "Mostrando los 11 dobles batchim del Hangul"
           : "Mostrando el Top 5 más frecuente en el día a día";
@@ -1999,14 +2135,18 @@
       cTabs.setAttribute("role", "tablist");
       cTabs.setAttribute("aria-label", "Grupo de consonante inicial");
       const cTabBasic = el("button", "hg-mini-tab", "Básicas (14)");
+      cTabBasic.id = "hg-p3-ctab-basic";
       cTabBasic.type = "button";
       cTabBasic.setAttribute("role", "tab");
       const cTabDouble = el("button", "hg-mini-tab", "Dobles (5)");
+      cTabDouble.id = "hg-p3-ctab-double";
       cTabDouble.type = "button";
       cTabDouble.setAttribute("role", "tab");
       cTabs.append(cTabBasic, cTabDouble);
       cHead.append(el("h3", "hg-picker-title", "1. Inicial (C)"), cTabs);
       const cGrid = el("div", "hg-key-grid");
+      cGrid.id = "hg-p3-cgrid-panel";
+      const cTablist = bindTablist(cTabs, cGrid);
       cBlock.append(cHead, cGrid);
 
       /* 2. 중성 선택기 (기본 10 / 복합 11 미니탭) */
@@ -2016,14 +2156,18 @@
       vTabs.setAttribute("role", "tablist");
       vTabs.setAttribute("aria-label", "Grupo de vocal");
       const vTabBasic = el("button", "hg-mini-tab", "Básicas (10)");
+      vTabBasic.id = "hg-p3-vtab-basic";
       vTabBasic.type = "button";
       vTabBasic.setAttribute("role", "tab");
       const vTabComp = el("button", "hg-mini-tab", "Compuestas (11)");
+      vTabComp.id = "hg-p3-vtab-compound";
       vTabComp.type = "button";
       vTabComp.setAttribute("role", "tab");
       vTabs.append(vTabBasic, vTabComp);
       vHead.append(el("h3", "hg-picker-title is-vowel", "2. Vocal (V)"), vTabs);
       const vGrid = el("div", "hg-key-grid is-vowels");
+      vGrid.id = "hg-p3-vgrid-panel";
+      const vTablist = bindTablist(vTabs, vGrid);
       vBlock.append(vHead, vGrid);
 
       /* 3. 종성 선택기 (홑받침 16 / 겹받침 11 미니탭) */
@@ -2033,14 +2177,18 @@
       bTabs.setAttribute("role", "tablist");
       bTabs.setAttribute("aria-label", "Grupo de batchim final");
       const bTabSingle = el("button", "hg-mini-tab", "Simple (16)");
+      bTabSingle.id = "hg-p3-btab-single";
       bTabSingle.type = "button";
       bTabSingle.setAttribute("role", "tab");
       const bTabDouble = el("button", "hg-mini-tab", "Doble (11)");
+      bTabDouble.id = "hg-p3-btab-double";
       bTabDouble.type = "button";
       bTabDouble.setAttribute("role", "tab");
       bTabs.append(bTabSingle, bTabDouble);
       bHead.append(el("h3", "hg-picker-title is-batchim", "3. Batchim final (B)"), bTabs);
       const bGrid = el("div", "hg-key-grid is-batchim-simple");
+      bGrid.id = "hg-p3-bgrid-panel";
+      const bTablist = bindTablist(bTabs, bGrid);
       bBlock.append(bHead, bGrid);
 
       cTabBasic.addEventListener("click", () => { state.cTab = "basic"; updateLabUI(); });
@@ -2054,13 +2202,14 @@
       const toolbar = el("div", "hg-lab-toolbar");
       const randomBtn = el("button", "hg-random-btn");
       randomBtn.type = "button";
+      randomBtn.dataset.focusKey = "p3-random";
       randomBtn.append(
         svgIcon(["M16 3h5v5", "M4 20L21 3", "M21 16v5h-5", "M15 15l6 6", "M4 4l5 5"], 15),
         el("span", "", "Prueba una palabra al azar")
       );
       randomBtn.addEventListener("click", () => {
         const pick = wordsP3[Math.floor(Math.random() * wordsP3.length)];
-        if (pick) loadWordIntoCombiner(pick.kr);
+        if (pick) loadWordIntoCombiner(pick.kr, { focusKey: "p3-random", scroll: false });
       });
       toolbar.append(randomBtn, el("span", "hg-picker-sub", "19 × 21 × 27 = 10.773 bloques"));
 
@@ -2135,6 +2284,7 @@
         { id: "double", label: `Doble (${wordsP3.filter((w) => w.batchimType === "double").length})` }
       ].map((opt) => {
         const b = el("button", "hg-mini-tab", opt.label);
+        b.id = "hg-p3-wtab-" + opt.id;
         b.type = "button";
         b.setAttribute("role", "tab");
         b.dataset.filter = opt.id;
@@ -2148,11 +2298,14 @@
 
       filterRow.append(wordsHead, filterTabs);
       const wordsGrid = el("div", "hg-words-grid");
+      wordsGrid.id = "hg-p3-words-panel";
+      const filterTablist = bindTablist(filterTabs, wordsGrid);
       wordsBlock.append(filterRow, wordsGrid);
       labSec.appendChild(wordsBlock);
 
-      function renderWordsGrid() {
+      function renderWordsGrid(focusKey) {
         fBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.filter === state.wordFilter)));
+        filterTablist.sync();
         wordsGrid.textContent = "";
         const filtered =
           state.wordFilter === "all"
@@ -2162,20 +2315,24 @@
         filtered.forEach((w) => {
           const card = el("button", "hg-word-card" + (w.kr === state.activeWordKr ? " is-active" : ""));
           card.type = "button";
+          card.dataset.focusKey = "p3-word-" + w.kr;
           const kr = el("span", "hg-word-kr", w.kr);
           kr.lang = "ko";
           const same = w.kr === w.pron;
-          const pronTag = el(
-            "span",
-            "hg-word-pron-tag" + (same ? " is-same" : ""),
-            `[${w.pron}] · rep. ${w.rep}`
-          );
-          pronTag.lang = "ko";
+          const pronTag = el("span", "hg-word-pron-tag" + (same ? " is-same" : ""));
+          const pronSpan = el("span", "", `[${w.pron}]`);
+          pronSpan.lang = "ko";
+          const repSpan = el("span", "", w.rep);
+          repSpan.lang = "ko";
+          pronTag.append(pronSpan, document.createTextNode(" · rep. "), repSpan);
           const es = el("span", "hg-word-es", w.es);
           card.append(kr, pronTag, es);
-          card.addEventListener("click", () => loadWordIntoCombiner(w.kr));
+          card.addEventListener("click", () =>
+            loadWordIntoCombiner(w.kr, { focusKey: "p3-word-" + w.kr, scroll: true })
+          );
           wordsGrid.appendChild(card);
         });
+        restoreFocusByKey(wordsGrid, focusKey);
       }
 
       function renderPickers() {
@@ -2185,6 +2342,9 @@
         vTabComp.setAttribute("aria-selected", String(state.vTab === "compound"));
         bTabSingle.setAttribute("aria-selected", String(state.bTab === "single"));
         bTabDouble.setAttribute("aria-selected", String(state.bTab === "double"));
+        cTablist.sync();
+        vTablist.sync();
+        bTablist.sync();
 
         cGrid.textContent = "";
         cGrid.className = "hg-key-grid" + (state.cTab === "double" ? " is-doubles" : "");
@@ -2192,6 +2352,7 @@
         cList.forEach((c) => {
           const btn = el("button", "hg-key");
           btn.type = "button";
+          btn.dataset.focusKey = "p3-c-" + c.char;
           btn.setAttribute("aria-pressed", String(state.labConsonant.char === c.char));
           const g = el("span", "", c.char);
           g.lang = "ko";
@@ -2200,7 +2361,7 @@
           btn.addEventListener("click", () => {
             state.labConsonant = c;
             state.activeWordKr = null;
-            updateLabUI();
+            updateLabUI("p3-c-" + c.char);
           });
           cGrid.appendChild(btn);
         });
@@ -2217,6 +2378,7 @@
         vList.forEach((v) => {
           const btn = el("button", "hg-key is-vowel");
           btn.type = "button";
+          btn.dataset.focusKey = "p3-v-" + v.char;
           btn.setAttribute("aria-pressed", String(state.labVowel.char === v.char));
           const g = el("span", "", v.char);
           g.lang = "ko";
@@ -2225,7 +2387,7 @@
           btn.addEventListener("click", () => {
             state.labVowel = v;
             state.activeWordKr = null;
-            updateLabUI();
+            updateLabUI("p3-v-" + v.char);
           });
           vGrid.appendChild(btn);
         });
@@ -2237,6 +2399,7 @@
         bList.forEach((b) => {
           const btn = el("button", "hg-key is-batchim");
           btn.type = "button";
+          btn.dataset.focusKey = "p3-b-" + b.jongIdx;
           btn.setAttribute("aria-pressed", String(state.labBatchim.jongIdx === b.jongIdx));
           const g = el("span", "", b.char);
           g.lang = "ko";
@@ -2249,13 +2412,13 @@
           btn.addEventListener("click", () => {
             state.labBatchim = b;
             state.activeWordKr = null;
-            updateLabUI();
+            updateLabUI("p3-b-" + b.jongIdx);
           });
           bGrid.appendChild(btn);
         });
       }
 
-      updateLabUI = () => {
+      updateLabUI = (focusKey) => {
         renderPickers();
         renderWordsGrid();
 
@@ -2264,8 +2427,12 @@
         const b = state.labBatchim;
         const repJong = repToJongIdx.get(b.rep) || b.jongIdx;
 
+        const isSilent = Boolean(c.onset.is_silent);
+        const isPostConsUi = v.char === "ㅢ" && !isSilent;
+        const pronJung = isPostConsUi ? 20 : v.jungIdx;
+
         const written = composeSyllable(c.choIdx, v.jungIdx, b.jongIdx);
-        const pronounced = composeSyllable(c.choIdx, v.jungIdx, repJong);
+        const pronounced = composeSyllable(c.choIdx, pronJung, repJong);
         const isSame = written === pronounced;
 
         /* 3단 2D 블록 조립 도식 */
@@ -2315,8 +2482,6 @@
         pronGlyph.className = "hg-result-pron" + (isSame ? " is-same" : "");
 
         /* 전체 3단 IPA 및 설명 계산 */
-        const isSilent = Boolean(c.onset.is_silent);
-        const isPostConsUi = v.char === "ㅢ" && !isSilent;
         const onsetIpa = isSilent
           ? ""
           : c.char === "ㅅ" && (PALATAL_VOWELS.has(v.char) || isPostConsUi)
@@ -2330,14 +2495,21 @@
         approxEl.textContent = `Final: ${b.esApprox} (rep. ${b.rep})`;
         ipaEl.textContent = fullIpa;
 
+        const isBatchimSame = b.type !== "double" && b.jongIdx === repJong;
+        const uiRuleNote = isPostConsUi
+          ? " Además, tras consonante la vocal ㅢ suena como [ㅣ] (ㅢ→[ㅣ])."
+          : "";
+
         if (b.type === "double") {
           const sideEs = b.soundSide === "left" ? "izquierda" : "derecha";
           const survivor = b.soundSide === "left" ? b.parts[0] : b.parts[1];
-          ruleEl.textContent = `Doble batchim ${b.char} (${b.parts[0]}+${b.parts[1]}): en sílaba aislada suena la ${sideEs} (${survivor} → representante ${b.rep} [${b.ipa}]).`;
+          ruleEl.textContent = `Doble batchim ${b.char} (${b.parts[0]}+${b.parts[1]}): en sílaba aislada suena la ${sideEs} (${survivor} → representante ${b.rep} [${b.ipa}]).${uiRuleNote}`;
         } else if (isSame) {
           ruleEl.textContent = `${b.char} ya es uno de los 7 sonidos representativos: se pronuncia tal cual se escribe [${b.ipa}].`;
+        } else if (isBatchimSame && isPostConsUi) {
+          ruleEl.textContent = `Tras consonante, la vocal ㅢ se pronuncia siempre como [ㅣ] (ㅢ→[ㅣ]): ${written} → [${pronounced}], mientras el batchim ${b.char} mantiene su sonido [${b.ipa}].`;
         } else {
-          ruleEl.textContent = `Neutralización final: el batchim ${b.char} se reduce al sonido representativo ${b.rep} [${b.ipa}] → [${pronounced}].`;
+          ruleEl.textContent = `Neutralización final: el batchim ${b.char} se reduce al sonido representativo ${b.rep} [${b.ipa}] → [${pronounced}].${uiRuleNote}`;
         }
 
         /* 핵심 교육 알림 */
@@ -2353,6 +2525,9 @@
         } else if (b.manner === "stop") {
           alertEl.textContent = `Final detenida [${b.ipa}]: corta el sonido cerrando la articulación, sin soltar aire ni añadir vocal al final.`;
           alertEl.hidden = false;
+        } else if (isPostConsUi) {
+          alertEl.textContent = "Regla real de ㅢ: tras consonante se pronuncia siempre como ㅣ (희망 → [히망], 무늬 → [무니]).";
+          alertEl.hidden = false;
         } else {
           alertEl.hidden = true;
         }
@@ -2360,25 +2535,28 @@
         const hits = wordCatalog.filter((w) => w.kr.includes(written)).slice(0, 4);
         matchesList.textContent = "";
         if (hits.length) {
-          matchesLabel.textContent = `Palabras reales con «${written}»`;
+          matchesLabel.textContent = "";
+          appendMixedKo(matchesLabel, `Palabras reales con «${written}»`);
           hits.forEach((h) => {
             const chip = el("span", "hg-match-chip");
             const kr = el("span", "hg-match-kr", h.kr);
             kr.lang = "ko";
             const pr = h.pron !== h.kr ? ` [${h.pron}]` : "";
-            chip.append(kr, el("span", "hg-match-es", `${pr} · ${h.es}`));
+            chip.append(kr, mixedEl("span", "hg-match-es", `${pr} · ${h.es}`));
             matchesList.appendChild(chip);
           });
         } else {
           matchesLabel.textContent = "Bloque válido del sistema Hangul";
           matchesList.appendChild(
-            el(
+            mixedEl(
               "span",
               "hg-picker-sub",
               `Se pronuncia exactamente igual que «${pronounced}» gracias a la regla de los 7 sonidos finales.`
             )
           );
         }
+
+        restoreFocusByKey(labSec, focusKey);
       };
 
       updateLabUI();

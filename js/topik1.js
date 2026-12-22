@@ -7,6 +7,14 @@
   /* 1. FAQ 아코디언 토글 */
   const faqList = document.getElementById("t1-faq-list");
   if (faqList) {
+    faqList.querySelectorAll(".t1-faq-item").forEach((item) => {
+      const isOpen = item.classList.contains("is-open");
+      const trigger = item.querySelector(".t1-faq-trigger");
+      const panel = item.querySelector(".t1-faq-panel");
+      if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
+      if (panel) panel.inert = !isOpen;
+    });
+
     faqList.addEventListener("click", (e) => {
       const trigger = e.target.closest(".t1-faq-trigger");
       if (!trigger || !faqList.contains(trigger)) return;
@@ -16,6 +24,9 @@
 
       const isOpen = item.classList.toggle("is-open");
       trigger.setAttribute("aria-expanded", String(isOpen));
+
+      const panel = item.querySelector(".t1-faq-panel");
+      if (panel) panel.inert = !isOpen;
 
       if (typeof window.tick === "function") {
         setTimeout(window.tick, 420);

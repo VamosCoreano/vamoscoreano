@@ -157,7 +157,7 @@
 
 .res-dropdown.is-open .res-filter-trigger,
 .res-filter-trigger.is-active {
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
@@ -244,7 +244,7 @@
 }
 
 .res-submenu-opt.is-selected {
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   color: var(--accent-primary);
 }
 
@@ -283,7 +283,7 @@
 }
 
 .res-submenu-opt.is-selected .res-opt-copy small {
-  color: color-mix(in srgb, var(--accent-primary) 82%, var(--text-secondary));
+  color: var(--text-secondary);
 }
 
 /* 필터 결과 카운트 & 활성 필터 칩 상태 줄 */
@@ -324,10 +324,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 4px 12px;
+  min-height: 44px;
+  padding: var(--s1) 14px;
   border-radius: 99px;
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
   color: var(--accent-primary);
   font-family: var(--font-body);
@@ -341,7 +341,7 @@
 }
 
 .res-active-chip:hover {
-  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
   border-color: var(--accent-primary);
 }
 
@@ -350,8 +350,10 @@
 }
 
 .res-clear-all {
-  min-height: 36px;
-  padding: 4px var(--s1);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--s1);
   border: 0;
   background: none;
   color: var(--text-secondary);
@@ -399,7 +401,7 @@
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s3);
   padding: var(--s3) var(--s4);
@@ -512,7 +514,7 @@
 }
 
 .res-badge-type {
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   color: var(--accent-primary);
 }
 
@@ -692,10 +694,7 @@
   padding: var(--s2) var(--s5);
   font-size: var(--fs-sub);
   font-weight: 700;
-  background: var(--accent-secondary);
-  border-color: var(--accent-secondary);
-  color: var(--text-on-accent);
-  box-shadow: 0 16px 32px -10px color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+  box-shadow: 0 16px 32px -10px color-mix(in srgb, var(--accent-primary) 42%, transparent);
 }
 
 /* ---------- 반응형 브레이크포인트 (resource.html 전용) ---------- */
@@ -725,6 +724,27 @@
     gap: var(--s1);
   }
 
+  .res-filter-controls .res-dropdown {
+    flex: 1 1 132px;
+    min-width: 0;
+  }
+
+  .res-filter-controls .res-filter-trigger {
+    width: 100%;
+  }
+
+  .res-trigger-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .res-dropdown[data-filter-group="type"] .res-submenu {
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+  }
+
   .res-filter-heading {
     width: 100%;
     padding: 0 4px 2px;
@@ -748,7 +768,7 @@
   }
 
   .res-card.res-item-card {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: flex-start;
     padding: var(--s3);
     gap: var(--s2);
@@ -859,10 +879,20 @@
 }
 
 /* 기본(접힌) 상태 상단 트리거 바 */
+.pdf-card-heading {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  max-width: none;
+  text-wrap: initial;
+}
+
 .pdf-card-trigger {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -890,7 +920,8 @@
   padding: 4px var(--s2);
   border-radius: 99px;
   background: var(--bg-tint-primary);
-  color: var(--accent-primary);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+  color: var(--text-primary);
   font-family: var(--font-head);
   font-size: var(--fs-micro);
   font-weight: 800;
@@ -898,6 +929,7 @@
 }
 
 .pdf-card-title {
+  display: block;
   font-family: var(--font-head);
   font-size: var(--fs-sub);
   font-weight: 800;
@@ -930,7 +962,7 @@
 
 .pdf-card.is-open .pdf-card-toggle {
   transform: rotate(135deg);
-  background: var(--accent-secondary);
+  background: var(--accent-primary);
   color: var(--text-on-accent);
 }
 
@@ -949,6 +981,13 @@
 
 .pdf-card-panel-inner {
   overflow: hidden;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.pdf-card:not(.is-open) .pdf-card-panel-inner {
+  visibility: hidden;
+  transition: visibility 0s linear 0.45s;
 }
 
 .pdf-card-content {
@@ -991,29 +1030,75 @@
   font-weight: 700;
 }
 
-/* 하단 '커피 사주기' 마이크로 텍스트 링크 (박스/배경/테두리 없는 순수 텍스트 링크) */
+/* 하단 '커피 사주기' 마이크로 텍스트 버튼 (박스/배경/테두리 없는 순수 텍스트 컨트롤) */
 .pdf-coffee-wrap {
   margin-top: var(--s8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   text-align: center;
 }
 
-.pdf-coffee-link {
-  display: inline-block;
+.pdf-coffee-note {
+  margin: 0;
   font-family: var(--font-body);
   font-size: var(--fs-micro);
-  font-weight: 500;
   color: var(--text-secondary);
-  text-decoration: none;
+}
+
+.pdf-coffee-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s1);
+  background: none;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
   text-underline-offset: 4px;
-  opacity: 0.82;
-  transition: color 0.25s var(--ez-out), opacity 0.25s var(--ez-out);
+  cursor: pointer;
+  transition: color 0.25s var(--ez-out);
 }
 
 .pdf-coffee-link:hover,
 .pdf-coffee-link:focus-visible {
   color: var(--text-primary);
+}
+
+/* 준비 중 리소스([data-soon]) 접근성 안내 토스트 */
+.res-toast {
+  position: fixed;
+  bottom: var(--s3);
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 250;
+  max-width: calc(100vw - var(--s4));
+  padding: 12px var(--s3);
+  border-radius: 99px;
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ez-out), transform 0.25s var(--ez-out);
+}
+
+.res-toast[hidden] {
+  display: none;
+}
+
+.res-toast.is-visible {
   opacity: 1;
-  text-decoration: underline;
+  transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 760px) {
@@ -1056,7 +1141,7 @@
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 156px 1fr;
+  grid-template-columns: 156px minmax(0, 1fr);
   align-items: center;
   gap: var(--s4);
   padding: var(--s3) var(--s4);
@@ -1184,13 +1269,17 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
   padding: 6px 18px 6px 6px;
+  border: 0;
   border-radius: 99px;
   background: var(--bg-inverse);
   color: var(--text-inverse);
   font-family: var(--font-body);
   font-size: var(--fs-micro);
   font-weight: 700;
+  cursor: pointer;
   transition: transform 0.25s var(--ez-out), opacity 0.25s var(--ez-out);
 }
 
@@ -1219,6 +1308,7 @@
   align-items: center;
   gap: var(--s1);
   min-height: 44px;
+  max-width: 100%;
   padding: var(--s1) var(--s2);
   border-radius: 99px;
   background: var(--bg-subtle);
@@ -1227,6 +1317,7 @@
   font-family: var(--font-body);
   font-size: var(--fs-micro);
   font-weight: 600;
+  cursor: pointer;
   transition:
     transform 0.25s var(--ez-out),
     background 0.25s var(--ez-out),

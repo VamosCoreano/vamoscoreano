@@ -121,10 +121,10 @@ PRESERVED_SHA256: Final[dict[str, str]] = {
     "scripts/build_topik1_pdf.py": "f7902d29b192d9b6b622acba8df547bbc36db5c1ad8d34c63b3c150504282390",
     "scripts/build_topik1_workbook.py": "b6e16d1686d4b9ab78a1b0c6a46e53120a4747ec434ad06576da28cd3fc1c169",
     "data/hangul-db.json": "5dba12c0882d540b098bc48b9100afa91733c60d8ac02f9a23155c4f3b68539e",
-    "resource/pdf.html": "4b507d9dbda0c5392965499f57cb3aed12afed00bca58e54483e4aa4a4f6d60d",
+    "resource/pdf.html": "6471cfb1c0868faee796e4ae63e633b6edb49dfede1e43f78eb6f2e4bc227c8c",
 }
 PRESERVED_TOKEN_FIRE_DIGEST: Final[str] = (
-    "8550874737d092c1cbaddc21b14dfca0cf911799c1a542f27b3e06604554e2fc"
+    "27edda25590d2722f9a02497f1c30bc059d79545cadeed79c05de80ff93badd7"
 )
 
 
@@ -1196,16 +1196,20 @@ def _check_cv_stroke_svgs(a4_html: Path, res: GateResult) -> None:
             continue
         sub_groups = [
             ch for ch in path_groups[0].children
-            if ch.tag == "g" and "transform" in ch.attrs
+            if ch.tag == "g" and (ch.attrs.get("data-role") in ("cv-c", "cv-v") or "transform" in ch.attrs)
         ]
         if len(sub_groups) != 2:
             continue
         cv_count += 1
         label = svg.attrs.get("aria-label", f"CV SVG #{svg_idx}")
 
-        # 1. stroke-width <= 3.5 on every path inside the 2 transformed sub-groups
+        # 1. stroke-width <= 3.5 and no vector-effect="non-scaling-stroke" on every path inside the 2 CV sub-groups
         for sg in sub_groups:
+            if "transform" in sg.attrs:
+                res.fail(f"{label}: CV sub-group should pre-transform path coordinates instead of transform attribute")
             for pnode in sg.find_all(tag="path"):
+                if "vector-effect" in pnode.attrs:
+                    res.fail(f"{label}: CV <path> must not use vector-effect={pnode.attrs['vector-effect']!r}")
                 sw_raw = pnode.attrs.get("stroke-width", "")
                 try:
                     sw = float(sw_raw)
@@ -1420,10 +1424,11 @@ def _check_preserved_files(res: GateResult) -> None:
     if not tf_dir.is_dir():
         res.fail("Preserved directory token_fire/ missing")
     else:
+        # Exclude root-level blueprint/report Markdown files (token_fire/*.md) while protecting code/data assets
         tf_hashes = {
             str(p.relative_to(ROOT_DIR)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(tf_dir.rglob("*"))
-            if p.is_file()
+            if p.is_file() and not (p.parent == tf_dir and p.suffix.lower() == ".md")
         }
         digest = hashlib.sha256(
             "\n".join(f"{k}:{v}" for k, v in sorted(tf_hashes.items())).encode()

@@ -74,11 +74,14 @@
       devToast.hidden = false;
       void devToast.offsetWidth;
       devToast.classList.add("is-visible");
-      hideTimer = setTimeout(dismissToast, 3400);
+      hideTimer = setTimeout(dismissToast, 5500);
     };
 
     ctaBtn.addEventListener("click", showToast);
-    devToast.addEventListener("click", dismissToast);
+    devToast.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("a")) return;
+      dismissToast();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !devToast.hidden) dismissToast();
     });

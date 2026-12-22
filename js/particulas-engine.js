@@ -29,14 +29,14 @@
   const DOUBLE_CODA_SPLIT = {
     3: { stay: 1, carryCho: 10 },
     5: { stay: 4, carryCho: 12 },
-    6: { stay: 4, carryCho: 11 },
+    6: { stay: 0, carryCho: 2 },
     9: { stay: 8, carryCho: 0 },
     10: { stay: 8, carryCho: 6 },
     11: { stay: 8, carryCho: 7 },
     12: { stay: 8, carryCho: 10 },
     13: { stay: 8, carryCho: 16 },
     14: { stay: 8, carryCho: 17 },
-    15: { stay: 8, carryCho: 11 },
+    15: { stay: 0, carryCho: 5 },
     18: { stay: 17, carryCho: 10 }
   };
 
@@ -602,21 +602,6 @@
       };
     }
 
-    /* Aspiración con Batchim doble ㄺ/ㄼ + ㅎ (표준발음법 제12항 1) */
-    if (p.choIdx === 18 && (j === 9 || j === 11)) {
-      const aspCho = j === 9 ? 15 : 17;
-      const out =
-        pronPrefix +
-        composeSyllable(bs.choIdx, bs.jungIdx, 8) +
-        composeSyllable(aspCho, p.jungIdx, p.jongIdx) +
-        partSuffix;
-      return {
-        pron: formatBracketPron(out),
-        phoneticChange: true,
-        rules: ["aspiration"]
-      };
-    }
-
     const obsGroup = OBSTRUENT_NEUTRAL_GROUP[baseJ];
     if (obsGroup) {
       /* Nasalización ante 만 (초성 ㅁ === 6) */
@@ -896,13 +881,9 @@
     return null;
   }
 
-  /* ---------- Carga de base de datos (HTTP + file:// fallback) ---------- */
+  /* ---------- Carga de base de datos (window.PARTICULAS_DB + HTTP fallback) ---------- */
   async function loadDatabase() {
-    if (
-      window.location &&
-      window.location.protocol === "file:" &&
-      window.PARTICULAS_DB
-    ) {
+    if (window.PARTICULAS_DB) {
       return window.PARTICULAS_DB;
     }
     try {
@@ -911,10 +892,7 @@
         return await response.json();
       }
     } catch (_err) {
-      /* Continúa hacia el respaldo local window.PARTICULAS_DB */
-    }
-    if (window.PARTICULAS_DB) {
-      return window.PARTICULAS_DB;
+      /* Sin red o entorno local sin respaldo precargado */
     }
     throw new Error("No se encontró la base de datos de partículas.");
   }
@@ -1124,7 +1102,7 @@
       const badges = el("div", "pt-badge-row");
       if (mod) {
         badges.appendChild(
-          el("span", "pt-ui-mod-badge", mod.id + " · " + mod.titleEs)
+          mixedEl("span", "pt-ui-mod-badge", mod.id + " · " + mod.titleEs)
         );
       }
       badges.appendChild(el("span", "pt-ling-badge" + catMeta.cls, catMeta.full));
@@ -1144,7 +1122,7 @@
         badges.appendChild(el("span", "pt-level-pill", REGISTER_LABELS[particle.register]));
       }
 
-      const title = el("h3", "pt-insp-title", particle.labelEs);
+      const title = mixedEl("h3", "pt-insp-title", particle.labelEs);
       const subText = SUBCATEGORY_LABELS[particle.subCategory] || "";
       headMeta.append(badges, title);
       if (subText) {
@@ -1182,7 +1160,7 @@
         const alloHead = el("div", "pt-block-head");
         alloHead.append(
           el("span", "pt-sub-label", "Cómo cambia según el Batchim"),
-          el(
+          mixedEl(
             "span",
             "pt-pattern-pill" + (allo.pattern === "rieul_exception" ? " is-rieul" : ""),
             PATTERN_LABELS[allo.pattern] || allo.pattern
@@ -1206,7 +1184,7 @@
           const row = el("div", "pt-allo-row" + (isRieulSpecial ? " is-rieul" : ""));
 
           row.appendChild(
-            el(
+            mixedEl(
               "span",
               "pt-allo-cond",
               isRieulSpecial ? "★ " + CONDITION_LABELS[cond] : CONDITION_LABELS[cond]
@@ -1227,7 +1205,7 @@
             );
             exCol.appendChild(topLine);
             if (v.exampleEs) {
-              exCol.appendChild(el("span", "pt-allo-es", v.exampleEs));
+              exCol.appendChild(mixedEl("span", "pt-allo-es", v.exampleEs));
             }
             if (v.noteEs) {
               exCol.appendChild(mixedEl("span", "pt-allo-es", v.noteEs));
@@ -1390,7 +1368,7 @@
           const es = el("div", "pt-ex-es", ex.es);
           card.append(kr, pron, es);
           if (ex.literalNoteEs) {
-            card.appendChild(el("div", "pt-ex-lit", "Idea literal: " + ex.literalNoteEs));
+            card.appendChild(mixedEl("div", "pt-ex-lit", "Idea literal: " + ex.literalNoteEs));
           }
           exList.appendChild(card);
         });
@@ -1462,7 +1440,7 @@
 
         const titles = el("div", "pt-mod-titles");
         titles.append(
-          el("h3", "pt-mod-title-es", mod.titleEs),
+          mixedEl("h3", "pt-mod-title-es", mod.titleEs),
           koEl("span", "pt-mod-title-kr", mod.titleKr)
         );
         idWrap.appendChild(titles);
@@ -1491,7 +1469,7 @@
           }
           if (p.allomorph && p.allomorph.pattern) {
             tags.appendChild(
-              el(
+              mixedEl(
                 "span",
                 "pt-micro-tag" + (p.allomorph.pattern === "rieul_exception" ? " is-rieul" : ""),
                 PATTERN_LABELS[p.allomorph.pattern] || p.allomorph.pattern
@@ -1606,7 +1584,7 @@
     function selectParticleFromOutside(particleId) {
       if (!particlesById[particleId]) return;
       state.particleId = particleId;
-      render();
+      render("lab-particle-" + particleId);
       const labSec = document.getElementById("pt-lab");
       if (labSec) {
         labSec.scrollIntoView({
@@ -1673,7 +1651,7 @@
         tabBtn.setAttribute("aria-controls", "pt-lab-tabpanel");
         tabBtn.tabIndex = isActive ? 0 : -1;
         tabBtn.append(
-          el("span", "", t.label),
+          mixedEl("span", "", t.label),
           el("span", "pt-seg-count", "(" + t.list.length + ")")
         );
         tabBtn.addEventListener("click", function () {
@@ -2099,7 +2077,7 @@
         const pronRow = el("div", "pt-result-pron-row");
         pronRow.append(
           el("span", "", "Pronunciación real:"),
-          koEl("span", "pt-result-pron", est.pron)
+          mixedEl("span", "pt-result-pron", est.pron)
         );
         resBox.appendChild(pronRow);
 
@@ -2109,7 +2087,7 @@
         if (activeRules.length) {
           const pTags = el("div", "pt-phono-tags");
           activeRules.forEach(function (tag) {
-            pTags.appendChild(el("span", "pt-level-pill", PHONO_LABELS[tag]));
+            pTags.appendChild(mixedEl("span", "pt-level-pill", PHONO_LABELS[tag]));
           });
           resBox.appendChild(pTags);
         }
@@ -2246,7 +2224,7 @@
         metaRow.appendChild(el("span", "pt-ui-mod-badge", pair.moduleId));
         if (pair.spanishTriggerEs) {
           metaRow.appendChild(
-            el("span", "pt-trigger-pill", "Trampa: " + pair.spanishTriggerEs)
+            mixedEl("span", "pt-trigger-pill", "Trampa: " + pair.spanishTriggerEs)
           );
         }
 
@@ -2280,7 +2258,7 @@
           stage.append(
             koEl("div", "pt-contrast-kr", side.kr),
             koEl("div", "pt-contrast-pron", side.pron),
-            el("div", "pt-contrast-es", side.es)
+            mixedEl("div", "pt-contrast-es", side.es)
           );
 
           const nuanceBox = el("div", "pt-nuance-box");
@@ -2393,7 +2371,7 @@
           el("span", "pt-trap-rank", "#" + String(t.rank).padStart(2, "0")),
           el("span", "pt-ui-mod-badge", t.moduleId === "ALL" ? "General" : t.moduleId)
         );
-        top.append(leftMeta, el("span", "pt-trigger-pill", t.spanishTrigger));
+        top.append(leftMeta, mixedEl("span", "pt-trigger-pill", t.spanishTrigger));
 
         const comp = el("div", "pt-trap-compare");
 

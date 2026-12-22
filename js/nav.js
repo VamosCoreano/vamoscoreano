@@ -83,7 +83,7 @@
     const burger = document.createElement("button");
     burger.type = "button";
     burger.className = "stripe-burger";
-    burger.setAttribute("aria-label", "Abrir menú de navegación");
+    burger.setAttribute("aria-label", "Abre el menú de navegación");
     burger.setAttribute("aria-expanded", "false");
     burger.setAttribute("aria-controls", "stripe-mobile-sheet");
 
@@ -107,7 +107,7 @@
     sheet.setAttribute("aria-hidden", "true");
     sheet.inert = true;
 
-    // 상단 영역 (로고 복제)
+    // 상단 영역 (로고 복제 + 접근성 닫기 버튼)
     const topBar = document.createElement("div");
     topBar.className = "stripe-sheet-top";
     const origLogo = document.querySelector("header .logo");
@@ -131,6 +131,27 @@
       fallbackLogo.append(w1, w2, dot);
       topBar.appendChild(fallbackLogo);
     }
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "stripe-sheet-close";
+    closeBtn.setAttribute("aria-label", "Cierra el menú");
+    const closeSvg = document.createElementNS(svgNS, "svg");
+    closeSvg.setAttribute("width", "18");
+    closeSvg.setAttribute("height", "18");
+    closeSvg.setAttribute("viewBox", "0 0 24 24");
+    closeSvg.setAttribute("fill", "none");
+    closeSvg.setAttribute("stroke", "currentColor");
+    closeSvg.setAttribute("stroke-width", "2.4");
+    closeSvg.setAttribute("stroke-linecap", "round");
+    closeSvg.setAttribute("stroke-linejoin", "round");
+    closeSvg.setAttribute("aria-hidden", "true");
+    const closePath = document.createElementNS(svgNS, "path");
+    closePath.setAttribute("d", "M18 6 6 18M6 6l12 12");
+    closeSvg.appendChild(closePath);
+    closeBtn.appendChild(closeSvg);
+    topBar.appendChild(closeBtn);
 
     // 중앙 메뉴 리스트 (Nosotros, Cursos, Recursos, Práctica, Contacto)
     const menuItems = [
@@ -160,7 +181,6 @@
       const textSpan = document.createElement("span");
       textSpan.textContent = item.label;
 
-      const svgNS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(svgNS, "svg");
       svg.setAttribute("class", "stripe-sheet-chevron");
       svg.setAttribute("width", "18");
@@ -196,7 +216,7 @@
     promoBox.href = basePrefix + "class.html";
     const promoTitle = document.createElement("strong");
     promoTitle.className = "stripe-promo-title";
-    promoTitle.textContent = "Ver todos los cursos";
+    promoTitle.textContent = "Descubre todos los cursos";
     const promoDesc = document.createElement("span");
     promoDesc.className = "stripe-promo-desc";
     promoDesc.textContent = "Explora nuestro programa completo diseñado 100% para hispanohablantes.";
@@ -222,7 +242,7 @@
     document.body.append(burger, sheet);
 
     const sheetLinks = [...sheet.querySelectorAll("a[href]")];
-    const focusables = [burger, ...sheetLinks];
+    const focusables = [...sheet.querySelectorAll("a[href], button:not([disabled])")];
 
     // 배경 요소 inert 격리/복원 (기존에 inert였던 요소는 보존)
     function setBackgroundInert(open) {
@@ -244,19 +264,33 @@
     function setMenuOpen(open, { restoreFocus = false } = {}) {
       document.body.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+      burger.setAttribute("aria-label", open ? "Cierra el menú de navegación" : "Abre el menú de navegación");
+      burger.inert = open;
+      if (open) {
+        burger.setAttribute("aria-hidden", "true");
+      } else {
+        burger.removeAttribute("aria-hidden");
+      }
       sheet.setAttribute("aria-hidden", String(!open));
       sheet.inert = !open;
       setBackgroundInert(open);
 
-      if (!open && restoreFocus) {
-        burger.focus();
+      if (open) {
+        void sheet.offsetWidth;
+        closeBtn.focus({ preventScroll: true });
+      } else if (restoreFocus) {
+        void burger.offsetWidth;
+        burger.focus({ preventScroll: true });
       }
     }
 
     burger.addEventListener("click", () => {
       const isOpen = document.body.classList.contains("menu-open");
-      setMenuOpen(!isOpen);
+      setMenuOpen(!isOpen, { restoreFocus: isOpen });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      setMenuOpen(false, { restoreFocus: true });
     });
 
     sheetLinks.forEach(link => {
@@ -400,7 +434,15 @@
       io.unobserve(e.target);
     }), { threshold: .25 });
 
-    $$(".rv,.ls").forEach(el => RM ? el.classList.add("in") : io.observe(el));
+    if (RM) {
+      $$(".rv,.ls").forEach(el => el.classList.add("in"));
+      $$("[data-n]").forEach(n => {
+        n.done = 1;
+        n.textContent = n.dataset.n;
+      });
+    } else {
+      $$(".rv,.ls").forEach(el => io.observe(el));
+    }
 
     /* 3 & 4. spotlight (--x, --y) & imán (.b --bx, --by) — 마우스 전용 + 숨김 요소(0×0) 방어 */
     (() => {

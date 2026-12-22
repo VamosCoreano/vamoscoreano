@@ -301,7 +301,7 @@
 }
 
 .pr-card-live:hover .pr-card-cta {
-  color: var(--accent-secondary);
+  color: var(--text-primary);
 }
 
 .pr-card-live:hover .pr-card-cta svg {

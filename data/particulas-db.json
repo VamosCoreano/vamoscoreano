@@ -10955,14 +10955,14 @@
         "에",
         "에서",
         "으로",
-        "을"
+        "이"
       ],
       "correctIndex": 1,
-      "correctExplainEs": "Con 내리다 («bajar / descender»), el medio de transporte del que te bajas actúa como punto de partida y exige 에서 ([지하처레서]).",
+      "correctExplainEs": "Con 내리다 («bajar / descender»), el medio de transporte del que te bajas actúa como punto de partida y se marca habitualmente con 에서 (en coreano estándar también existe la construcción con 을/를) ([지하처레서]).",
       "wrongReasonByOption": {
         "에": "Para bajar DE un medio de transporte (지하철, 버스), el punto de partida exige siempre 에서, nunca 에.",
         "으로": "으로 indica dirección o medio («en metro»), no el transporte del que te bajas (y además 지하철 tiene 받침 ㄹ, así que tomaría 로, no 으로).",
-        "을": "을 marca objeto directo; con 내리다, 지하철 es el punto de salida del que desciendes y exige 에서."
+        "이": "이 marcaría 지하철 como sujeto («el metro baja»), pero quien desciende eres tú."
       },
       "relatedTrapId": null,
       "phonologicalRules": [
@@ -11041,15 +11041,15 @@
       "options": [
         "에",
         "으로",
-        "을",
+        "이",
         "에서"
       ],
       "correctIndex": 3,
-      "correctExplainEs": "출발하다 («partir / salir de») marca siempre el punto de origen con 에서 ([지베서]).",
+      "correctExplainEs": "출발하다 («partir / salir de») marca habitualmente el punto de origen con 에서 (también existe la construcción transitiva con 을/를) ([지베서]).",
       "wrongReasonByOption": {
         "에": "에 indica destino final, pero 출발하다 describe el lugar del que te marchas.",
         "으로": "집으로 출발했어요 significaría partir rumbo a casa, no salir desde casa.",
-        "을": "집 es el lugar de salida, no un objeto directo."
+        "이": "이 convertiría 집 en sujeto de la oración («la casa salió»), pero quien salió eres tú."
       },
       "relatedTrapId": null,
       "phonologicalRules": [

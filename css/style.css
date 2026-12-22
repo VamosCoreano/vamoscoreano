@@ -31,6 +31,7 @@ body::before {
   height: env(safe-area-inset-top, 0px);
   z-index: 60;
   background: var(--bg-canvas);
+  transition: background .4s;
 }
 
 .kr {
@@ -56,9 +57,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-secondary);
+  outline: 3px solid var(--accent-primary);
   outline-offset: 3px;
-  border-radius: 8px;
 }
 
 .w {
@@ -132,6 +132,7 @@ header {
   -webkit-backdrop-filter: blur(14px);
   background: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
   border-bottom: 1px solid var(--border-subtle);
+  transition: background .4s, border-color .4s;
 }
 
 header .w {
@@ -217,13 +218,35 @@ header nav a.on {
 
 header nav a.nav-cta-pill {
   background: var(--accent-secondary);
-  color: var(--text-on-accent);
+  color: var(--text-primary);
 }
 
 header nav a.nav-cta-pill:hover,
 header nav a.nav-cta-pill.on {
   background: var(--accent-highlight);
+  color: var(--text-primary);
+}
+
+.join-page header nav a.nav-cta-pill,
+.join-page header nav a.nav-cta-pill:hover,
+.join-page header nav a.nav-cta-pill.on {
   color: var(--text-on-accent);
+}
+
+@media (min-width: 761px) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) header nav a.nav-cta-pill,
+    :root:not([data-theme="light"]) header nav a.nav-cta-pill:hover,
+    :root:not([data-theme="light"]) header nav a.nav-cta-pill.on {
+      color: var(--text-on-accent);
+    }
+  }
+
+  :root[data-theme="dark"] header nav a.nav-cta-pill,
+  :root[data-theme="dark"] header nav a.nav-cta-pill:hover,
+  :root[data-theme="dark"] header nav a.nav-cta-pill.on {
+    color: var(--text-on-accent);
+  }
 }
 
 #th {
@@ -493,10 +516,9 @@ nav.sub-bar-nav button.sub-bar-tab.is-soon:hover {
   }
 
   body.menu-open .stripe-burger {
-    background: var(--bg-surface);
-    border-color: transparent;
-    box-shadow: none;
-    color: var(--accent-primary);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   /* 햄버거 3줄 -> X자 모핑 아이콘 */
@@ -580,13 +602,35 @@ nav.sub-bar-nav button.sub-bar-tab.is-soon:hover {
       visibility 0s linear 0s;
   }
 
-  /* 시트 상단 헤더: 좌측 로고 (join.html에서도 로고 글씨가 진한 남색으로 선명하게 보이도록 보장) */
+  /* 시트 상단 헤더: 좌측 로고 + 우측 닫기 버튼 (접근성 모달 내부 닫기 보장) */
   .stripe-sheet-top {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
     min-height: 44px;
     margin-bottom: var(--s3);
     color: var(--text-primary);
+  }
+
+  .stripe-sheet-close {
+    width: 48px;
+    height: 44px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background var(--dur-fast) var(--ez-out), border-color var(--dur-fast) var(--ez-out), transform var(--dur-fast) var(--ez-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stripe-sheet-close:active {
+    transform: scale(0.94);
   }
 
   /* 시트 내부 네비게이션 리스트 (점선 구분선 + 우측 파란 화살표) */
@@ -738,28 +782,6 @@ nav.sub-bar-nav button.sub-bar-tab.is-soon:hover {
 
 .live-dot {
   position: relative;
-}
-
-.live-dot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: inherit;
-  animation: pu 1.8s var(--ez-out) infinite;
-  pointer-events: none;
-}
-
-@keyframes pu {
-  0% {
-    transform: scale(1);
-    opacity: 0.65;
-  }
-
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
 }
 
 h1 .ch {
@@ -977,7 +999,11 @@ h1 em {
 }
 
 .copy-sub-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: var(--s1);
+  padding: var(--s1) 0;
   background: none;
   border: none;
   color: var(--text-secondary);
@@ -990,7 +1016,7 @@ h1 em {
 }
 
 .copy-sub-action:hover {
-  color: var(--accent-secondary);
+  color: var(--accent-primary);
 }
 
 #copy-toast {
@@ -1342,7 +1368,7 @@ footer p {
 }
 
 .peek-card-primary {
-  background: linear-gradient(160deg, var(--bg-feature-dark), var(--bg-feature-mid) 65%, var(--bg-feature-glow));
+  background: linear-gradient(160deg, var(--bg-feature-dark), var(--bg-feature-mid) 82%, color-mix(in srgb, var(--bg-feature-glow) 35%, var(--bg-feature-mid)));
   border-color: transparent;
   color: var(--text-on-feature);
 }
@@ -1380,7 +1406,8 @@ footer p {
 
 .peek-tag-accent {
   background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
-  color: var(--accent-secondary);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 38%, transparent);
+  color: var(--text-primary);
 }
 
 .peek-kr {
@@ -1433,8 +1460,10 @@ footer p {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 

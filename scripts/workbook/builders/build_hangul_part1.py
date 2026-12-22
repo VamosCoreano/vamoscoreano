@@ -60,11 +60,18 @@ URL_HANGUL_CHECK: Final[str] = "https://vamoscoreano.link/resource/hangul1.html#
 URL_PRACTICA_QUIZ: Final[str] = "https://vamoscoreano.link/practica/quiz.html"
 URL_RESOURCES: Final[str] = "https://vamoscoreano.link/resource.html"
 
-# Curated Spanish overrides preventing romanization or Part 2 vowel previews from leaking out of read-only hangul-db.json
+# Curated Spanish overrides preventing romanization, batchim jargon, or untaught jamo from leaking out of read-only hangul-db.json
 TRAP_ES_OVERRIDES: Final[dict[str, str]] = {
-    "ㅅ": "Ante ㅣ, ㅑ, ㅕ, ㅛ, ㅠ se suaviza hacia una «sh» ligera sin golpe de aire (por ejemplo, en 시 y 샤).",
-    "ㅓ": "¡Jamás la leas como dos vocales seguidas («e-o»)! Es un solo sonido abierto entre la O y la A, con los labios relajados.",
+    "ㅕ": "¡No redondees los labios! Mantén la boca relajada y abierta, igual que en ㅓ, pero con una «i» rápida al inicio.",
+    "ㅜ": "Adelanta y redondea bien los labios en forma de beso, como una U española bien cerrada, sin estirarlos.",
     "ㅡ": "¡No la leas como dos vocales («e-u»)! Es una sola vocal plana pronunciada con los labios estirados en sonrisa.",
+    "ㄱ": "Es una consonante suave y relajada: no sueltes un golpe fuerte de aire ni tenses la garganta al pronunciarla.",
+    "ㄹ": "Nunca la pronuncies como la RR fuerte de «rosa» o «perro»; solo suena como L cuando aparece al final de sílaba (batchim, en la Parte 3).",
+    "ㅂ": "Junta ambos labios y ábrelos suavemente sin soltar una ráfaga fuerte de aire; suena más relajada que la P explosiva.",
+    "ㅅ": "Ante ㅣ, ㅑ, ㅕ, ㅛ, ㅠ se suaviza hacia una «sh» ligera sin golpe de aire (por ejemplo, en 시 y 샤).",
+    "ㅇ": "Al inicio de sílaba es completamente muda (아 suena «a»); solo adquiere sonido nasal al final de sílaba (batchim, en la Parte 3).",
+    "ㅓ": "¡Jamás la leas como dos vocales seguidas («e-o»)! Es un solo sonido abierto entre la O y la A, con los labios relajados.",
+    "ㅌ": "A diferencia de ㄷ (que es suave), en ㅌ debes apoyar la lengua tras los dientes y liberar una ráfaga clara de aire.",
 }
 
 ES_HINT_OVERRIDES: Final[dict[str, str]] = {
@@ -112,7 +119,7 @@ VOWEL_PAYOFFS: Final[dict[str, tuple[str, list[PayoffItemSpec]]]] = {
     "ㅛ": (
         "Solo con ㅇ muda y las vocales vistas hasta aquí",
         [
-            {"kr": "요", "es": "Terminación amable -yo", "trace_cells": 1, "blank_cells": 2},
+            {"kr": "요", "es": "Terminación de cortesía", "trace_cells": 1, "blank_cells": 2},
             {"kr": "오", "es": "Cinco / ¡Oh!", "trace_cells": 1, "blank_cells": 2},
             {"kr": "아야", "es": "¡Ay! (dolor)", "trace_cells": 1, "blank_cells": 2},
         ],
@@ -185,14 +192,14 @@ CONSONANT_PAYOFFS: Final[dict[str, list[PayoffItemSpec]]] = {
         {"kr": "가다", "es": "Ir", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㄹ": [
-        {"kr": "라디오", "es": "Radio", "trace_cells": 1, "blank_cells": 2},
+        {"kr": "나라", "es": "País", "trace_cells": 1, "blank_cells": 2},
         {"kr": "요리", "es": "Cocina / Plato", "trace_cells": 1, "blank_cells": 2},
         {"kr": "다리", "es": "Pierna / Puente", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㅁ": [
         {"kr": "모기", "es": "Mosquito", "trace_cells": 1, "blank_cells": 2},
         {"kr": "머리", "es": "Cabeza / Cabello", "trace_cells": 1, "blank_cells": 2},
-        {"kr": "고구마", "es": "Batata / Camote", "trace_cells": 1, "blank_cells": 2},
+        {"kr": "나무", "es": "Árbol", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㅂ": [
         {"kr": "바다", "es": "Mar", "trace_cells": 1, "blank_cells": 2},
@@ -206,7 +213,7 @@ CONSONANT_PAYOFFS: Final[dict[str, list[PayoffItemSpec]]] = {
     ],
     "ㅇ": [
         {"kr": "우유", "es": "Leche", "trace_cells": 1, "blank_cells": 2},
-        {"kr": "어머니", "es": "Madre", "trace_cells": 1, "blank_cells": 2},
+        {"kr": "아기", "es": "Bebé", "trace_cells": 1, "blank_cells": 2},
         {"kr": "아이", "es": "Niño/a", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㅈ": [
@@ -217,7 +224,7 @@ CONSONANT_PAYOFFS: Final[dict[str, list[PayoffItemSpec]]] = {
     "ㅊ": [
         {"kr": "기차", "es": "Tren", "trace_cells": 1, "blank_cells": 2},
         {"kr": "고추", "es": "Ají / Chile", "trace_cells": 1, "blank_cells": 2},
-        {"kr": "가르치다", "es": "Enseñar", "trace_cells": 1, "blank_cells": 2},
+        {"kr": "치마", "es": "Falda", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㅋ": [
         {"kr": "코", "es": "Nariz", "trace_cells": 1, "blank_cells": 2},
@@ -227,7 +234,7 @@ CONSONANT_PAYOFFS: Final[dict[str, list[PayoffItemSpec]]] = {
     "ㅌ": [
         {"kr": "마트", "es": "Supermercado", "trace_cells": 1, "blank_cells": 2},
         {"kr": "기타", "es": "Guitarra", "trace_cells": 1, "blank_cells": 2},
-        {"kr": "오토바이", "es": "Motocicleta", "trace_cells": 1, "blank_cells": 2},
+        {"kr": "타다", "es": "Subirse / Tomar", "trace_cells": 1, "blank_cells": 2},
     ],
     "ㅍ": [
         {"kr": "포도", "es": "Uva", "trace_cells": 1, "blank_cells": 2},
@@ -384,7 +391,7 @@ def _build_intro() -> str:
             {
                 "unit": "04 · Primeras 20 palabras",
                 "pages": "Págs. 29–30",
-                "focus": "Escritura por sílabas de 20 palabras reales sin batchim",
+                "focus": "Escritura por sílabas de 20 palabras reales sin consonante final (batchim)",
             },
             {
                 "unit": "05–06 · Resumen y cierre",
@@ -414,7 +421,7 @@ def _build_vowel_pages(
 
         jamo_svg_18 = render_stroke_svg(v_stroke, size_mm=18.0)
         jamo_svg_12 = render_stroke_svg(v_stroke, size_mm=12.5)
-        cv_svg_12 = render_cv_stroke_svg(silent_o_stroke, v_stroke, layout, size_mm=12.5)
+        cv_svg_14 = render_cv_stroke_svg(silent_o_stroke, v_stroke, layout, size_mm=14.0)
 
         syl = _compose_cv(silent_o["choIdx"], v["jungIdx"])
         geo_tag = "C + V" if layout == "vertical" else "C / V"
@@ -433,9 +440,9 @@ def _build_vowel_pages(
             _make_standard_row(f"Trazo aislado · {ch} (guía paso a paso)", ch, "grid-single", jamo_svg_12),
             _make_standard_row(f"Trazo aislado · {ch} (repaso guiado)", ch, "grid-single", jamo_svg_12),
             _make_standard_row(f"Trazo aislado · {ch} (práctica libre)", ch, "grid-single", jamo_svg_12),
-            _make_standard_row(f"Sílaba con ㅇ muda · {syl} ({geo_tag})", syl, cv_grid, cv_svg_12),
-            _make_standard_row(f"Bloque silábico · {syl} (repaso guiado)", syl, cv_grid, cv_svg_12),
-            _make_standard_row(f"Consolidación · {syl} (práctica libre)", syl, cv_grid, cv_svg_12),
+            _make_standard_row(f"Sílaba con ㅇ muda · {syl} ({geo_tag})", syl, cv_grid, cv_svg_14),
+            _make_standard_row(f"Bloque silábico · {syl} (repaso guiado)", syl, cv_grid, cv_svg_14),
+            _make_standard_row(f"Consolidación · {syl} (práctica libre)", syl, cv_grid, cv_svg_14),
         ]
 
         cfg: HangulPracticeConfig = {
@@ -497,13 +504,13 @@ def _build_consonant_pages(
             cv_grid: GridType = "grid-cv-v" if layout == "vertical" else "grid-cv-h"
             syl = _compose_cv(c["choIdx"], v["jungIdx"])
             geo_tag = "C + V" if layout == "vertical" else "C / V"
-            cv_svg_12 = render_cv_stroke_svg(c_stroke, v_stroke, layout, size_mm=12.5)
+            cv_svg_14 = render_cv_stroke_svg(c_stroke, v_stroke, layout, size_mm=14.0)
             rows.append(
                 _make_standard_row(
                     f"Sílaba · {syl} = {ch} + {v_char} ({geo_tag})",
                     syl,
                     cv_grid,
-                    cv_svg_12,
+                    cv_svg_14,
                 )
             )
 
@@ -521,7 +528,7 @@ def _build_consonant_pages(
             "qr_label": "Guía web",
             "rows": rows,
             "payoff_title": "Palabras reales que ya puedes leer",
-            "payoff_note": "Solo con letras vistas hasta esta página (sin batchim)",
+            "payoff_note": "Solo con letras vistas hasta esta página (sin consonante final)",
             "payoff_items": CONSONANT_PAYOFFS[ch],
         }
         pages.append(render_hangul_practice_page(cfg, _header("02 · Consonantes básicas", page_num)))
@@ -554,7 +561,7 @@ def _build_cv_matrix_page(
         layout: Literal["vertical", "horizontal"] = v["layout"]
         grid_type: GridType = "grid-cv-v" if layout == "vertical" else "grid-cv-h"
         syl = _compose_cv(c["choIdx"], v["jungIdx"])
-        svg_html = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_ch], layout, size_mm=12.5)
+        svg_html = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_ch], layout, size_mm=14.0)
         rows.append(_make_standard_row(label, syl, grid_type, svg_html))
 
     cfg: HangulPracticeConfig = {
@@ -589,8 +596,8 @@ def _build_cv_drill_page(
         vh = vowels_by_char[v_horiz]
         syl_v = _compose_cv(c["choIdx"], vv["jungIdx"])
         syl_h = _compose_cv(c["choIdx"], vh["jungIdx"])
-        svg_v = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_vert], "vertical", size_mm=12.5)
-        svg_h = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_horiz], "horizontal", size_mm=12.5)
+        svg_v = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_vert], "vertical", size_mm=14.0)
+        svg_h = render_cv_stroke_svg(strokes_map[c_ch], strokes_map[v_horiz], "horizontal", size_mm=14.0)
         rows.append(
             _make_contrast_row(
                 f"Contraste · {syl_v} (C + V) / {syl_h} (C / V)",
@@ -659,7 +666,7 @@ def _build_vocab_pages(
 
     cfg_30: VocabPracticeConfig = {
         "intro_title": "Bloque 2 · Palabras 11–20",
-        "intro_desc": "Completa las últimas 10 palabras reales sin batchim y afianza tu velocidad lectora.",
+        "intro_desc": "Completa las últimas 10 palabras reales sin consonante final (batchim) y afianza tu velocidad lectora.",
         "items": items_p30,
         "challenge_title": "Reto final de lectura (11–20)",
         "challenge_prompt": (

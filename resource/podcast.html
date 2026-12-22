@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description"
         content="Vamos Coreano Podcast: episodios en español sobre pronunciación, gramática y cultura coreana real. Escucha en línea o descarga cada episodio.">
+    <meta name="robots" content="noindex, follow">
     <title>Podcast | Vamos Coreano</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,25 +120,29 @@
 
                         <!-- 하단 컨트롤 바: 좌측 원형 재생(듣기) 버튼 + 다운로드 버튼 -->
                         <div class="pod-actions">
-                            <!-- 듣기(재생) 링크/버튼: href="#"에 스포티파이/오디오 링크를 넣으세요 -->
-                            <a href="#" class="pod-play-btn" aria-label="Escucha el Episodio 01">
+                            <!-- 듣기(재생) 버튼: 실제 스포티파이/오디오 배포 시 <a> 링크로 교체 -->
+                            <button type="button" class="pod-play-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: el Episodio 01 está en preparación."
+                                aria-label="Escucha el Episodio 01 (Próximamente)">
                                 <span class="pod-play-circle" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
                                 </span>
-                                <span class="pod-play-label">Escucha</span>
-                            </a>
+                                <span class="pod-play-label">Escucha (Próximamente)</span>
+                            </button>
 
-                            <!-- 다운로드 버튼: href="#"에 오디오 파일 경로를 넣으세요 -->
-                            <a href="#" class="pod-dl-btn" download aria-label="Descarga el Episodio 01">
+                            <!-- 다운로드 버튼: 실제 오디오 파일 배포 시 <a download> 링크로 교체 -->
+                            <button type="button" class="pod-dl-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: la descarga del Episodio 01 estará lista pronto."
+                                aria-label="Descarga el Episodio 01 (Próximamente)">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
                                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                                 </svg>
-                                <span>Descarga</span>
-                            </a>
+                                <span>Descarga (Próximamente)</span>
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -170,23 +175,27 @@
                         </div>
 
                         <div class="pod-actions">
-                            <a href="#" class="pod-play-btn" aria-label="Escucha el Episodio 02">
+                            <button type="button" class="pod-play-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: el Episodio 02 está en preparación."
+                                aria-label="Escucha el Episodio 02 (Próximamente)">
                                 <span class="pod-play-circle" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
                                 </span>
-                                <span class="pod-play-label">Escucha</span>
-                            </a>
+                                <span class="pod-play-label">Escucha (Próximamente)</span>
+                            </button>
 
-                            <a href="#" class="pod-dl-btn" download aria-label="Descarga el Episodio 02">
+                            <button type="button" class="pod-dl-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: la descarga del Episodio 02 estará lista pronto."
+                                aria-label="Descarga el Episodio 02 (Próximamente)">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
                                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                                 </svg>
-                                <span>Descarga</span>
-                            </a>
+                                <span>Descarga (Próximamente)</span>
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -219,23 +228,27 @@
                         </div>
 
                         <div class="pod-actions">
-                            <a href="#" class="pod-play-btn" aria-label="Escucha el Episodio 03">
+                            <button type="button" class="pod-play-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: el Episodio 03 está en preparación."
+                                aria-label="Escucha el Episodio 03 (Próximamente)">
                                 <span class="pod-play-circle" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
                                 </span>
-                                <span class="pod-play-label">Escucha</span>
-                            </a>
+                                <span class="pod-play-label">Escucha (Próximamente)</span>
+                            </button>
 
-                            <a href="#" class="pod-dl-btn" download aria-label="Descarga el Episodio 03">
+                            <button type="button" class="pod-dl-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: la descarga del Episodio 03 estará lista pronto."
+                                aria-label="Descarga el Episodio 03 (Próximamente)">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
                                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                                 </svg>
-                                <span>Descarga</span>
-                            </a>
+                                <span>Descarga (Próximamente)</span>
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -268,23 +281,27 @@
                         </div>
 
                         <div class="pod-actions">
-                            <a href="#" class="pod-play-btn" aria-label="Escucha el Episodio 04">
+                            <button type="button" class="pod-play-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: el Episodio 04 está en preparación."
+                                aria-label="Escucha el Episodio 04 (Próximamente)">
                                 <span class="pod-play-circle" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
                                 </span>
-                                <span class="pod-play-label">Escucha</span>
-                            </a>
+                                <span class="pod-play-label">Escucha (Próximamente)</span>
+                            </button>
 
-                            <a href="#" class="pod-dl-btn" download aria-label="Descarga el Episodio 04">
+                            <button type="button" class="pod-dl-btn" data-soon="1" aria-disabled="true"
+                                data-soon-msg="Próximamente disponible: la descarga del Episodio 04 estará lista pronto."
+                                aria-label="Descarga el Episodio 04 (Próximamente)">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
                                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                                 </svg>
-                                <span>Descarga</span>
-                            </a>
+                                <span>Descarga (Próximamente)</span>
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -292,18 +309,22 @@
             </div>
 
             <!-- =====================================================================
-           [3] 하단 '커피 사주기' 마이크로 텍스트 링크 (Footer 바로 위쪽 여백)
+           [3] 하단 '커피 사주기' 마이크로 텍스트 버튼 (Footer 바로 위쪽 여백)
            💡 후원 링크 연결 방법:
-           아래 <a href="#">의 "#" 자리에 후원 페이지 URL을 넣으세요.
+           실제 후원 URL 확정 시 <a href="URL" target="_blank" rel="noopener noreferrer" class="pdf-coffee-link">로 교체하세요.
            ===================================================================== -->
             <div class="pdf-coffee-wrap rv" style="--d:4">
-                <a href="#" class="pdf-coffee-link">
-                    ¿Te fue útil este material? Invítale un café al profesor ☕
-                </a>
+                <p class="pdf-coffee-note">¿Te fue útil este material?</p>
+                <button type="button" class="pdf-coffee-link" data-soon="1" aria-disabled="true"
+                    data-soon-msg="Próximamente disponible: pronto habilitaremos el enlace de apoyo.">
+                    Invítale un café al profesor (Próximamente) ☕
+                </button>
             </div>
 
         </div>
     </main>
+
+    <div class="res-toast" id="res-toast" role="status" aria-live="polite" hidden></div>
 
     <footer>
         <div class="w">

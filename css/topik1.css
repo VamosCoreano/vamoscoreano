@@ -326,6 +326,13 @@
 
 .t1-faq-panel-inner {
   overflow: hidden;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.t1-faq-item:not(.is-open) .t1-faq-panel-inner {
+  visibility: hidden;
+  transition: visibility 0s linear 0.4s;
 }
 
 .t1-faq-answer {
@@ -414,14 +421,14 @@
   }
 
   .t1-action-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s2);
   }
 
   .t1-action-card {
     min-height: auto;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--s2);
     padding: var(--s2) var(--s3);

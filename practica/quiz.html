@@ -88,7 +88,7 @@
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
-          <span>Cambiar tema</span>
+          <span>Cambia de tema</span>
         </button>
 
         <span id="qz-subbar-meta" class="sub-bar-meta">Sin registro · Práctica libre</span>
@@ -103,7 +103,7 @@
            ===================================================================== -->
       <section id="qz-screen-decks" class="qz-screen" aria-labelledby="qz-decks-title">
         <div class="qz-head">
-          <h1 id="qz-decks-title" class="qz-title">Elige un tema de quiz</h1>
+          <h1 id="qz-decks-title" class="qz-title" tabindex="-1">Elige un tema de quiz</h1>
           <p class="qz-lead">
             Selecciona una colección para entrenar vocabulario, lectura rápida, pares y tarjetas de memoria en coreano.
           </p>
@@ -121,7 +121,7 @@
            ===================================================================== -->
       <section id="qz-screen-setup" class="qz-screen" aria-labelledby="qz-setup-title" hidden>
         <div class="qz-head">
-          <h2 id="qz-setup-title" class="qz-title">TOPIK I · Vocabulario 1500</h2>
+          <h2 id="qz-setup-title" class="qz-title" tabindex="-1">TOPIK I · Vocabulario 1500</h2>
           <p id="qz-setup-subtitle" class="qz-lead">
             Elige el alcance del módulo y el formato de práctica.
           </p>
@@ -206,9 +206,10 @@
         </div>
 
         <!-- 중앙 문제 스테이지 -->
-        <div id="qz-stage" class="qz-stage" aria-live="polite">
+        <div id="qz-stage" class="qz-stage">
           <!-- 패턴별 인터랙티브 카드가 여기에 마운트됨 -->
         </div>
+        <div id="qz-fc-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
 
       <!-- =====================================================================
@@ -217,7 +218,7 @@
       <section id="qz-screen-summary" class="qz-screen" aria-labelledby="qz-summary-title" hidden>
         <div class="qz-summary-card">
           <span id="qz-summary-kicker" class="qz-pill-badge">Ronda completada</span>
-          <h2 id="qz-summary-title" class="qz-summary-title">¡Excelente trabajo!</h2>
+          <h2 id="qz-summary-title" class="qz-summary-title" tabindex="-1">¡Excelente trabajo!</h2>
           <p id="qz-summary-sub" class="qz-summary-sub"></p>
 
           <div class="qz-stats-grid" id="qz-stats-grid">

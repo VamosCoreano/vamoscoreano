@@ -574,10 +574,16 @@
   transform: translateX(56px) translateY(4px) rotate(20deg);
 }
 
+.pdf-sheet:hover,
+.pdf-sheet:focus-visible {
+  border-color: var(--accent-primary);
+  z-index: 3;
+}
+
 /* [큰 박스 B] 팟캐스트 스테이션 (5칸) + Live Waveform */
 .bento-podcast {
   grid-column: span 5;
-  background: linear-gradient(160deg, var(--bg-feature-dark), var(--bg-feature-mid) 65%, var(--bg-feature-glow));
+  background: linear-gradient(160deg, var(--bg-feature-dark), var(--bg-feature-mid) 82%, color-mix(in srgb, var(--bg-feature-glow) 35%, var(--bg-feature-mid)));
   border-color: transparent;
   color: var(--text-on-feature);
 }
@@ -607,15 +613,22 @@
   height: var(--s6);
   border-radius: 50%;
   background: var(--accent-secondary);
-  color: var(--text-on-accent);
+  color: var(--text-primary);
   display: grid;
   place-items: center;
   flex: none;
-  transition: transform .3s var(--ez-out);
 }
 
-.play-orb:hover {
-  transform: scale(1.1);
+@media (min-width: 761px) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .play-orb {
+      color: var(--text-on-accent);
+    }
+  }
+
+  :root[data-theme="dark"] .play-orb {
+    color: var(--text-on-accent);
+  }
 }
 
 .wave-meta {
@@ -820,7 +833,7 @@
 .dual-core-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -865,6 +878,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--s3);
+  min-width: 0;
   position: relative;
   z-index: 2;
 }
@@ -873,6 +887,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--s1);
 }
 
@@ -882,7 +897,7 @@
   gap: 6px;
   font-size: var(--fs-micro);
   font-weight: 800;
-  color: var(--accent-secondary);
+  color: var(--text-primary);
   letter-spacing: 0.04em;
 }
 
@@ -895,7 +910,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--accent-secondary);
-  animation: pu 1.8s infinite;
+  flex: none;
 }
 
 .core-tag {
@@ -924,10 +939,11 @@
 .chat-pill {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--s1);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 99px;
+  border-radius: 18px;
   padding: 6px 12px 6px 8px;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
 }
@@ -978,6 +994,8 @@
   font-size: var(--fs-micro);
   color: var(--text-secondary);
   padding: 6px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* 7. 우측 코어 비주얼 (Obsidian 신경망 노드 그래프) */
@@ -1076,9 +1094,9 @@
   box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 
-@media(max-width: 960px) {
+@media (max-width: 960px) {
   .dual-core-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: var(--s4) var(--s3);
     gap: var(--s3);
   }
@@ -1093,5 +1111,13 @@
   }
   .bridge-orb {
     margin: 0 var(--s2);
+  }
+}
+
+@media (max-width: 760px) {
+  .chat-ok {
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

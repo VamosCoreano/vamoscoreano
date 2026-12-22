@@ -313,6 +313,14 @@ nav.pt-index a.pt-index-link:hover {
 /* ---------- Sección 00: Comparador Preposición vs Postposición ---------- */
 .pt-flip-shell {
   margin-bottom: var(--s3);
+  min-height: 320px;
+}
+
+#pt-atlas-app,
+#pt-lab-app,
+#pt-contrast-app,
+#pt-arena-app {
+  min-height: 320px;
 }
 
 .pt-flip-card {

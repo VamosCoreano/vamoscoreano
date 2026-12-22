@@ -883,7 +883,7 @@ V00881,881,"Ocio, cultura y medios",1,골프,골프,Golf,Sustantivo,아버지는
 V00882,882,"Ocio, cultura y medios",1,등산,등산,"Senderismo, Montañismo, Subir montañas",Sustantivo,가을 단풍을 구경하려고 친구들과 등산을 갔어요.,Fui a hacer senderismo con mis amigos para ver el follaje de otoño.
 V00883,883,"Ocio, cultura y medios",1,태권도,태권도,Taekwondo,Sustantivo,어릴 때부터 체력을 기르기 위해 태권도를 배웠어요.,Desde pequeño aprendí taekwondo para fortalecer mi estado físico.
 V00884,884,"Ocio, cultura y medios",1,수영,수영,Natación,Sustantivo,더운 여름에는 실내 수영장에서 하는 수영이 최고예요.,"En el caluroso verano, nadar en una piscina cubierta es lo mejor."
-V00885,885,"Ocio, cultura y medios",1,달리기,달리기,"Carrera, Atletismo (acción de correr)",Sustantivo,매일 아침 강변을 따라 30분씩 달리기를 하고 있어요.,Todas las mañanas hago carrera de treinta minutos junto al río.
+V00885,885,"Ocio, cultura y medios",1,달리기,달리기,"Carrera, Atletismo (acción de correr)",Sustantivo,매일 아침 강변을 따라 30분씩 달리기를 하고 있어요.,Todas las mañanas salgo a correr treinta minutos junto al río.
 V00886,886,"Ocio, cultura y medios",1,스키,스키,Esquí,Sustantivo,이번 겨울방학에는 가족들과 함께 스키를 타러 갈 거예요.,Estas vacaciones de invierno iré a esquiar con mi familia.
 V00887,887,"Ocio, cultura y medios",1,공,공,"Pelota, Balón",Sustantivo,아이들이 운동장에서 큰 공을 가지고 재미있게 놀아요.,Los niños juegan alegremente con una pelota grande en el patio.
 V00888,888,"Ocio, cultura y medios",1,선수,선수,"Jugador, Atleta, Deportista",Sustantivo,저 선수는 이번 올림픽에서 금메달을 딴 유명한 선수예요.,Ese atleta es un jugador famoso que ganó la medalla de oro en estos Juegos Olímpicos.
@@ -964,7 +964,7 @@ V00962,962,"Ocio, cultura y medios",4,비밀번호,비밀번호,"Contraseña, Cl
 V00963,963,"Ocio, cultura y medios",4,홈페이지,홈페이지,"Página web, Sitio web",Sustantivo,학교 홈페이지에서 다음 학기 수업 일정을 확인하세요.,Revise el horario de clases del próximo semestre en la página web de la escuela.
 V00964,964,"Ocio, cultura y medios",4,정보,정보,Información,Sustantivo,여행 가기 전에 인터넷에서 맛집 정보를 많이 찾아요.,"Antes de ir de viaje, busco mucha información de buenos restaurantes en internet."
 V00965,965,"Ocio, cultura y medios",4,내용,내용,Contenido,Sustantivo,이 책은 내용이 아주 재미있고 이해하기 쉬워요.,El contenido de este libro es muy interesante y fácil de entender.
-V00966,966,"Ocio, cultura y medios",4,전화하다,전화하다,"Llamar por teléfono, Hablar por teléfono",Verbo,오늘 저녁에 고향에 계신 부모님한테 전화할 거예요.,Esta noche voy a llamar por teléfono a mis padres que están en mi ciudad natal.
+V00966,966,"Ocio, cultura y medios",4,전화하다,전화하다,"Llamar por teléfono, Hablar por teléfono",Verbo,오늘 저녁에 고향에 계신 부모님께 전화할 거예요.,Esta noche voy a llamar por teléfono a mis padres que están en mi ciudad natal.
 V00967,967,"Ocio, cultura y medios",4,끊다,끈타,"Colgar (el teléfono) / Cortar, Dejar un hábito",Verbo,조금 후에 다시 연락할 테니까 먼저 전화를 끊으세요.,"Como le volveré a contactar en un rato, cuelgue el teléfono primero."
 V00968,968,"Ocio, cultura y medios",4,통화하다,통화하다,Hablar por teléfono (estar en una llamada),Verbo,지금 동생하고 급한 일 때문에 통화하고 있어요.,Ahora estoy hablando por teléfono con mi hermana menor por un asunto urgente.
 V00969,969,"Ocio, cultura y medios",4,검색하다,검새카다,Buscar (en internet / buscador),Verbo,모르는 한국어 단어가 있으면 인터넷 사전에서 검색해요.,"Si hay una palabra coreana que no sé, la busco en el diccionario de internet."
@@ -1034,7 +1034,7 @@ V01032,1032,Cuerpo y salud,2,약사,약싸,Farmacéutico/a,Sustantivo,약사 선
 V01033,1033,Cuerpo y salud,2,주사,주사,"Inyección, Vacuna",Sustantivo,독감을 예방하기 위해 병원에서 주사를 맞았어요.,Me puse una vacuna en el hospital para prevenir la gripe.
 V01034,1034,Cuerpo y salud,2,감기약,감기약,Medicina para el resfriado,Sustantivo,감기약을 먹으면 졸리니까 운전하지 않는 게 좋아요.,"Como la medicina para el resfriado da sueño, es mejor no conducir."
 V01035,1035,Cuerpo y salud,2,소화제,소화제,Digestivo,Sustantivo,과식을 해서 속이 불편할 때 소화제를 먹어요.,"Cuando como en exceso y siento malestar estomacal, tomo un digestivo."
-V01036,1036,Cuerpo y salud,2,알약,알략,"Pastilla, Píldora, Tableta (Medicina en polvo / Jarabe)",Sustantivo,"이 알약은 하루에 세 번, 식사 후에 물과 함께 드세요.",Tome esta pastilla tres veces al día con agua después de las comidas.
+V01036,1036,Cuerpo y salud,2,알약,알략,"Pastilla, Píldora, Tableta",Sustantivo,"이 알약은 하루에 세 번, 식사 후에 물과 함께 드세요.",Tome esta pastilla tres veces al día con agua después de las comidas.
 V01037,1037,Cuerpo y salud,2,응급실,응급씰,"Sala de emergencias, Urgencias",Sustantivo,밤에 아이가 열이 너무 높아서 병원 응급실에 갔어요.,"Por la noche el niño tenía fiebre muy alta, así que fuimos a urgencias."
 V01038,1038,Cuerpo y salud,2,반창고,반창고,"Curita, Tirita, Vendaje adhesivo",Sustantivo,손가락에 상처가 나서 반창고를 붙였어요.,Me hice una herida en el dedo y me puse una curita.
 V01039,1039,Cuerpo y salud,2,파스,파스,Parche analgésico / antiinflamatorio,Sustantivo,어깨가 너무 아파서 약국에서 파스를 사서 붙였어요.,Me dolía tanto el hombro que compré un parche analgésico en la farmacia y me lo pegué.
@@ -1084,7 +1084,7 @@ V01082,1082,Cuerpo y salud,4,오래되다,오래되다,"Ser viejo, Antiguo (cosa
 V01083,1083,Cuerpo y salud,4,손톱,손톱,Uña de la mano,Sustantivo,요리하기 전에는 손톱 밑까지 깨끗하게 씻어야 해요.,Antes de cocinar hay que lavarse bien incluso debajo de las uñas.
 V01084,1084,Cuerpo y salud,4,화장,화장,Maquillaje,Sustantivo,외출할 때는 가벼운 화장을 하고 나가요.,"Cuando salgo, me pongo un maquillaje ligero."
 V01085,1085,Cuerpo y salud,4,선크림,선크림,"Protector solar, Bloqueador",Sustantivo,햇빛이 강한 여름에는 선크림을 꼭 챙겨 발라요.,"En verano, cuando el sol es fuerte, siempre me aplico protector solar."
-V01086,1086,Cuerpo y salud,4,로션,로션,Loción (Crema hidratante / protector solar),Sustantivo,세수를 한 뒤에 얼굴이 건조하지 않게 로션을 발라요.,"Después de lavarme la cara, me aplico loción para que no se reseque."
+V01086,1086,Cuerpo y salud,4,로션,로션,Loción (Crema hidratante),Sustantivo,세수를 한 뒤에 얼굴이 건조하지 않게 로션을 발라요.,"Después de lavarme la cara, me aplico loción para que no se reseque."
 V01087,1087,Cuerpo y salud,4,향수,향수,Perfume,Sustantivo,친구 생일 선물로 은은한 향수를 준비했어요.,Preparé un perfume suave como regalo de cumpleaños para mi amiga.
 V01088,1088,Cuerpo y salud,4,파마,파마,Permanente / Ondulado,Sustantivo,기분 전환을 하려고 미용실에서 파마를 했어요.,Me hice la permanente en la peluquería para cambiar de ánimo.
 V01089,1089,Cuerpo y salud,4,모습,모습,"Aspecto, Figura, Apariencia, Imagen",Sustantivo,열심히 공부하는 학생의 모습이 아주 멋있어요.,La imagen del estudiante estudiando con empeño se ve muy genial.
@@ -1331,7 +1331,7 @@ V01329,1329,"Estudios, trabajo y sociedad",4,명절,명절,"Día festivo tradici
 V01330,1330,"Estudios, trabajo y sociedad",4,설날,설랄,Año Nuevo Lunar coreano (Año Nuevo),Sustantivo,설날 아침에는 가족들과 함께 따뜻한 떡국을 먹어요.,En la mañana del Año Nuevo Lunar comemos sopa de pastel de arroz caliente en familia.
 V01331,1331,"Estudios, trabajo y sociedad",4,추석,추석,Chuseok (Día de Acción de Gracias coreano),Sustantivo,추석에는 보름달을 보며 가족의 건강을 빌고 송편을 먹어요.,"En Chuseok miramos la luna llena, pedimos por la salud familiar y comemos songpyeon."
 V01332,1332,"Estudios, trabajo y sociedad",4,한글,한글,Hangul (alfabeto coreano),Sustantivo,한글은 과학적이고 배우기 쉬워서 아주 훌륭한 문자예요.,El hangul es un alfabeto magnífico porque es científico y fácil de aprender.
-V01333,1333,"Estudios, trabajo y sociedad",4,한옥,하녹,Hanok / Casa tradicional coreana (Palacio antiguo),Sustantivo,경주 여행 중에 고즈넉한 한옥에서 하룻밤을 보냈어요.,Durante mi viaje a Gyeongju pasé una noche en un tranquilo hanok.
+V01333,1333,"Estudios, trabajo y sociedad",4,한옥,하녹,Hanok / Casa tradicional coreana,Sustantivo,경주 여행 중에 고즈넉한 한옥에서 하룻밤을 보냈어요.,Durante mi viaje a Gyeongju pasé una noche en un tranquilo hanok.
 V01334,1334,"Estudios, trabajo y sociedad",4,세배,세배,Reverencia de Año Nuevo,Sustantivo,아이들이 설날에 한복을 입고 할아버지께 세배를 드렸어요.,Los niños se pusieron hanbok en Año Nuevo Lunar e hicieron la reverencia de Año Nuevo al abuelo.
 V01335,1335,"Estudios, trabajo y sociedad",4,결혼식,결혼식,Ceremonia de boda,Sustantivo,이번 토요일에 가장 친한 친구의 결혼식에 가요.,Este sábado voy a la ceremonia de boda de mi mejor amiga.
 V01336,1336,"Estudios, trabajo y sociedad",4,종교,종교,Religión,Sustantivo,서로의 종교와 신념을 존중하며 살아야 해요.,Debemos vivir respetando la religión y las creencias de cada uno.
@@ -1404,7 +1404,7 @@ V01402,1402,Pensamiento y expresión,2,현재,현재,"Presente, Actualidad",Sust
 V01403,1403,Pensamiento y expresión,2,미래,미래,Futuro (Porvenir),Sustantivo,밝은 미래를 준비하기 위해 오늘도 열심히 공부해요.,Estudio con empeño hoy también para preparar un futuro brillante.
 V01404,1404,Pensamiento y expresión,2,순간,순간,"Momento, Instante",Sustantivo,합격 소식을 들은 그 순간을 평생 잊지 못할 거예요.,Nunca olvidaré en toda mi vida el momento en que escuché la noticia de que aprobé.
 V01405,1405,Pensamiento y expresión,2,공간,공간,Espacio,Sustantivo,책상을 정리했더니 방 안에 여유 공간이 넓어졌어요.,"Al ordenar el escritorio, se amplió el espacio libre en la habitación."
-V01406,1406,Pensamiento y expresión,2,방향,방향,"Dirección, Sentido (El lado opuesto / Enfrente)",Sustantivo,오른쪽 방향으로 100미터쯤 걸어가면 우체국이 나와요.,"Si camina unos 100 metros en dirección a la derecha, aparece la oficina de correos."
+V01406,1406,Pensamiento y expresión,2,방향,방향,"Dirección, Sentido",Sustantivo,오른쪽 방향으로 100미터쯤 걸어가면 우체국이 나와요.,"Si camina unos 100 metros en dirección a la derecha, aparece la oficina de correos."
 V01407,1407,Pensamiento y expresión,2,주변,주변,"Alrededores, Entorno",Sustantivo,우리 집 주변에는 공원과 도서관이 있어서 살기 좋아요.,Es agradable vivir aquí porque en los alrededores de mi casa hay un parque y una biblioteca.
 V01408,1408,Pensamiento y expresión,2,중심,중심,"Centro, Medio, Núcleo",Sustantivo,명동은 서울의 중심에 있어서 관광객이 늘 많아요.,"Myeongdong está en el centro de Seúl, así que siempre hay muchos turistas."
 V01409,1409,Pensamiento y expresión,2,구석,구석,"Rincón, Esquina interior",Sustantivo,잃어버린 열쇠를 소파 구석에서 겨우 찾았어요.,Por fin encontré la llave perdida en un rincón del sofá.
@@ -1485,7 +1485,7 @@ V01483,1483,Pensamiento y expresión,5,완성하다,완성하다,"Completar, Ter
 V01484,1484,Pensamiento y expresión,5,보다²,보다,Que (partícula de comparación),Partícula,저는 여름보다 날씨가 시원한 가을을 더 좋아해요.,"Me gusta más el otoño, cuando el clima es fresco, que el verano."
 V01485,1485,Pensamiento y expresión,5,처럼,처럼,Como (partícula de similitud),Partícula,매일 열심히 연습해서 한국 사람처럼 자연스럽게 말하고 싶어요.,Quiero practicar mucho todos los días y hablar con naturalidad como una persona coreana.
 V01486,1486,Pensamiento y expresión,5,자랑스럽다,자랑스럽따,"Estar orgulloso, Sentirse orgulloso",Adjetivo,열심히 노력해서 목표를 이룬 제 자신이 정말 자랑스러워요.,Estoy muy orgulloso de mí mismo por haber logrado la meta con esfuerzo.
-V01487,1487,Pensamiento y expresión,5,멋지다,먿찌다,"Ser estupendo, Maravilloso, Admirable",Adjetivo,끝까지 포기하지 않고 도전하는 모습이 정말 멋져요!,¡Es realmente admirable su actitud de asumir el reto sin rendirse hasta el final!
+V01487,1487,Pensamiento y expresión,5,멋지다,멷찌다,"Ser estupendo, Maravilloso, Admirable",Adjetivo,끝까지 포기하지 않고 도전하는 모습이 정말 멋져요!,¡Es realmente admirable su actitud de asumir el reto sin rendirse hasta el final!
 V01488,1488,Pensamiento y expresión,5,아쉽다,아쉽따,Dar pena / lástima (que algo termine o falte un poco),Adjetivo,즐거운 여행이 벌써 끝나서 집으로 돌아가려니 너무 아쉬워요.,Me da mucha pena volver a casa porque el viaje divertido ya se acabó.
 V01489,1489,Pensamiento y expresión,5,신나다,신나다,"Emocionarse, Estar entusiasmado / alegre",Verbo,신나는 음악을 들으면서 춤을 춰요.,Bailo mientras escucho música emocionante.
 V01490,1490,Pensamiento y expresión,5,그래도,그래도,"Aun así, Sin embargo, De todos modos",Adverbio,비가 와요. 그래도 공원에 갈 거예요.,"Está lloviendo. Aun así, iré al parque."

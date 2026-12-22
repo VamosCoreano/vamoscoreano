@@ -220,7 +220,7 @@
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--accent-secondary);
+  color: var(--accent-primary);
 }
 
 .story .big { margin-bottom: var(--s2); }
@@ -420,16 +420,6 @@
   border-color: var(--accent-primary); /* [수정] --blue-main -> --accent-primary */
 }
 
-/* 사진 로드 전 백업 이니셜(JM) 텍스트 컬러 복구 */
-.julio-photo::before {
-  content: "JM";
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: var(--fs-hero-impact);
-  letter-spacing: -0.04em;
-  color: var(--text-on-accent);
-}
-
 .julio-photo img {
   position: absolute;
   inset: 0;
@@ -495,5 +485,28 @@
 .about-cta .b.p {
   background: var(--accent-secondary);
   border-color: var(--accent-secondary);
-  color: var(--text-on-accent);
+  color: var(--text-primary);
+}
+
+@media (min-width: 761px) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .about-cta .b.p {
+      color: var(--text-on-accent);
+    }
+  }
+
+  :root[data-theme="dark"] .about-cta .b.p {
+    color: var(--text-on-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker,
+  .about-hero .hero-name,
+  .hero-subtitle,
+  .spec-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

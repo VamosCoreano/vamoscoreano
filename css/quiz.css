@@ -47,7 +47,7 @@
   min-height: 36px;
   padding: var(--s1) var(--s2);
   border-radius: 99px;
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-surface));
   border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
   color: var(--accent-primary);
   font-family: var(--font-head);
@@ -85,8 +85,8 @@
   padding: var(--s2) var(--s3);
   border-radius: 16px;
   background: color-mix(in srgb, var(--accent-highlight) 12%, var(--bg-surface));
-  border: 1px solid color-mix(in srgb, var(--accent-highlight) 35%, transparent);
-  color: var(--accent-highlight);
+  border: 1px solid color-mix(in srgb, var(--accent-highlight) 42%, transparent);
+  color: var(--text-primary);
   font-size: var(--fs-micro);
   font-weight: 700;
 }
@@ -415,8 +415,9 @@
 }
 
 .qz-mode-btn[data-mode="flashcard"].is-selected .qz-mode-ico {
-  background: var(--accent-secondary);
-  color: var(--text-on-accent);
+  background: color-mix(in srgb, var(--accent-secondary) 20%, var(--bg-surface));
+  border: 1.5px solid var(--accent-secondary);
+  color: var(--text-primary);
 }
 
 .qz-mode-copy {
@@ -475,7 +476,7 @@
 
 .qz-length-pill {
   min-width: 56px;
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--s1) var(--s2);
   border-radius: 99px;
   background: var(--bg-subtle);
@@ -597,8 +598,8 @@
   padding: 0 var(--s2);
   border-radius: 14px;
   background: color-mix(in srgb, var(--accent-secondary) 14%, var(--bg-surface));
-  border: 1px solid color-mix(in srgb, var(--accent-secondary) 36%, transparent);
-  color: var(--accent-secondary);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 44%, transparent);
+  color: var(--text-primary);
   font-family: var(--font-head);
   font-size: var(--fs-body);
   font-weight: 800;
@@ -625,8 +626,8 @@
   padding: var(--s1) var(--s2);
   border-radius: 14px;
   background: color-mix(in srgb, var(--accent-secondary) 14%, var(--bg-surface));
-  border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
-  color: var(--accent-secondary);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 42%, transparent);
+  color: var(--text-primary);
   font-size: var(--fs-micro);
   font-weight: 800;
   text-align: center;
@@ -675,7 +676,8 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: 99px;
-  background: var(--bg-tint-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
   color: var(--accent-primary);
   font-family: var(--font-head);
   font-size: var(--fs-micro);
@@ -816,9 +818,9 @@
 }
 
 .qz-opt-btn.is-wrong .qz-opt-key {
-  background: var(--accent-highlight);
+  background: color-mix(in srgb, var(--accent-highlight) 14%, transparent);
   border-color: var(--accent-highlight);
-  color: var(--text-on-accent);
+  color: var(--text-primary);
 }
 
 .qz-opt-btn.is-dimmed {
@@ -914,7 +916,7 @@
 .qz-tf-btn[data-choice="false"]:hover:not(:disabled) {
   border-color: var(--accent-highlight);
   background: color-mix(in srgb, var(--accent-highlight) 10%, var(--bg-surface));
-  color: var(--accent-highlight);
+  color: var(--text-primary);
   transform: translateY(-2px);
 }
 
@@ -926,8 +928,8 @@
 
 .qz-tf-btn.is-wrong {
   border-color: var(--accent-highlight);
-  background: var(--accent-highlight);
-  color: var(--text-on-accent);
+  background: color-mix(in srgb, var(--accent-highlight) 14%, var(--bg-surface));
+  color: var(--text-primary);
   animation: qzShake 0.34s var(--ez-out);
 }
 
@@ -1005,7 +1007,7 @@
 .qz-match-pill.is-selected {
   border-color: var(--accent-primary);
   background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-surface));
-  color: var(--accent-primary);
+  color: var(--text-primary);
   box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 
@@ -1020,7 +1022,7 @@
 .qz-match-pill.is-error {
   border-color: var(--accent-highlight);
   background: color-mix(in srgb, var(--accent-highlight) 14%, var(--bg-surface));
-  color: var(--accent-highlight);
+  color: var(--text-primary);
   animation: qzShake 0.34s var(--ez-out);
 }
 
@@ -1060,8 +1062,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
   gap: var(--s2);
   padding: var(--s4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 24px;
   background: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
@@ -1082,12 +1087,20 @@
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .qz-fc-pron {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 38%, transparent);
   font-size: var(--fs-body);
   font-weight: 700;
-  color: var(--accent-secondary);
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .qz-fc-es {
@@ -1159,8 +1172,8 @@
 
 .qz-fc-btn-again {
   background: color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-surface));
-  border: 1.5px solid color-mix(in srgb, var(--accent-secondary) 40%, transparent);
-  color: var(--accent-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+  color: var(--text-primary);
 }
 
 .qz-fc-btn-know {
@@ -1254,7 +1267,9 @@
 }
 
 .qz-feedback.is-wrong .qz-feedback-icon {
-  background: var(--accent-highlight);
+  background: color-mix(in srgb, var(--accent-highlight) 16%, var(--bg-surface));
+  border: 1.5px solid var(--accent-highlight);
+  color: var(--text-primary);
 }
 
 .qz-feedback-head strong {
@@ -1269,7 +1284,7 @@
 }
 
 .qz-feedback.is-wrong .qz-feedback-head strong {
-  color: var(--accent-highlight);
+  color: var(--text-primary);
 }
 
 .qz-feedback-detail {
@@ -1348,8 +1363,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.qz-stat-box[data-tone="orange"] {
+  border-color: color-mix(in srgb, var(--accent-secondary) 45%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent-secondary) 7%, var(--bg-canvas));
+}
+
 .qz-stat-box[data-tone="orange"] .qz-stat-value {
-  color: var(--accent-secondary);
+  color: var(--text-primary);
 }
 
 .qz-stat-label {
@@ -1489,6 +1509,14 @@
 
   .qz-match-pill.is-kr {
     font-size: var(--fs-body);
+  }
+
+  .qz-fc-card {
+    min-height: 360px;
+  }
+
+  .qz-fc-face {
+    padding: var(--s3);
   }
 
   .qz-feedback {

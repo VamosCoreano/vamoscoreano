@@ -9,6 +9,14 @@
   const list = document.getElementById("pdf-list");
   if (!list) return;
 
+  list.querySelectorAll(".pdf-card").forEach((card) => {
+    const isOpen = card.classList.contains("is-open");
+    const trigger = card.querySelector(".pdf-card-trigger");
+    const panel = card.querySelector(".pdf-card-panel");
+    if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
+    if (panel) panel.inert = !isOpen;
+  });
+
   list.addEventListener("click", (e) => {
     const trigger = e.target.closest(".pdf-card-trigger");
     if (!trigger || !list.contains(trigger)) return;
@@ -18,6 +26,57 @@
 
     const isOpen = card.classList.toggle("is-open");
     trigger.setAttribute("aria-expanded", String(isOpen));
+
+    const panel = card.querySelector(".pdf-card-panel");
+    if (panel) panel.inert = !isOpen;
+  });
+})();
+
+/* 2. 준비 중 리소스([data-soon]) 접근성 안내 토스트 (Pure DOM API) */
+(function () {
+  if (!document.querySelector("[data-soon]")) return;
+
+  let toastEl = document.getElementById("res-toast");
+  if (!toastEl) {
+    toastEl = document.createElement("div");
+    toastEl.id = "res-toast";
+    toastEl.className = "res-toast";
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    toastEl.hidden = true;
+    document.body.appendChild(toastEl);
+  }
+
+  let toastTimer = null;
+  let hideTimer = null;
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    clearTimeout(hideTimer);
+
+    toastEl.textContent = "";
+    toastEl.hidden = false;
+    requestAnimationFrame(() => {
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+    });
+
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      hideTimer = setTimeout(() => {
+        if (!toastEl.classList.contains("is-visible")) {
+          toastEl.hidden = true;
+        }
+      }, 260);
+    }, 2600);
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-soon]");
+    if (!btn) return;
+    e.preventDefault();
+    const msg = btn.dataset.soonMsg || "Próximamente disponible";
+    showToast(msg);
   });
 })();
 
@@ -165,7 +224,7 @@
       chip.type = "button";
       chip.className = "res-active-chip";
       chip.dataset.clearGroup = group;
-      chip.setAttribute("aria-label", `Quitar filtro ${label}`);
+      chip.setAttribute("aria-label", `Quita el filtro ${label}`);
 
       const span = document.createElement("span");
       span.textContent = label;
@@ -192,7 +251,7 @@
     clearBtn.type = "button";
     clearBtn.className = "res-clear-all";
     clearBtn.dataset.clearAll = "1";
-    clearBtn.textContent = "Limpiar filtros";
+    clearBtn.textContent = "Limpia filtros";
     frag.appendChild(clearBtn);
 
     chipsEl.appendChild(frag);
@@ -294,19 +353,41 @@
     }
   });
 
-  /* 활성 필터 칩 개별 해제 / 전체 초기화 */
+  /* 활성 필터 칩 개별 해제 / 전체 초기화 (포커스 보존) */
+  function focusFallbackTrigger() {
+    const levelTrigger = document.getElementById("res-trigger-level");
+    if (levelTrigger) levelTrigger.focus({ preventScroll: true });
+  }
+
   if (chipsEl) {
     chipsEl.addEventListener("click", (e) => {
       const clearAll = e.target.closest("[data-clear-all]");
       if (clearAll) {
         resetFilters();
+        focusFallbackTrigger();
         return;
       }
 
       const chip = e.target.closest("[data-clear-group]");
       if (chip) {
+        const currentChips = [...chipsEl.querySelectorAll(".res-active-chip")];
+        const chipIdx = currentChips.indexOf(chip);
         const group = chip.dataset.clearGroup;
+
         setFilterValue(group, "all", { animate: true });
+
+        const nextChips = [...chipsEl.querySelectorAll(".res-active-chip")];
+        if (nextChips.length > 0) {
+          const targetIdx = Math.min(Math.max(chipIdx, 0), nextChips.length - 1);
+          nextChips[targetIdx].focus({ preventScroll: true });
+        } else {
+          const nextClearAll = chipsEl.querySelector("[data-clear-all]");
+          if (nextClearAll) {
+            nextClearAll.focus({ preventScroll: true });
+          } else {
+            focusFallbackTrigger();
+          }
+        }
       }
     });
   }
@@ -314,6 +395,7 @@
   if (emptyResetBtn) {
     emptyResetBtn.addEventListener("click", () => {
       resetFilters();
+      focusFallbackTrigger();
     });
   }
 
@@ -338,7 +420,7 @@
     }
 
     if (e.target.closest(".res-filter-trigger")) {
-      if (e.key === "ArrowDown" && !isOpen) {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
         openDropdown(dropdown, { focusFirst: true });
       }

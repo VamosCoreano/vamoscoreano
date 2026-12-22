@@ -133,11 +133,42 @@
     return Number(n || 0).toLocaleString("es-ES");
   }
 
+  const KO_RUN_RE = /([\uAC00-\uD7A3\u3131-\u3163]+(?:[\s·~/-]+[\uAC00-\uD7A3\u3131-\u3163]+)*)/;
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
+  }
+
+  function appendMixedKo(parent, text) {
+    const str = String(text || "");
+    if (!str) return parent;
+    const parts = str.split(KO_RUN_RE);
+    for (let i = 0; i < parts.length; i += 1) {
+      const part = parts[i];
+      if (!part) continue;
+      if (i % 2 === 1) {
+        const koSpan = document.createElement("span");
+        koSpan.setAttribute("lang", "ko");
+        koSpan.textContent = part;
+        parent.appendChild(koSpan);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    }
+    return parent;
+  }
+
+  function focusEl(node) {
+    if (node && typeof node.focus === "function") {
+      node.focus({ preventScroll: true });
+    }
+  }
+
+  function trimTrailingPeriod(str) {
+    return String(str || "").trim().replace(/\.+$/, "");
   }
 
   function createSvgIcon(kind) {
@@ -609,6 +640,7 @@
      Estado en memoria (100% Stateless — cero localStorage / sessionStorage)
      ======================================================================== */
   const deckCache = new Map();
+  let deckLoadSeq = 0;
   const appState = {
     registry: null,
     activeDeckMeta: null,
@@ -632,6 +664,7 @@
     subbarMeta: document.getElementById("qz-subbar-meta"),
 
     deckGrid: document.getElementById("qz-deck-grid"),
+    decksTitle: document.getElementById("qz-decks-title"),
     loadError: document.getElementById("qz-load-error"),
 
     btnBackDecks: document.getElementById("qz-btn-back-decks"),
@@ -655,6 +688,7 @@
     streakValue: document.getElementById("qz-streak-value"),
     retryBanner: document.getElementById("qz-retry-banner"),
     stage: document.getElementById("qz-stage"),
+    fcStatus: document.getElementById("qz-fc-status"),
 
     feedback: document.getElementById("qz-feedback"),
     feedbackIcon: document.getElementById("qz-feedback-icon"),
@@ -736,7 +770,7 @@
   /* ========================================================================
      Navegación entre las 4 pantallas (One Action, One Screen)
      ======================================================================== */
-  function showScreen(name) {
+  function showScreen(name, { focus = true } = {}) {
     appState.screen = name;
     dom.screenDecks.hidden = name !== "decks";
     dom.screenSetup.hidden = name !== "setup";
@@ -749,8 +783,19 @@
     if (dom.subbarMeta) dom.subbarMeta.hidden = name === "setup";
     if (dom.setupBadge) dom.setupBadge.hidden = name !== "setup";
 
-    if (name !== "arena") hideFeedback();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (name !== "arena") {
+      hideFeedback();
+      if (dom.fcStatus) dom.fcStatus.textContent = "";
+    }
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    if (focus) {
+      if (name === "decks") focusEl(dom.decksTitle);
+      else if (name === "setup") focusEl(dom.setupTitle);
+      else if (name === "summary") focusEl(dom.summaryTitle);
+    }
   }
 
   function showLoadError(message) {
@@ -773,7 +818,8 @@
     return { plural: "palabras", singular: "palabra", short: "pal." };
   }
 
-  function renderDecksScreen() {
+  function renderDecksScreen({ moveFocus = true } = {}) {
+    deckLoadSeq += 1;
     dom.deckGrid.replaceChildren();
     clearLoadError();
 
@@ -796,16 +842,18 @@
       head.append(iconBox, tag);
 
       const body = el("div", "qz-deck-body");
+      const subP = el("p");
+      appendMixedKo(subP, deckMeta.subtitle);
       body.append(
         el("h2", "", deckMeta.title),
-        el("p", "", deckMeta.subtitle)
+        subP
       );
 
       const foot = el("div", "qz-deck-foot");
       const unit = getDeckUnit(deckMeta);
       const statsText = `${formatNumber(deckMeta.wordCount)} ${unit.plural} · ${deckMeta.moduleCount} ${(deckMeta.moduleLabel || "Módulo").toLowerCase()}s`;
       const cta = el("span", "qz-deck-cta");
-      cta.append(el("span", "", "Elegir módulos"), createSvgIcon("arrow"));
+      cta.append(el("span", "", "Elige módulos"), createSvgIcon("arrow"));
       foot.append(el("span", "", statsText), cta);
 
       card.append(head, body, foot);
@@ -813,13 +861,15 @@
       dom.deckGrid.appendChild(card);
     });
 
-    showScreen("decks");
+    showScreen("decks", { focus: moveFocus });
   }
 
-  async function openDeckSetup(deckMeta) {
+  async function openDeckSetup(deckMeta, { moveFocus = true } = {}) {
+    const seq = ++deckLoadSeq;
     clearLoadError();
     try {
       const deck = await loadDeck(deckMeta);
+      if (seq !== deckLoadSeq) return;
       appState.activeDeckMeta = deckMeta;
       appState.activeDeck = deck;
       appState.selectedModuleId = "all";
@@ -832,10 +882,11 @@
       appState.selectedLength = modeCfg.defaultLength;
 
       renderSetupScreen();
-      showScreen("setup");
+      showScreen("setup", { focus: moveFocus });
     } catch (err) {
+      if (seq !== deckLoadSeq) return;
       if (dom.deckGrid.children.length === 0) {
-        renderDecksScreen();
+        renderDecksScreen({ moveFocus });
       }
       showLoadError("No pudimos cargar los datos de este tema. Recarga la página e inténtalo de nuevo.");
       console.error("[VamosQuiz] Error al cargar mazo:", err);
@@ -897,7 +948,9 @@
         el("span", "qz-module-num", `${modLabel} ${mod.id}`),
         el("span", "qz-module-count", `${mod.count} ${unit.short}`)
       );
-      btn.append(top, el("span", "qz-module-name", mod.name));
+      const nameSpan = el("span", "qz-module-name");
+      appendMixedKo(nameSpan, mod.name);
+      btn.append(top, nameSpan);
       btn.addEventListener("click", () => selectModule(String(mod.id)));
       dom.moduleGrid.appendChild(btn);
     });
@@ -948,6 +1001,54 @@
     syncSetupUI();
   }
 
+  function syncRovingTabindex(container) {
+    if (!container) return;
+    const radios = [...container.querySelectorAll('[role="radio"]:not(:disabled)')];
+    if (radios.length === 0) return;
+    let hasChecked = false;
+    radios.forEach((radio) => {
+      const checked = radio.getAttribute("aria-checked") === "true";
+      if (checked) hasChecked = true;
+      radio.tabIndex = checked ? 0 : -1;
+    });
+    if (!hasChecked) {
+      radios[0].tabIndex = 0;
+    }
+  }
+
+  function bindRadioGroupKeys(container) {
+    if (!container) return;
+    container.addEventListener("keydown", (e) => {
+      const navKeys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (!navKeys.includes(e.key)) return;
+
+      const radios = [...container.querySelectorAll('[role="radio"]:not(:disabled)')];
+      if (radios.length === 0) return;
+
+      const current = e.target && e.target.closest ? e.target.closest('[role="radio"]') : null;
+      const currentIdx = radios.indexOf(current);
+      if (currentIdx === -1) return;
+
+      e.preventDefault();
+      let nextIdx = currentIdx;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        nextIdx = (currentIdx + 1) % radios.length;
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        nextIdx = (currentIdx - 1 + radios.length) % radios.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = radios.length - 1;
+      }
+
+      const nextRadio = radios[nextIdx];
+      if (!nextRadio) return;
+      nextRadio.click();
+      const updatedRadios = container.querySelectorAll('[role="radio"]:not(:disabled)');
+      focusEl(updatedRadios[nextIdx] || nextRadio);
+    });
+  }
+
   function syncSetupUI() {
     const deck = appState.activeDeck;
     if (!deck) return;
@@ -964,6 +1065,7 @@
       btn.classList.toggle("is-selected", selected);
       btn.setAttribute("aria-checked", String(selected));
     });
+    syncRovingTabindex(dom.moduleGrid);
 
     const modeCfg = getModeConfig(appState.selectedMode);
     dom.modeDesc.textContent = modeCfg.desc;
@@ -973,20 +1075,42 @@
       btn.classList.toggle("is-selected", selected);
       btn.setAttribute("aria-checked", String(selected));
     });
+    syncRovingTabindex(dom.modeGrid);
 
-    /* Sincronizar píldoras de cantidad */
+    /* Sincronizar píldoras de cantidad preservando foco del teclado */
     dom.lengthLabel.textContent = modeCfg.lengthLabel;
-    dom.lengthPills.replaceChildren();
-    modeCfg.lengths.forEach((val) => {
-      const pill = el("button", "qz-length-pill", String(val));
-      pill.type = "button";
-      pill.setAttribute("role", "radio");
-      const selected = val === appState.selectedLength;
-      pill.classList.toggle("is-selected", selected);
-      pill.setAttribute("aria-checked", String(selected));
-      pill.addEventListener("click", () => selectLength(val));
-      dom.lengthPills.appendChild(pill);
-    });
+    const existingPills = [...dom.lengthPills.querySelectorAll(".qz-length-pill")];
+    const sameLengths = existingPills.length === modeCfg.lengths.length
+      && modeCfg.lengths.every((val, idx) => Number(existingPills[idx].dataset.length) === val);
+
+    if (sameLengths) {
+      existingPills.forEach((pill) => {
+        const selected = Number(pill.dataset.length) === appState.selectedLength;
+        pill.classList.toggle("is-selected", selected);
+        pill.setAttribute("aria-checked", String(selected));
+      });
+      syncRovingTabindex(dom.lengthPills);
+    } else {
+      const hadFocusInPills = dom.lengthPills.contains(document.activeElement);
+      let checkedPill = null;
+      dom.lengthPills.replaceChildren();
+      modeCfg.lengths.forEach((val) => {
+        const pill = el("button", "qz-length-pill", String(val));
+        pill.type = "button";
+        pill.setAttribute("role", "radio");
+        pill.dataset.length = String(val);
+        const selected = val === appState.selectedLength;
+        pill.classList.toggle("is-selected", selected);
+        pill.setAttribute("aria-checked", String(selected));
+        pill.addEventListener("click", () => selectLength(val));
+        if (selected) checkedPill = pill;
+        dom.lengthPills.appendChild(pill);
+      });
+      syncRovingTabindex(dom.lengthPills);
+      if (hadFocusInPills) {
+        focusEl(checkedPill || dom.lengthPills.querySelector(".qz-length-pill"));
+      }
+    }
   }
 
   /* ========================================================================
@@ -1022,9 +1146,10 @@
     };
 
     dom.retryBanner.hidden = !round.isRetryRound;
-    dom.hudScope.textContent = getSelectedScopeLabel();
+    dom.hudScope.replaceChildren();
+    appendMixedKo(dom.hudScope, getSelectedScopeLabel());
     hideFeedback();
-    showScreen("arena");
+    showScreen("arena", { focus: false });
 
     if (round.mode === "flashcard") {
       dom.streakBadge.hidden = true;
@@ -1068,29 +1193,53 @@
     dom.btnNext.style.removeProperty("--by");
   }
 
-  function showFeedback({ isCorrect, title, detail, exampleKr, exampleEs }) {
+  function showFeedback({ isCorrect, title, detail, detailItem, exampleKr, exampleEs }) {
     dom.feedback.classList.remove("is-correct", "is-wrong");
     dom.feedback.classList.add(isCorrect ? "is-correct" : "is-wrong");
 
     dom.feedbackIcon.replaceChildren(createSvgIcon(isCorrect ? "check" : "cross"));
     dom.feedbackTitle.textContent = title;
-    dom.feedbackDetail.textContent = detail;
+
+    dom.feedbackDetail.replaceChildren();
+    if (detailItem) {
+      const krSpan = el("span", "", detailItem.krClean);
+      krSpan.setAttribute("lang", "ko");
+      dom.feedbackDetail.appendChild(krSpan);
+      if (detailItem.phoneticChange && detailItem.pron) {
+        dom.feedbackDetail.appendChild(document.createTextNode(" "));
+        const pronSpan = el("span", "", `[${detailItem.pron}]`);
+        pronSpan.setAttribute("lang", "ko");
+        dom.feedbackDetail.appendChild(pronSpan);
+      }
+      dom.feedbackDetail.appendChild(document.createTextNode(" — "));
+      appendMixedKo(dom.feedbackDetail, detailItem.es);
+    } else {
+      appendMixedKo(dom.feedbackDetail, detail);
+    }
 
     if (exampleKr) {
-      dom.feedbackExample.textContent = exampleEs ? `${exampleKr} — ${exampleEs}` : exampleKr;
+      dom.feedbackExample.replaceChildren();
+      const exKrSpan = el("span", "", exampleKr);
+      exKrSpan.setAttribute("lang", "ko");
+      dom.feedbackExample.appendChild(exKrSpan);
+      if (exampleEs) {
+        dom.feedbackExample.appendChild(document.createTextNode(" — "));
+        appendMixedKo(dom.feedbackExample, exampleEs);
+      }
       dom.feedbackExample.hidden = false;
     } else {
-      dom.feedbackExample.textContent = "";
+      dom.feedbackExample.replaceChildren();
       dom.feedbackExample.hidden = true;
     }
 
     const s = appState.session;
     const isLast = s && s.index >= s.questions.length - 1;
-    dom.btnNext.querySelector("span").textContent = isLast ? "Ver resultados" : "Continúa";
+    dom.btnNext.querySelector("span").textContent = isLast ? "Mira los resultados" : "Continúa";
 
     dom.btnNext.style.removeProperty("--bx");
     dom.btnNext.style.removeProperty("--by");
     dom.feedback.hidden = false;
+    focusEl(dom.btnNext);
   }
 
   function formatWordLine(item) {
@@ -1098,7 +1247,7 @@
     return `${item.krClean}${pronPart} — ${item.es}`;
   }
 
-  function recordQuizOutcome({ isCorrect, missedItems, feedbackDetail, exampleItem }) {
+  function recordQuizOutcome({ isCorrect, missedItems, feedbackDetail, detailItem, exampleItem }) {
     const s = appState.session;
     if (!s || s.answered) return;
     s.answered = true;
@@ -1122,6 +1271,7 @@
       isCorrect,
       title: isCorrect ? "¡Correcto!" : "Respuesta correcta",
       detail: feedbackDetail,
+      detailItem: detailItem || null,
       exampleKr: exampleItem ? exampleItem.exKr : "",
       exampleEs: exampleItem ? exampleItem.exEs : ""
     });
@@ -1176,10 +1326,14 @@
 
     const promptMain = el(
       "div",
-      q.direction === "kr-es" ? "qz-prompt-main is-kr" : "qz-prompt-main",
-      q.direction === "kr-es" ? q.item.krClean : q.item.es
+      q.direction === "kr-es" ? "qz-prompt-main is-kr" : "qz-prompt-main"
     );
-    if (q.direction === "kr-es") promptMain.setAttribute("lang", "ko");
+    if (q.direction === "kr-es") {
+      promptMain.textContent = q.item.krClean;
+      promptMain.setAttribute("lang", "ko");
+    } else {
+      appendMixedKo(promptMain, q.item.es);
+    }
 
     const grid = el("div", "qz-options-grid");
     const buttons = [];
@@ -1190,8 +1344,13 @@
       btn.dataset.index = String(idx);
 
       const keyBadge = el("span", "qz-opt-key", String(idx + 1));
-      const label = el("span", q.direction === "es-kr" ? "qz-opt-label is-kr" : "qz-opt-label", opt.label);
-      if (q.direction === "es-kr") label.setAttribute("lang", "ko");
+      const label = el("span", q.direction === "es-kr" ? "qz-opt-label is-kr" : "qz-opt-label");
+      if (q.direction === "es-kr") {
+        label.textContent = opt.label;
+        label.setAttribute("lang", "ko");
+      } else {
+        appendMixedKo(label, opt.label);
+      }
 
       btn.append(keyBadge, label);
       btn.addEventListener("click", () => handleSelect(idx));
@@ -1219,6 +1378,7 @@
         isCorrect: chosen.isCorrect,
         missedItems: chosen.isCorrect ? [] : [q.item],
         feedbackDetail: formatWordLine(q.item),
+        detailItem: q.item,
         exampleItem: q.item
       });
     }
@@ -1230,6 +1390,7 @@
 
     card.append(kicker, instr, promptMain, grid);
     dom.stage.appendChild(card);
+    focusEl(buttons[0]);
   }
 
   /* --- Patrón 2: Verdadero o Falso (OX) --- */
@@ -1248,7 +1409,8 @@
     const krEl = el("div", "qz-tf-kr", q.shownKr);
     krEl.setAttribute("lang", "ko");
     const eqEl = el("span", "qz-tf-divider", "=");
-    const esEl = el("div", "qz-tf-es", q.shownEs);
+    const esEl = el("div", "qz-tf-es");
+    appendMixedKo(esEl, q.shownEs);
     pairBox.append(krEl, eqEl, esEl);
 
     const actions = el("div", "qz-tf-actions");
@@ -1285,6 +1447,7 @@
         isCorrect,
         missedItems: isCorrect ? [] : [q.item],
         feedbackDetail: formatWordLine(q.item),
+        detailItem: q.item,
         exampleItem: q.item
       });
     }
@@ -1300,6 +1463,7 @@
     actions.append(btnFalse, btnTrue);
     card.append(kicker, instr, pairBox, actions);
     dom.stage.appendChild(card);
+    focusEl(btnFalse);
   }
 
   /* --- Patrón 3: Empareja 5×5 (Tablero interactivo sin arrastre) --- */
@@ -1314,6 +1478,7 @@
     const unit = getDeckUnit(appState.activeDeckMeta);
     const instr = el("p", "qz-prompt-instruction", `Toca una ${unit.singular} coreana y luego su significado en español.`);
     const statusRow = el("div", "qz-match-status");
+    statusRow.setAttribute("aria-live", "polite");
     const matchedText = el("span", "", `Pares encontrados: 0 / ${q.items.length}`);
     const errorText = el("span", "", "Errores: 0");
     statusRow.append(matchedText, errorText);
@@ -1332,9 +1497,15 @@
     const leftButtons = new Map();
     const rightButtons = new Map();
 
+    function setPillSelected(btn, isSelected) {
+      if (!btn) return;
+      btn.classList.toggle("is-selected", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    }
+
     function clearSelection() {
-      if (selectedLeft) selectedLeft.btn.classList.remove("is-selected");
-      if (selectedRight) selectedRight.btn.classList.remove("is-selected");
+      if (selectedLeft) setPillSelected(selectedLeft.btn, false);
+      if (selectedRight) setPillSelected(selectedRight.btn, false);
       selectedLeft = null;
       selectedRight = null;
     }
@@ -1345,8 +1516,8 @@
       const r = selectedRight;
 
       if (l.entry.id === r.entry.id) {
-        l.btn.classList.remove("is-selected");
-        r.btn.classList.remove("is-selected");
+        setPillSelected(l.btn, false);
+        setPillSelected(r.btn, false);
         l.btn.classList.add("is-matched");
         r.btn.classList.add("is-matched");
         l.btn.disabled = true;
@@ -1368,6 +1539,10 @@
               : `Completaste el tablero con ${boardMistakeCount} fallo${boardMistakeCount === 1 ? "" : "s"}. Revisa las ${unit.plural} al final.`,
             exampleItem: null
           });
+        } else {
+          const nextPill = colLeft.querySelector(".qz-match-pill:not(:disabled)")
+            || colRight.querySelector(".qz-match-pill:not(:disabled)");
+          focusEl(nextPill);
         }
       } else {
         busy = true;
@@ -1376,8 +1551,8 @@
         boardMissedItems.set(l.entry.item.id, l.entry.item);
         boardMissedItems.set(r.entry.item.id, r.entry.item);
 
-        l.btn.classList.remove("is-selected");
-        r.btn.classList.remove("is-selected");
+        setPillSelected(l.btn, false);
+        setPillSelected(r.btn, false);
         l.btn.classList.add("is-error");
         r.btn.classList.add("is-error");
 
@@ -1395,16 +1570,17 @@
       const btn = el("button", "qz-match-pill is-kr", entry.text);
       btn.type = "button";
       btn.setAttribute("lang", "ko");
+      btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => {
         if (busy || btn.disabled || appState.session.answered) return;
         if (selectedLeft && selectedLeft.btn === btn) {
-          btn.classList.remove("is-selected");
+          setPillSelected(btn, false);
           selectedLeft = null;
           return;
         }
-        if (selectedLeft) selectedLeft.btn.classList.remove("is-selected");
+        if (selectedLeft) setPillSelected(selectedLeft.btn, false);
         selectedLeft = { btn, entry };
-        btn.classList.add("is-selected");
+        setPillSelected(btn, true);
         if (selectedRight) evaluatePair();
       });
       leftButtons.set(entry.id, btn);
@@ -1412,18 +1588,20 @@
     });
 
     q.rightItems.forEach((entry) => {
-      const btn = el("button", "qz-match-pill", entry.text);
+      const btn = el("button", "qz-match-pill");
       btn.type = "button";
+      btn.setAttribute("aria-pressed", "false");
+      appendMixedKo(btn, entry.text);
       btn.addEventListener("click", () => {
         if (busy || btn.disabled || appState.session.answered) return;
         if (selectedRight && selectedRight.btn === btn) {
-          btn.classList.remove("is-selected");
+          setPillSelected(btn, false);
           selectedRight = null;
           return;
         }
-        if (selectedRight) selectedRight.btn.classList.remove("is-selected");
+        if (selectedRight) setPillSelected(selectedRight.btn, false);
         selectedRight = { btn, entry };
-        btn.classList.add("is-selected");
+        setPillSelected(btn, true);
         if (selectedLeft) evaluatePair();
       });
       rightButtons.set(entry.id, btn);
@@ -1438,6 +1616,7 @@
     board.append(colLeft, colRight);
     card.append(kicker, instr, statusRow, board);
     dom.stage.appendChild(card);
+    focusEl(colLeft.querySelector(".qz-match-pill"));
   }
 
   /* --- Patrón 4: Flashcards (Modo Memoria Stateless en Sesión) --- */
@@ -1445,6 +1624,7 @@
     const s = appState.session;
     hideFeedback();
     dom.stage.replaceChildren();
+    if (dom.fcStatus) dom.fcStatus.textContent = "";
 
     if (s.cards.length === 0) {
       renderSummaryScreen();
@@ -1459,10 +1639,20 @@
     const scene = el("div", "qz-fc-scene");
     const cardBtn = el("button", "qz-fc-card");
     cardBtn.type = "button";
-    cardBtn.setAttribute("aria-label", "Voltear tarjeta");
+    cardBtn.setAttribute("aria-pressed", "false");
+
+    let fcStatusNode = dom.fcStatus;
+    if (!fcStatusNode) {
+      fcStatusNode = el("div", "sr-only");
+      fcStatusNode.setAttribute("role", "status");
+      fcStatusNode.setAttribute("aria-live", "polite");
+      fcStatusNode.setAttribute("aria-atomic", "true");
+      wrap.appendChild(fcStatusNode);
+    }
 
     /* Cara frontal (Coreano) */
     const front = el("div", "qz-fc-face qz-fc-front");
+    front.setAttribute("aria-hidden", "false");
     front.append(
       el("span", "qz-pos-tag", item.posLabel || "Vocabulario"),
       (() => {
@@ -1475,12 +1665,18 @@
 
     /* Cara trasera (Significado + Pronunciación si cambia + Ejemplo) */
     const back = el("div", "qz-fc-face qz-fc-back");
+    back.setAttribute("aria-hidden", "true");
     back.append(el("span", "qz-pos-tag", item.posLabel || "Vocabulario"));
-    back.append(el("div", "qz-fc-es", item.es));
+    const esEl = el("div", "qz-fc-es");
+    appendMixedKo(esEl, item.es);
+    back.append(esEl);
 
     if (item.phoneticChange && item.pron) {
-      const pron = el("div", "qz-fc-pron", `Pronunciación real: [${item.pron}]`);
-      pron.setAttribute("lang", "ko");
+      const pron = el("div", "qz-fc-pron");
+      pron.appendChild(document.createTextNode("Pronunciación real: "));
+      const pronKo = el("span", "", `[${item.pron}]`);
+      pronKo.setAttribute("lang", "ko");
+      pron.appendChild(pronKo);
       back.append(pron);
     }
 
@@ -1489,7 +1685,11 @@
       const exKrEl = el("p", "qz-fc-ex-kr", item.exKr);
       exKrEl.setAttribute("lang", "ko");
       exBox.append(exKrEl);
-      if (item.exEs) exBox.append(el("p", "qz-fc-ex-es", item.exEs));
+      if (item.exEs) {
+        const exEsEl = el("p", "qz-fc-ex-es");
+        appendMixedKo(exEsEl, item.exEs);
+        exBox.append(exEsEl);
+      }
       back.append(exBox);
     }
 
@@ -1507,6 +1707,42 @@
 
     let flipped = false;
 
+    function buildCardAriaLabel(isBack) {
+      if (!isBack) {
+        return `Frente: ${trimTrailingPeriod(item.krClean)}. Voltea la tarjeta para ver el significado.`;
+      }
+      const parts = [`Reverso: ${trimTrailingPeriod(item.es)}`];
+      if (item.phoneticChange && item.pron) {
+        parts.push(`Pronunciación real: ${trimTrailingPeriod(item.pron)}`);
+      }
+      if (item.exKr) {
+        const exText = item.exEs
+          ? `${trimTrailingPeriod(item.exKr)} — ${trimTrailingPeriod(item.exEs)}`
+          : trimTrailingPeriod(item.exKr);
+        parts.push(`Ejemplo: ${exText}`);
+      }
+      parts.push("Voltea la tarjeta para ver el frente.");
+      return parts.join(". ");
+    }
+
+    function syncCardA11y(announce) {
+      cardBtn.setAttribute("aria-pressed", String(flipped));
+      cardBtn.setAttribute("aria-label", buildCardAriaLabel(flipped));
+      front.setAttribute("aria-hidden", String(flipped));
+      back.setAttribute("aria-hidden", String(!flipped));
+
+      if (announce && fcStatusNode) {
+        const pronMsg = item.phoneticChange && item.pron
+          ? ` Pronunciación real: ${trimTrailingPeriod(item.pron)}.`
+          : "";
+        fcStatusNode.textContent = flipped
+          ? `Reverso mostrado. ${trimTrailingPeriod(item.es)}.${pronMsg} Ya puedes marcar Otra vez o Lo sé.`
+          : `Frente mostrado: ${trimTrailingPeriod(item.krClean)}.`;
+      }
+    }
+
+    syncCardA11y(false);
+
     function flipCard() {
       flipped = !flipped;
       cardBtn.classList.toggle("is-flipped", flipped);
@@ -1514,6 +1750,7 @@
         btnAgain.disabled = false;
         btnKnow.disabled = false;
       }
+      syncCardA11y(true);
     }
 
     function markAgain() {
@@ -1548,6 +1785,7 @@
     actions.append(btnAgain, btnKnow);
     wrap.append(scene, actions);
     dom.stage.appendChild(wrap);
+    focusEl(cardBtn);
   }
 
   /* ========================================================================
@@ -1571,7 +1809,8 @@
 
       dom.summaryKicker.textContent = "Sesión de flashcards completada";
       dom.summaryTitle.textContent = againCount === 0 ? "¡Dominio total!" : "¡Mazo completado!";
-      dom.summarySub.textContent = `Repasaste ${reviewed} tarjetas de ${getSelectedScopeLabel()}.`;
+      dom.summarySub.replaceChildren();
+      appendMixedKo(dom.summarySub, `Repasaste ${reviewed} tarjetas de ${getSelectedScopeLabel()}.`);
 
       appendStatBox(`${pct}%`, "A la primera");
       appendStatBox(`${reviewed}`, "Tarjetas completadas");
@@ -1586,7 +1825,8 @@
       else if (pct >= 50) dom.summaryTitle.textContent = "¡Buen ritmo!";
       else dom.summaryTitle.textContent = "Sigue practicando";
 
-      dom.summarySub.textContent = `${getModeConfig(s.mode).title} · ${getSelectedScopeLabel()}`;
+      dom.summarySub.replaceChildren();
+      appendMixedKo(dom.summarySub, `${getModeConfig(s.mode).title} · ${getSelectedScopeLabel()}`);
 
       appendStatBox(`${pct}%`, "Precisión");
       appendStatBox(`${s.correctCount} / ${total}`, "Aciertos");
@@ -1601,7 +1841,8 @@
           : item.krClean;
         const krEl = el("span", "qz-mistake-kr", krText);
         krEl.setAttribute("lang", "ko");
-        const esEl = el("span", "qz-mistake-es", item.es);
+        const esEl = el("span", "qz-mistake-es");
+        appendMixedKo(esEl, item.es);
         row.append(krEl, esEl);
         dom.mistakesList.appendChild(row);
       });
@@ -1644,11 +1885,16 @@
   dom.btnChangeModule.addEventListener("click", () => showScreen("setup"));
   dom.btnChangeDeck.addEventListener("click", () => renderDecksScreen());
 
+  bindRadioGroupKeys(dom.moduleGrid);
+  bindRadioGroupKeys(dom.modeGrid);
+  bindRadioGroupKeys(dom.lengthPills);
+
   document.addEventListener("keydown", (e) => {
     if (e.repeat) return;
     if (appState.screen !== "arena" || !appState.session) return;
     if (document.body.classList.contains("menu-open")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest("header, footer, input, select, textarea")) return;
 
     const s = appState.session;
     const w = s.currentWidget;
@@ -1656,6 +1902,7 @@
 
     if (s.mode === "flashcard" && w.type === "flashcard") {
       if (e.code === "Space" || e.key === "Enter") {
+        if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea")) return;
         e.preventDefault();
         w.flip();
       } else if (w.isFlipped() && (e.key === "1" || e.key === "ArrowLeft")) {
@@ -1670,6 +1917,7 @@
 
     if (s.answered) {
       if (e.key === "Enter" || e.code === "Space") {
+        if (e.target && e.target.closest && e.target.closest("a, button, input, select, textarea")) return;
         e.preventDefault();
         advanceQuizStep();
       }
@@ -1706,11 +1954,11 @@
         : null;
 
       if (matchedDeck) {
-        await openDeckSetup(matchedDeck);
+        await openDeckSetup(matchedDeck, { moveFocus: false });
         return;
       }
 
-      renderDecksScreen();
+      renderDecksScreen({ moveFocus: false });
     } catch (err) {
       showLoadError("No se pudo inicializar el catálogo de quizzes. Intenta recargar la página.");
       console.error("[VamosQuiz] Error de inicialización:", err);
