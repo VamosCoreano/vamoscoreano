@@ -227,12 +227,6 @@ header nav a.nav-cta-pill.on {
   color: var(--text-primary);
 }
 
-.join-page header nav a.nav-cta-pill,
-.join-page header nav a.nav-cta-pill:hover,
-.join-page header nav a.nav-cta-pill.on {
-  color: var(--text-on-accent);
-}
-
 @media (min-width: 761px) {
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) header nav a.nav-cta-pill,
@@ -265,11 +259,6 @@ header nav a.nav-cta-pill.on {
 
 #th:hover {
   transform: rotate(90deg);
-}
-
-.join-page #th {
-  visibility: hidden;
-  pointer-events: none;
 }
 
 @media (max-width: 960px) {

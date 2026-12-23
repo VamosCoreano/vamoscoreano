@@ -1,38 +1,10 @@
 /* ==========================================================================
    js/resource.js — 리소스 페이지 전용 인터랙션 (메인 허브 + 서브페이지 공용)
-   1) resource/pdf.html (#pdf-list) 확장형 아코디언 카드 이벤트 위임
+   1) 준비 중 리소스([data-soon]) 접근성 안내 토스트 (resource/podcast.html 등)
    2) resource.html (#res-filter-bar / #res-feed) 드롭다운·난이도·유형·등록순 필터 엔진
    ========================================================================== */
 
-/* 1. 리소스 서브페이지(resource/pdf.html) 전용 아코디언 인터랙션 */
-(function () {
-  const list = document.getElementById("pdf-list");
-  if (!list) return;
-
-  list.querySelectorAll(".pdf-card").forEach((card) => {
-    const isOpen = card.classList.contains("is-open");
-    const trigger = card.querySelector(".pdf-card-trigger");
-    const panel = card.querySelector(".pdf-card-panel");
-    if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
-    if (panel) panel.inert = !isOpen;
-  });
-
-  list.addEventListener("click", (e) => {
-    const trigger = e.target.closest(".pdf-card-trigger");
-    if (!trigger || !list.contains(trigger)) return;
-
-    const card = trigger.closest(".pdf-card");
-    if (!card) return;
-
-    const isOpen = card.classList.toggle("is-open");
-    trigger.setAttribute("aria-expanded", String(isOpen));
-
-    const panel = card.querySelector(".pdf-card-panel");
-    if (panel) panel.inert = !isOpen;
-  });
-})();
-
-/* 2. 준비 중 리소스([data-soon]) 접근성 안내 토스트 (Pure DOM API) */
+/* 1. 준비 중 리소스([data-soon]) 접근성 안내 토스트 (Pure DOM API) */
 (function () {
   if (!document.querySelector("[data-soon]")) return;
 
@@ -80,7 +52,7 @@
   });
 })();
 
-/* 3. 리소스 메인 허브(resource.html) 필터 메뉴 · 하위 드롭다운 · 등록순 정렬 엔진 */
+/* 2. 리소스 메인 허브(resource.html) 필터 메뉴 · 하위 드롭다운 · 등록순 정렬 엔진 */
 (function () {
   const filterBar = document.getElementById("res-filter-bar");
   const feed = document.getElementById("res-feed");
@@ -90,6 +62,7 @@
   const cards = [...feed.querySelectorAll(".res-card-wrap")].map((el, index) => ({
     el,
     index,
+    isSoon: el.dataset.status === "soon",
     levels: (el.dataset.level || "").toLowerCase().split(/[\s,]+/).filter(Boolean),
     type: (el.dataset.type || "").toLowerCase(),
     timestamp: Date.parse(el.dataset.date || "") || 0
@@ -258,20 +231,30 @@
     chipsEl.hidden = false;
   }
 
-  function renderCount(visibleCount) {
+  function renderCount(publishedCount, soonCount) {
     if (!countEl) return;
     countEl.textContent = "";
 
     const prefix = document.createTextNode("Mostrando ");
     const strong = document.createElement("strong");
-    strong.textContent = String(visibleCount);
-    const suffix = document.createTextNode(visibleCount === 1 ? " recurso" : " recursos");
+    strong.textContent = String(publishedCount);
+    const suffix = document.createTextNode(publishedCount === 1 ? " recurso" : " recursos");
 
     countEl.append(prefix, strong, suffix);
+
+    if (soonCount > 0) {
+      countEl.appendChild(document.createTextNode(` · ${soonCount} próximamente`));
+    }
   }
 
   function applyFiltersAndSort(animate = false) {
     const sorted = [...cards].sort((a, b) => {
+      if (a.isSoon !== b.isSoon) {
+        return a.isSoon ? 1 : -1;
+      }
+      if (a.isSoon && b.isSoon) {
+        return a.index - b.index;
+      }
       if (state.sort === "oldest") {
         return a.timestamp - b.timestamp || b.index - a.index;
       }
@@ -279,7 +262,8 @@
     });
 
     const frag = document.createDocumentFragment();
-    let visibleCount = 0;
+    let publishedCount = 0;
+    let soonCount = 0;
 
     sorted.forEach((item) => {
       const matchLevel = state.level === "all" || item.levels.includes(state.level);
@@ -290,7 +274,11 @@
       item.el.classList.remove("is-entering");
 
       if (isMatch) {
-        visibleCount += 1;
+        if (item.isSoon) {
+          soonCount += 1;
+        } else {
+          publishedCount += 1;
+        }
         if (animate && !reduceMotion) {
           item.el.classList.add("is-entering");
         }
@@ -300,11 +288,11 @@
     });
 
     feed.appendChild(frag);
-    renderCount(visibleCount);
+    renderCount(publishedCount, soonCount);
     renderActiveChips();
 
     if (emptyEl) {
-      emptyEl.hidden = visibleCount > 0;
+      emptyEl.hidden = (publishedCount + soonCount) > 0;
     }
 
     if (typeof window.tick === "function") {

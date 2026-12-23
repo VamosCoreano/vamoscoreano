@@ -589,6 +589,57 @@
   border-color: var(--accent-secondary);
 }
 
+/* 준비 중(Próximamente) 비대화형 카드: 카드 전체 opacity 저하 없이 장식 아이콘만 톤다운하여 AA 대비 유지 */
+.res-badge-soon {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.res-card.res-item-card.is-soon .res-badge-type {
+  background: var(--bg-surface);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+}
+
+.res-card.res-item-card.is-soon {
+  grid-template-columns: auto minmax(0, 1fr);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  box-shadow: none;
+  cursor: default;
+}
+
+.res-card.res-item-card.is-soon:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+.res-card.res-item-card.is-soon::after,
+.res-card.res-item-card.is-soon:hover::after {
+  opacity: 0;
+}
+
+.res-card.res-item-card.is-soon .res-card-icon {
+  opacity: 0.55;
+}
+
+.res-card.res-item-card.is-soon:hover .res-card-icon {
+  transform: none;
+  background: var(--bg-tint-primary);
+  color: var(--accent-primary);
+}
+
+.res-card.res-item-card.is-soon[data-type="audio"]:hover .res-card-icon {
+  background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+  color: var(--accent-secondary);
+}
+
+.res-card.res-item-card.is-soon[data-type="guia"]:hover .res-card-icon {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
 /* 필터 결과 0건 Empty State */
 .res-empty-state {
   display: flex;
@@ -799,7 +850,7 @@
 
 
 /* ==========================================================================
-   [Sub-page: resource/pdf.html] Materiales PDF — 확장형 1열 아코디언 카드 리스트
+   [Sub-pages: Shared Archive Header, Coffee Note, Toast] (resource/podcast.html 등 공용)
    ========================================================================== */
 .pdf-archive-main {
   min-height: calc(100svh - var(--header-h));
@@ -833,211 +884,6 @@
   max-width: 44ch;
   margin: 0 auto;
   line-height: 1.45;
-}
-
-/* 1열 수직(Vertical Stack) 카드 리스트 */
-.pdf-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-
-.pdf-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 24px;
-  transition:
-    border-color 0.3s var(--ez-out),
-    box-shadow 0.35s var(--ez-out),
-    transform 0.3s var(--ez-out);
-}
-
-.pdf-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    280px circle at var(--x, 50%) var(--y, 50%),
-    color-mix(in srgb, var(--accent-primary) 12%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-
-.pdf-card:hover::after {
-  opacity: 1;
-}
-
-.pdf-card:hover,
-.pdf-card.is-open {
-  border-color: var(--accent-primary);
-  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent-primary) 16%, transparent);
-}
-
-/* 기본(접힌) 상태 상단 트리거 바 */
-.pdf-card-heading {
-  margin: 0;
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: normal;
-  max-width: none;
-  text-wrap: initial;
-}
-
-.pdf-card-trigger {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3);
-  padding: var(--s3) var(--s4);
-  background: none;
-  border: 0;
-  color: var(--text-primary);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.pdf-card-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s1);
-  min-width: 0;
-}
-
-.pdf-card-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px var(--s2);
-  border-radius: 99px;
-  background: var(--bg-tint-primary);
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-  color: var(--text-primary);
-  font-family: var(--font-head);
-  font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-}
-
-.pdf-card-title {
-  display: block;
-  font-family: var(--font-head);
-  font-size: var(--fs-sub);
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--text-primary);
-  margin: 0;
-  max-width: none;
-}
-
-/* 우측 끝 토글 아이콘 (+) */
-.pdf-card-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--bg-subtle);
-  color: var(--text-primary);
-  display: grid;
-  place-items: center;
-  flex: none;
-  transition:
-    transform 0.4s var(--ez-out),
-    background 0.3s var(--ez-out),
-    color 0.3s var(--ez-out);
-}
-
-.pdf-card:hover .pdf-card-toggle {
-  background: var(--bg-tint-primary);
-  color: var(--accent-primary);
-}
-
-.pdf-card.is-open .pdf-card-toggle {
-  transform: rotate(135deg);
-  background: var(--accent-primary);
-  color: var(--text-on-accent);
-}
-
-/* 클릭 시 아래로 부드럽게 확장되는 상세 패널 */
-.pdf-card-panel {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s var(--ez-out);
-}
-
-.pdf-card.is-open .pdf-card-panel {
-  grid-template-rows: 1fr;
-}
-
-.pdf-card-panel-inner {
-  overflow: hidden;
-  visibility: visible;
-  transition: visibility 0s linear 0s;
-}
-
-.pdf-card:not(.is-open) .pdf-card-panel-inner {
-  visibility: hidden;
-  transition: visibility 0s linear 0.45s;
-}
-
-.pdf-card-content {
-  padding: var(--s3) var(--s4) var(--s4);
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s3);
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.35s var(--ez-out),
-    transform 0.35s var(--ez-out);
-}
-
-.pdf-card.is-open .pdf-card-content {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.08s;
-}
-
-.pdf-card-desc {
-  font-size: var(--fs-body);
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 64ch;
-  margin: 0;
-}
-
-.pdf-paper-note {
-  font-size: var(--fs-micro);
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.pdf-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2);
-  width: 100%;
-}
-
-.pdf-download-btn {
-  padding: var(--s1) var(--s3);
-  min-height: 44px;
-  font-size: var(--fs-body);
-  font-weight: 700;
 }
 
 /* 하단 '커피 사주기' 마이크로 텍스트 버튼 (박스/배경/테두리 없는 순수 텍스트 컨트롤) */
@@ -1115,26 +961,514 @@
   .pdf-archive-main {
     padding: 0 0 var(--s6);
   }
+}
 
-  .pdf-card-trigger {
+/* ==========================================================================
+   [Sub-pages: Dedicated PDF Detail Pages (.pdf-item-*)]
+   ========================================================================== */
+.pdf-item-main {
+  min-height: calc(100svh - var(--header-h));
+  padding: 0 0 var(--s12);
+}
+
+.pdf-item-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* Hero */
+.pdf-item-hero {
+  padding: 0;
+  margin-bottom: var(--s6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.pdf-item-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--s2);
+  border-radius: 99px;
+  background: var(--bg-tint-primary);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+  color: var(--text-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pdf-item-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.125rem, 4.8vw, var(--fs-hero));
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0;
+  max-width: 20ch;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-lead {
+  font-size: var(--fs-sub);
+  color: var(--text-secondary);
+  line-height: 1.45;
+  max-width: 58ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  list-style: none;
+  padding: 0;
+  margin: var(--s1) 0 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdf-item-spec {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px var(--s2);
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Editorial Cover Preview (TOPIK subpages) */
+.pdf-item-preview {
+  padding: 0;
+  margin-bottom: var(--s6);
+  min-width: 0;
+}
+
+.pdf-item-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: center;
+  padding: var(--s4);
+  border-radius: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
+}
+
+.pdf-item-cover-book {
+  aspect-ratio: 3 / 4;
+  max-width: 260px;
+  width: 100%;
+  border-radius: 18px;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--bg-feature-dark), var(--bg-feature-mid) 78%, color-mix(in srgb, var(--bg-feature-glow) 32%, var(--bg-feature-mid)));
+  color: var(--text-on-feature);
+  border: 1px solid color-mix(in srgb, var(--text-on-feature) 16%, transparent);
+  box-shadow: 0 20px 44px -18px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  margin: 0 auto;
+}
+
+.pdf-item-cover-book.is-workbook::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--accent-secondary);
+}
+
+.pdf-item-cover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.pdf-item-cover-brand {
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-on-feature-muted);
+}
+
+.pdf-item-cover-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--s1);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--text-on-feature) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-on-feature) 18%, transparent);
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-on-feature);
+}
+
+.pdf-item-cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  padding-top: var(--s1);
+  border-top: 1px solid color-mix(in srgb, var(--text-on-feature) 14%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-on-feature-muted);
+  min-width: 0;
+}
+
+.pdf-item-cover-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pdf-item-cover-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.pdf-item-cover-caption h2 {
+  font-size: var(--fs-title);
+  color: var(--text-primary);
+  margin: 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-cover-caption p {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+/* Content Sections */
+.pdf-item-section {
+  padding: 0;
+  margin-bottom: var(--s6);
+  min-width: 0;
+}
+
+.pdf-item-section:last-child {
+  margin-bottom: 0;
+}
+
+.pdf-item-section > h2 {
+  margin-bottom: var(--s3);
+  color: var(--text-primary);
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: var(--s4);
+  min-width: 0;
+}
+
+.pdf-item-list {
+  display: grid;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pdf-item-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-list li svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--accent-primary);
+}
+
+.pdf-item-list li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Download Block */
+.pdf-item-download {
+  background: var(--bg-surface);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 32%, var(--border-subtle));
+  border-radius: 28px;
+  padding: var(--s4);
+  box-shadow: 0 20px 44px -24px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+  min-width: 0;
+}
+
+.pdf-item-download h2 {
+  margin-bottom: var(--s1);
+  color: var(--text-primary);
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-download > p {
+  margin-bottom: var(--s3);
+  color: var(--text-secondary);
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-dl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.pdf-item-dl-btn {
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pdf-item-paper-note {
+  font-size: var(--fs-micro);
+  color: var(--text-secondary);
+  margin: var(--s2) 0 0;
+  line-height: 1.5;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+/* 3-Step Usage Guide */
+.pdf-item-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.pdf-item-step {
+  padding: var(--s3);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.pdf-item-step-num {
+  color: var(--accent-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pdf-item-step h3 {
+  font-size: var(--fs-sub);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-step p {
+  font-size: var(--fs-micro);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+/* Next Steps & Related Relay Grid */
+.pdf-item-relay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.pdf-item-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: var(--s3);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+  transition:
+    transform var(--dur-base) var(--ez-out),
+    border-color var(--dur-base) var(--ez-out),
+    box-shadow var(--dur-base) var(--ez-out);
+}
+
+.pdf-item-link-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+}
+
+.pdf-item-link-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pdf-item-link-kicker {
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.pdf-item-link-copy h3 {
+  font-size: var(--fs-sub);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-link-copy p {
+  font-size: var(--fs-micro);
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.pdf-item-link-arrow {
+  width: var(--s5);
+  height: var(--s5);
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    background var(--dur-base) var(--ez-out),
+    border-color var(--dur-base) var(--ez-out),
+    color var(--dur-base) var(--ez-out),
+    transform var(--dur-base) var(--ez-out);
+}
+
+.pdf-item-link-card:hover .pdf-item-link-arrow {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  transform: translateX(3px);
+}
+
+@media (max-width: 960px) {
+  .pdf-item-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .pdf-item-main {
+    padding: 0 0 var(--s8);
+  }
+
+  .pdf-item-hero,
+  .pdf-item-preview,
+  .pdf-item-section {
+    margin-bottom: var(--s5);
+  }
+
+  .pdf-item-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .pdf-item-cover {
+    grid-template-columns: 1fr;
     padding: var(--s3);
+    border-radius: 22px;
   }
 
-  .pdf-card-content {
-    padding: var(--s2) var(--s3) var(--s3);
+  .pdf-item-card,
+  .pdf-item-download {
+    padding: var(--s3);
+    border-radius: 22px;
   }
 
-  .pdf-card-actions {
+  .pdf-item-dl-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--s1);
+  }
+
+  .pdf-item-dl-btn {
     width: 100%;
   }
 
-  .pdf-download-btn {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
+  .pdf-item-relay-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-item-link-card {
+    padding: var(--s2) var(--s3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .res-card.res-item-card:hover,
+  .pdf-item-link-card:hover,
+  .pod-card:hover {
+    transform: none;
+  }
+
+  .res-card.res-item-card:hover .res-card-icon,
+  .res-card.res-item-card:hover .res-card-action,
+  .pdf-item-link-card:hover .pdf-item-link-arrow,
+  .pod-card:hover .pod-cover img {
+    transform: none;
   }
 }
 

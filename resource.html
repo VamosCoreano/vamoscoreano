@@ -302,23 +302,52 @@
         <!-- 결과 건수 & 활성 필터 해제 칩 상태 줄 -->
         <div class="res-filter-status">
           <p class="res-result-count" id="res-result-count" aria-live="polite">
-            Mostrando <strong>4</strong> recursos
+            Mostrando <strong>6</strong> recursos · 5 próximamente
           </p>
           <div class="res-active-chips" id="res-active-chips" hidden></div>
         </div>
 
         <!-- =====================================================================
              1열 1아이템 통합 리소스 피드 (#res-feed)
-             💡 새 리소스 추가 방법:
-             아래 <article class="res-card-wrap"> 블록 하나를 복사하여 붙여넣고
-             data-level(topik-1-2 | topik-3-4 | topik-5-6), data-type(vocabulario | pdf | audio | guia),
-             data-date(YYYY-MM-DD)만 수정하면 JS 변경 없이 즉시 필터·정렬에 반영됩니다.
              ===================================================================== -->
         <div class="res-feed" id="res-feed">
 
-          <!-- [04] PDF · TOPIK 1–2 · Materiales PDF -->
+          <!-- [06] PDF · Desde cero (TOPIK 1–2) · Cuaderno de Hangul Parte 1 -->
           <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-date="2026-12-23">
-            <a href="resource/pdf.html" class="res-card res-item-card" data-type="pdf">
+            <a href="resource/cuaderno-hangul-1.html" class="res-card res-item-card" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">Desde cero</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <span class="res-card-extra">32 págs. · A4 y Carta</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <time class="res-card-date" datetime="2026-12-23">23 dic 2026</time>
+                </div>
+                <h3>Cuaderno de Hangul · Parte 1 (32 páginas)</h3>
+                <p>Cuaderno imprimible con las 10 vocales básicas, 14 consonantes básicas, sílabas CV, orden de trazos (<span lang="ko">획순</span>) y 20 palabras reales sin <span lang="ko">받침</span>.</p>
+              </div>
+              <span class="res-card-action" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- [05] PDF · TOPIK 1–2 · Libro 1.500 palabras -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-date="2026-12-23">
+            <a href="resource/topik1-libro.html" class="res-card res-item-card" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -333,12 +362,45 @@
                   <span class="res-badge res-badge-level">TOPIK 1–2</span>
                   <span class="res-badge res-badge-type">PDF</span>
                   <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <span class="res-card-extra">Imprimible · A4 y Carta</span>
+                  <span class="res-card-extra">Plan de 60 días · A4 apaisado</span>
                   <span class="res-meta-dot" aria-hidden="true">·</span>
                   <time class="res-card-date" datetime="2026-12-23">23 dic 2026</time>
                 </div>
-                <h3>Materiales PDF · Hojas de estudio y cuadernos</h3>
-                <p>Descarga gratis los cuadernos imprimibles de Hangul (A4 y Carta US) y el libro y cuaderno de práctica TOPIK I.</p>
+                <h3>TOPIK I · Libro 1.500 palabras (PDF)</h3>
+                <p>Las 1.500 palabras esenciales para TOPIK 1 y 2 organizadas en 60 días con pronunciación coreana, ejemplos reales y apéndice de homónimos.</p>
+              </div>
+              <span class="res-card-action" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- [04] PDF · TOPIK 1–2 · Cuaderno de práctica -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-date="2026-12-23">
+            <a href="resource/topik1-cuaderno.html" class="res-card res-item-card" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <span class="res-card-extra">60 días y solucionario</span>
+                  <span class="res-meta-dot" aria-hidden="true">·</span>
+                  <time class="res-card-date" datetime="2026-12-23">23 dic 2026</time>
+                </div>
+                <h3>TOPIK I · Cuaderno de práctica (60 días)</h3>
+                <p>60 fichas diarias con 4 bloques de escritura, conexión rápida, recuerdo activo y oraciones en contexto, más solucionario completo.</p>
               </div>
               <span class="res-card-action" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -426,6 +488,126 @@
                 </svg>
               </span>
             </a>
+          </article>
+
+          <!-- [Próximamente 01] PDF · Desde cero · Cuaderno de Hangul · Parte 2 -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+            <div class="res-card res-item-card is-soon" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">Desde cero</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-badge res-badge-soon">Próximamente</span>
+                </div>
+                <h3>Cuaderno de Hangul · Parte 2</h3>
+                <p>Consonantes dobles y aspiradas, vocales compuestas y primeras combinaciones silábicas con práctica guiada para imprimir.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- [Próximamente 02] PDF · Desde cero · Cuaderno de Hangul · Parte 3 -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+            <div class="res-card res-item-card is-soon" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">Desde cero</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-badge res-badge-soon">Próximamente</span>
+                </div>
+                <h3>Cuaderno de Hangul · Parte 3</h3>
+                <p>Práctica intensiva del <span lang="ko">받침</span>, los 7 sonidos finales reales y lectura de palabras completas paso a paso.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- [Próximamente 03] PDF · Desde cero · Tabla Maestra del Hangul y Batchim -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+            <div class="res-card res-item-card is-soon" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">Desde cero</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-badge res-badge-soon">Próximamente</span>
+                </div>
+                <h3>Tabla Maestra del Hangul y Batchim</h3>
+                <p>Guía visual completa con todas las vocales, consonantes y las reglas esenciales de pronunciación final (<span lang="ko">받침</span>) sin romanización.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- [Próximamente 04] PDF · TOPIK 1–2 · Mapa Visual de Partículas Coreanas -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+            <div class="res-card res-item-card is-soon" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-badge res-badge-soon">Próximamente</span>
+                </div>
+                <h3>Mapa Visual de Partículas Coreanas</h3>
+                <p>Esquemas comparativos entre <span lang="ko">은/는</span> vs. <span lang="ko">이/가</span>, <span lang="ko">을/를</span> y las partículas de lugar <span lang="ko">에</span> vs. <span lang="ko">에서</span> con ejemplos prácticos.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- [Próximamente 05] PDF · TOPIK 1–2 · 100 Verbos y Expresiones del Día a Día -->
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+            <div class="res-card res-item-card is-soon" data-type="pdf">
+              <div class="res-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="res-card-body">
+                <div class="res-card-meta">
+                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
+                  <span class="res-badge res-badge-type">PDF</span>
+                  <span class="res-badge res-badge-soon">Próximamente</span>
+                </div>
+                <h3>100 Verbos y Expresiones del Día a Día</h3>
+                <p>Selección esencial de los verbos y adjetivos más utilizados, con su conjugación lista en presente (<span lang="ko">-아요/어요</span>), pasado y futuro.</p>
+              </div>
+            </div>
           </article>
 
         </div>

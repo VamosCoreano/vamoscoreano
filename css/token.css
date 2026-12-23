@@ -138,29 +138,7 @@
   }
 }
 
-/* 2. Immersive Dark Page (.join-page): Always Dark via Official Palette Tokens */
-.join-page {
-  color-scheme: dark;
-
-  --bg-canvas:        var(--p-navy-950);
-  --bg-surface:       var(--p-navy-900);
-  --bg-subtle:        color-mix(in srgb, var(--p-slate-400) 14%, var(--p-navy-900));
-  --bg-inverse:       var(--p-slate-50);
-
-  --text-primary:     var(--p-slate-50);
-  --text-secondary:   var(--p-slate-400);
-  --text-inverse:     var(--p-slate-900);
-  --text-on-accent:   var(--p-slate-900);
-
-  --border-subtle:    color-mix(in srgb, var(--p-slate-400) 20%, transparent);
-  --border-strong:    var(--p-slate-600);
-  --shadow-ink:       var(--p-navy-950);
-
-  --accent-primary:   var(--p-blue-400);
-  --bg-tint-primary:  color-mix(in srgb, var(--p-blue-400) 16%, transparent);
-}
-
-/* 3. Mobile (760px and below) */
+/* 2. Mobile (760px and below) */
 @media (max-width: 760px) {
   :root {
     --header-h:        0px;

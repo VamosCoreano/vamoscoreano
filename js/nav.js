@@ -24,13 +24,8 @@
     } catch (e) {}
   }
 
-  // 1. 페이지 로드 및 뷰포트 전환 시 테마 복원 (모바일 강제 라이트 모드 & .join-page 예외 규칙 유지)
+  // 1. 페이지 로드 및 뷰포트 전환 시 테마 복원 (모바일 강제 라이트 모드 유지)
   function enforceMobileLightMode() {
-    const isJoinPage = document.body && document.body.classList.contains("join-page");
-    if (isJoinPage) {
-      d.dataset.theme = "dark";
-      return;
-    }
     if (mobileMQ.matches) {
       d.dataset.theme = "light";
       return;
@@ -54,9 +49,6 @@
   // 데스크톱 다크모드 토글 버튼 (#th) + localStorage("vc-theme") 영속 저장
   if (th) {
     th.addEventListener("click", () => {
-      if (document.body && document.body.classList.contains("join-page")) {
-        return;
-      }
       if (mobileMQ.matches) {
         d.dataset.theme = "light";
         return;

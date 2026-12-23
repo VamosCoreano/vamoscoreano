@@ -5,7 +5,6 @@
    ========================================================================== */
 (function () {
   var d = document.documentElement;
-  if (d.hasAttribute("data-theme")) return; // join.html 등 고정 테마 페이지 보호
 
   if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
     d.dataset.theme = "light";

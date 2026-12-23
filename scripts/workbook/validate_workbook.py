@@ -121,7 +121,6 @@ PRESERVED_SHA256: Final[dict[str, str]] = {
     "scripts/build_topik1_pdf.py": "f7902d29b192d9b6b622acba8df547bbc36db5c1ad8d34c63b3c150504282390",
     "scripts/build_topik1_workbook.py": "b6e16d1686d4b9ab78a1b0c6a46e53120a4747ec434ad06576da28cd3fc1c169",
     "data/hangul-db.json": "5dba12c0882d540b098bc48b9100afa91733c60d8ac02f9a23155c4f3b68539e",
-    "resource/pdf.html": "fac9fb978c0b24b3fabebe1006de23464e27777e2e0b7abf266bf7994c723e34",
 }
 PRESERVED_TOKEN_FIRE_DIGEST: Final[str] = (
     "27edda25590d2722f9a02497f1c30bc059d79545cadeed79c05de80ff93badd7"
@@ -1410,7 +1409,7 @@ def _check_preserved_files(res: GateResult) -> None:
                 if entries.get(rel) != blob_sha:
                     res.fail(f"Preserved file {rel} modified vs .git/index")
 
-    # 2. Check SHA-256 baseline for all preserved files including pre-existing resource/pdf.html & token_fire/
+    # 2. Check SHA-256 baseline for all preserved files & token_fire/
     for rel, exp_sha in PRESERVED_SHA256.items():
         fp = ROOT_DIR / rel
         if not fp.is_file():

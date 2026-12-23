@@ -1,9 +1,4 @@
-.join-page {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-}
-
-/* 2. Hero Section */
+/* 1. Hero Section */
 .join-hero {
   min-height: calc(100svh - var(--header-h));
   display: flex;
@@ -44,7 +39,7 @@
   background-clip: text;
   color: transparent;
   filter: blur(24px);
-  opacity: 0.7;
+  opacity: 0.35;
 }
 
 .join-hero .lead {
@@ -156,12 +151,12 @@
 /* 5. Apple Style Mockup Windows */
 .glass-panel {
   position: relative;
-  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid color-mix(in srgb, var(--border-subtle) 40%, transparent);
+  border: 1px solid var(--border-subtle);
   border-radius: 20px;
-  box-shadow: 0 40px 80px -20px color-mix(in srgb, var(--shadow-ink) 50%, transparent);
+  box-shadow: 0 24px 56px -20px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
   overflow: hidden;
   transform-style: preserve-3d;
   will-change: transform;
@@ -275,11 +270,11 @@
 .chat-message { display: flex; gap: var(--s2); }
 .chat-avatar { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
 .chat-avatar.kr { background: var(--border-subtle); color: var(--text-secondary); }
-.profe-avatar   { background: var(--accent-secondary); color: var(--text-on-accent); }
+.profe-avatar   { background: var(--accent-secondary); color: var(--text-primary); }
 .chat-content   { min-width: 0; overflow-wrap: anywhere; }
 .chat-name      { font-size: var(--fs-micro); font-weight: 700; color: var(--text-primary); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
 .chat-time      { font-size: var(--fs-micro); font-weight: 400; color: var(--text-secondary); }
-.badge          { background: var(--accent-secondary); color: var(--text-on-accent); font-size: var(--fs-micro); padding: 0 var(--s1); border-radius: 4px; }
+.badge          { background: var(--accent-secondary); color: var(--text-primary); font-size: var(--fs-micro); padding: 0 var(--s1); border-radius: 4px; }
 .chat-text      { font-size: var(--fs-micro); color: color-mix(in srgb, var(--text-primary) 85%, transparent); margin-top: var(--s1); }
 .tutor-reply    { background: color-mix(in srgb, var(--accent-secondary) 8%, transparent); padding: var(--s1); border-radius: 8px; border-left: 2px solid var(--accent-secondary); }
 .chat-audio {
@@ -344,12 +339,12 @@
 
 .boarding-pass {
   display: flex;
-  background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   border-radius: 24px;
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 40px 100px -20px color-mix(in srgb, var(--shadow-ink) 60%, transparent);
+  box-shadow: 0 28px 64px -20px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
   position: relative;
   overflow: hidden;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -374,7 +369,7 @@
 }
 
 .bp-logo   { margin-right: 0; }
-.bp-class { font-weight: 800; letter-spacing: 0.1em; color: var(--accent-secondary); font-size: var(--fs-micro); }
+.bp-class { font-weight: 800; letter-spacing: 0.1em; color: var(--accent-primary); font-size: var(--fs-micro); }
 
 .bp-title-area h2 { font-size: var(--fs-hero); margin-bottom: var(--s1); max-width: none; }
 .bp-title-area p { color: var(--text-secondary); font-size: var(--fs-body); }
@@ -440,7 +435,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   background: var(--accent-secondary);
-  color: var(--text-on-accent);
+  color: var(--text-primary);
   padding: var(--s1) var(--s2);
   border-radius: 99px;
 }
@@ -530,7 +525,7 @@
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid color-mix(in srgb, var(--accent-secondary) 45%, var(--border-subtle));
-  box-shadow: 0 20px 44px -12px color-mix(in srgb, var(--shadow-ink) 65%, transparent);
+  box-shadow: 0 20px 44px -12px color-mix(in srgb, var(--shadow-ink) 26%, transparent);
   color: var(--text-primary);
   cursor: pointer;
   opacity: 0;
@@ -576,6 +571,22 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (min-width: 761px) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .profe-avatar,
+    :root:not([data-theme="light"]) .badge,
+    :root:not([data-theme="light"]) .flight-status {
+      color: var(--text-on-accent);
+    }
+  }
+
+  :root[data-theme="dark"] .profe-avatar,
+  :root[data-theme="dark"] .badge,
+  :root[data-theme="dark"] .flight-status {
+    color: var(--text-on-accent);
+  }
 }
 
 /* Responsive */
