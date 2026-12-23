@@ -88,7 +88,7 @@ Exactamente 6 elementos. El orden no es aleatorio.
 * [ ÚNETE ]: El destino final (Botón CTA con color de acento, destacado a la derecha).
 ### 2. Estructura de archivos HTML (Gateway)
 * 7 páginas raíz + error: `index.html`, `about.html`, `class.html`, `resource.html`, `practica.html`, `contact.html`, `join.html`, `404.html`
-* Subpáginas por categoría: `class/` (`despegue.html`), `resource/` (`hangul1.html`, `hangul2.html`, `hangul3.html`, `particulas.html`, `topik1.html`, etc.) y `practica/` (`quiz.html` y futuros módulos).
+* Subpáginas por categoría: `class/` (`despegue.html`), `resource/` (`hangul1.html`, `hangul2.html`, `hangul3.html`, `particulas.html`, `pdf.html`, `topik1.html`, etc.) y `practica/` (`quiz.html` y futuros módulos).
 
 ## Instrucciones para index.html
 ### 1. ¿Qué es este archivo?
@@ -167,11 +167,12 @@ El tamaño del texto debe ir de MAYOR a menor: comenzamos con textos ENORMES y f
    * UI: Barra de filtros con 3 menús desplegables interactivos justo debajo del Hero Section: `Nivel` (`Todos los niveles`, `TOPIK 1–2`, `TOPIK 3–4`, `TOPIK 5–6`), `Tipo` (`Todos los tipos`, `Vocabulario`, `PDF`, `Audio`, `Guía`) y `Orden` (`Más recientes`, `Más antiguos`). Incluye contador dinámico (`#res-result-count`), chips de filtros activos (`#res-active-chips`) y estado vacío (`#res-empty`, *"Próximamente"*) cuando una combinación no tiene resultados.
 ### 3. [Sección 3] Feed Unificado de Recursos (`#res-feed`)
    * Diseño de Tarjetas (Cards): Lista vertical de 1 columna × 1 ítem (`.res-card.res-item-card`) con ícono, etiquetas de nivel/tipo/fecha, resumen breve y enlace directo a la subpágina correspondiente bajo `resource/`.
-   * Recursos publicados actualmente en vivo (3):
-     1. `Partículas esenciales del coreano · Guía y laboratorio` (`resource/particulas.html`) — `TOPIK 1–2` · `[Guía]`
-     2. `Hangul desde cero · Serie en 3 partes` (`resource/hangul1.html`, con continuidad en `hangul2.html` y `hangul3.html`) — `Desde cero (TOPIK 1–2)` · `[Guía]`
-     3. `TOPIK 1-2 Vocabulario` (`resource/topik1.html`) — `TOPIK 1–2` · `[Vocabulario]`
-   * Subpáginas separadas en estado inactivo (dormant): `resource/pdf.html` y `resource/podcast.html` existen como páginas independientes fuera del feed activo de `resource.html`, pendientes de conectar archivos PDF descargables y episodios de audio reales.
+   * Recursos publicados actualmente en vivo (4):
+     1. `Materiales PDF · Hojas de estudio y cuadernos` (`resource/pdf.html`) — `TOPIK 1–2` · `[PDF]` (정식 게시)
+     2. `Partículas esenciales del coreano · Guía y laboratorio` (`resource/particulas.html`) — `TOPIK 1–2` · `[Guía]`
+     3. `Hangul desde cero · Serie en 3 partes` (`resource/hangul1.html`, con continuidad en `hangul2.html` y `hangul3.html`) — `Desde cero (TOPIK 1–2)` · `[Guía]`
+     4. `TOPIK 1-2 Vocabulario` (`resource/topik1.html`) — `TOPIK 1–2` · `[Vocabulario]`
+   * Subpágina separada en estado inactivo (휴면 / dormant): `resource/podcast.html` existe como página independiente fuera del feed activo de `resource.html`, pendiente de conectar episodios de audio reales.
 ### 4. [Sección 4] El Trampolín Final (막단 방지 CTA)
    * Objetivo: Si el usuario ya aprovechó los recursos gratuitos, está listo para el siguiente nivel.
    * Copy: "¿Te gustó el material gratuito? Imagina lo que lograrás con nuestra comunidad privada."

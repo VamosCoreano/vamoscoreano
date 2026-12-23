@@ -1018,9 +1018,19 @@
   margin: 0;
 }
 
+.pdf-paper-note {
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
 .pdf-card-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: var(--s2);
+  width: 100%;
 }
 
 .pdf-download-btn {
@@ -1114,10 +1124,17 @@
     padding: var(--s2) var(--s3) var(--s3);
   }
 
-  .pdf-card-actions,
+  .pdf-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s1);
+    width: 100%;
+  }
+
   .pdf-download-btn {
     width: 100%;
     justify-content: center;
+    text-align: center;
   }
 }
 
