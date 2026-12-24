@@ -32,6 +32,8 @@ EXCLUDED_DIRS = {
     "node_modules",
     "all_code_exports",
     "audit_staging",
+    "_archive",
+    "sources",
     "base_data_staging",
 }
 
@@ -50,7 +52,7 @@ DATA_HEAVY_PREFIXES = (
 DATA_HEAVY_FILES = {
     "data/topik1-vocab.json",
     "data/topik1-vocab.js",
-    "scripts/source/TOPIK 1_E - DATABASE.csv",
+    "content/topik1.csv",
     "token_fire/data/particulas-db.json",
     "token_fire/data/particulas-db.js",
     "token_fire/data/particulas-quiz-deck.json",

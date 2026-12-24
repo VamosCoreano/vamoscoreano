@@ -403,7 +403,7 @@
           <article class="bento-card bento-stat rv" style="--d:3">
             <div class="stat-num"><span data-n="100">100</span>%</div>
             <strong>Acceso libre y en tu idioma</strong>
-            <p>Materiales creados desde la raíz, sin anuncios que interrumpan tu estudio.</p>
+            <p>Materiales creados desde la raíz, gratuitos y pensados para hispanohablantes.</p>
           </article>
 
           <!-- [작은 박스 D] 아카이브 전체 열기 액션 카드 -->
@@ -422,7 +422,147 @@
         </div>
       </div>
     </section>
-    <!-- [index.html/Sección 6] ÚNETE (Final CTA - Dual Core 3D Engine) -->
+
+    <!-- [index.html/Sección 6] PRÁCTICA (Mini Reto Interactivo + 3 Módulos) -->
+    <section id="practica" class="section-practica" aria-labelledby="practica-home-title">
+      <div class="w">
+        <div class="practica-head">
+          <div class="practica-head-text">
+            <h2 id="practica-home-title" class="practica-title h2-bar rv">PRÁCTICA</h2>
+            <p class="practica-lead rv" style="--d:1">
+              Toca, falla y domina el coreano.
+            </p>
+            <p class="practica-sub rv" style="--d:2">
+              Entrena vocabulario, Hangul y partículas al instante. Gratis y a tu ritmo.
+            </p>
+          </div>
+
+          <div class="practica-head-cta rv" style="--d:2">
+            <a href="practica.html" class="b p">
+              <span>Explora la práctica</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="practica-stage">
+          <!-- [Izquierda] Mini Reto Interactivo en Vivo (3 retos: Partículas / Batchim / TOPIK I) -->
+          <article class="pr-demo-card rv" id="pr-demo" style="--d:1" aria-labelledby="pr-demo-heading">
+            <div class="pr-demo-top">
+              <div class="pr-demo-title-wrap">
+                <span class="peek-tag">PRUEBA EN VIVO</span>
+                <h3 id="pr-demo-heading" class="sr-only">Mini reto interactivo de coreano</h3>
+              </div>
+
+              <div class="pr-demo-tabs" id="pr-demo-tabs" role="tablist" aria-label="Retos interactivos">
+                <button type="button" class="pr-demo-tab is-active" role="tab" id="pr-tab-0" aria-selected="true" aria-controls="pr-demo-panel" data-demo-idx="0">01</button>
+                <button type="button" class="pr-demo-tab" role="tab" id="pr-tab-1" aria-selected="false" aria-controls="pr-demo-panel" data-demo-idx="1" tabindex="-1">02</button>
+                <button type="button" class="pr-demo-tab" role="tab" id="pr-tab-2" aria-selected="false" aria-controls="pr-demo-panel" data-demo-idx="2" tabindex="-1">03</button>
+              </div>
+            </div>
+
+            <div class="pr-demo-panel" id="pr-demo-panel" role="tabpanel" aria-labelledby="pr-tab-0">
+              <div class="pr-demo-prompt">
+                <span class="pr-demo-cat" id="pr-demo-cat">01 · PARTÍCULAS</span>
+                <p class="pr-demo-q" id="pr-demo-q">
+                  <span lang="ko">카페</span><span class="pr-demo-blank" id="pr-demo-blank" aria-label="espacio en blanco">?</span><span lang="ko"> 커피를 마셔요.</span>
+                </p>
+                <p class="pr-demo-cue" id="pr-demo-cue">Tomo café en la cafetería.</p>
+              </div>
+
+              <div class="pr-demo-options" id="pr-demo-options" role="group" aria-label="Opciones de respuesta">
+                <button type="button" class="pr-demo-opt" data-opt-idx="0"><span lang="ko">에</span></button>
+                <button type="button" class="pr-demo-opt" data-opt-idx="1"><span lang="ko">에서</span></button>
+                <button type="button" class="pr-demo-opt" data-opt-idx="2"><span lang="ko">을</span></button>
+              </div>
+
+              <div class="pr-demo-feedback" id="pr-demo-feedback" role="status" aria-live="polite">
+                <p>Toca una opción para comprobar tu respuesta al instante.</p>
+              </div>
+            </div>
+
+            <div class="pr-demo-foot">
+              <span class="pr-demo-score" id="pr-demo-score">0 / 3 completados</span>
+              <div class="pr-demo-actions" id="pr-demo-actions">
+                <button type="button" class="pr-demo-next" id="pr-demo-next">
+                  <span>Prueba el siguiente</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- [Derecha] 3 Módulos Activos (Enlace directo 1:1 con practica.html) -->
+          <div class="practica-modules">
+            <a href="practica/quiz.html" class="practica-mod rv" style="--d:1">
+              <span class="practica-mod-wm" aria-hidden="true" lang="ko">퀴즈</span>
+              <div class="practica-mod-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div class="practica-mod-body">
+                <h3>Quiz y Memoria</h3>
+                <p>1.500 palabras TOPIK I y 180 frases de partículas en 4 modos rápidos y flashcards.</p>
+                <span class="practica-mod-meta">TOPIK 1–2 · 5 modos</span>
+              </div>
+              <span class="practica-mod-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+
+            <a href="resource/hangul1.html" class="practica-mod rv" style="--d:2">
+              <span class="practica-mod-wm" aria-hidden="true" lang="ko">한글</span>
+              <div class="practica-mod-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="8" height="8" rx="2"/>
+                  <rect x="13" y="3" width="8" height="8" rx="2"/>
+                  <rect x="3" y="13" width="18" height="8" rx="2"/>
+                </svg>
+              </div>
+              <div class="practica-mod-body">
+                <h3>Laboratorio de Hangul</h3>
+                <p>Combina las 40 letras y domina el Batchim en tiempo real sin depender de la romanización.</p>
+                <span class="practica-mod-meta">Desde cero · 3 partes</span>
+              </div>
+              <span class="practica-mod-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+
+            <a href="resource/particulas.html" class="practica-mod rv" style="--d:3">
+              <span class="practica-mod-wm" aria-hidden="true" lang="ko">조사</span>
+              <div class="practica-mod-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <div class="practica-mod-body">
+                <h3>Laboratorio de Partículas</h3>
+                <p>10 familias clave (<span lang="ko">은/는, 이/가, 에/에서</span>) con pruebas de Batchim y matices en vivo.</p>
+                <span class="practica-mod-meta">TOPIK 1–2 · 10 familias</span>
+              </div>
+              <span class="practica-mod-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [index.html/Sección 7] ÚNETE (Final CTA - Dual Core 3D Engine) -->
     <section id="unete" class="section-unete">
       <div class="w unete-wrap">
 
@@ -434,7 +574,7 @@
             <em class="unete-grad">Vívelo.</em>
           </h2>
           <p class="unete-sub rv" style="--d:2">
-            Entrenamiento diario, corrección en vivo y recursos exclusivos. Habla con fluidez real.
+            Entrenamiento diario, corrección en vivo y recursos gratuitos. Habla con fluidez real.
           </p>
         </div>
 
@@ -480,14 +620,14 @@
               <span class="bridge-line"></span>
             </div>
 
-            <!-- [우측 코어] Segundo Cerebro (Obsidian / 지식 신경망 그래프) -->
+            <!-- [우측 코어] Práctica Interactiva (지식 신경망 그래프) -->
             <div class="core-pane core-brain">
               <div class="core-top">
-                <span class="core-badge core-badge-blue">RED NEURONAL</span>
-                <span class="core-tag">OBSIDIAN</span>
+                <span class="core-badge core-badge-blue">A TU RITMO</span>
+                <span class="core-tag">PRÁCTICA</span>
               </div>
 
-              <!-- 옵시디언 노드 그래프(신경망) SVG 비주얼 -->
+              <!-- 학습 연결 노드 그래프 SVG 비주얼 -->
               <div class="core-visual brain-graph" aria-hidden="true">
                 <svg viewBox="0 0 240 96" fill="none" class="node-svg">
                   <!-- 노드 연결선 (시냅스) -->
@@ -512,8 +652,8 @@
               </div>
 
               <div class="core-meta">
-                <h3>Segundo Cerebro</h3>
-                <p>Vocabulario y gramática conectados sin apuntes sueltos ni olvidos.</p>
+                <h3>Práctica Interactiva</h3>
+                <p>Quizzes rápidos, laboratorio de Hangul y partículas listos para entrenar.</p>
               </div>
             </div>
 

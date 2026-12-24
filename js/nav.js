@@ -459,7 +459,7 @@
             if (!ev || !ev.target || !ev.target.closest) return;
 
             const t = ev.target;
-            const c = t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card,.t1-action-card");
+            const c = t.closest(".sc,.cd,.mt,.rw,.action-card,.proof-item,.tutor-card-inner,.peek-card,.bento-card,.pr-demo-card,.practica-mod,.cta-banner-card,.julio-card,.res-item-card,.res-portal,.prog-card,.learn-card,.pdf-card,.t1-action-card");
             if (c) {
               const r = c.getBoundingClientRect();
               if (r.width > 0 && r.height > 0) {

@@ -16,8 +16,17 @@ assets/pdf/*.pdf
 normas_staging/
 token_fire/
 audit_staging/
-imshi/
-topik/
+_archive/
+
+# 받은 원본 자료 (재배포 조건 확인 전 공개 금지)
+sources/
+# 국립국어원 참고 열이 들어 있는 작업 파일. 이용 조건 확인 후 이 줄을 지우고 커밋하세요.
+content/topik34*.csv
+content/topik56*
+# TOPIK 중급 예문 파이프라인의 입력·작업·결과 파일. 표제어가 같은 자료에서 나왔으므로 함께 제외합니다.
+content/input/
+content/chunks/
+content/output/
 
 # OS & editor files
 .DS_Store
