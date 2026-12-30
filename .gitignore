@@ -1,43 +1,55 @@
-# Python caches & virtual environments
+# 이 레포는 공개 웹사이트다. 아래에 적힌 것만 올라가고 나머지는 모두 무시한다.
+# 새 파일을 공개하려면 여기에 한 줄을 추가한다. 첫 규칙 /* 는 지우지 않는다.
+/*
+!/.gitattributes
+!/.gitignore
+!/CNAME
+!/favicon.ico
+!/robots.txt
+!/sitemap.xml
+!/site.webmanifest
+!/*.html
+!/assets/
+!/class/
+!/css/
+!/js/
+!/practica/
+!/resource/
+
+# data/ 는 파일마다 하나씩 허용한다.
+!/data/
+/data/*
+!/data/hangul-db.d.ts
+!/data/hangul-db.json
+!/data/hangul-strokes.d.ts
+!/data/hangul-strokes.js
+!/data/hangul-strokes.json
+!/data/particulas-db.d.ts
+!/data/particulas-db.js
+!/data/particulas-db.json
+!/data/particulas-quiz-deck.js
+!/data/particulas-quiz-deck.json
+!/data/quiz-registry.json
+!/data/stories-db.d.ts
+!/data/stories-intro.js
+!/data/stories-intro.json
+!/data/stories-manifest.json
+!/data/stories-topik12.js
+!/data/stories-topik12.json
+!/data/topik1-vocab.js
+!/data/topik1-vocab.json
+!/data/topik34-vocab.js
+!/data/topik34-vocab.json
+!/data/topik56-vocab.js
+!/data/topik56-vocab.json
+
+# 허용한 폴더 안에서도 올리지 않는 것
+/assets/pdf/
 __pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.venv/
-venv/
-
-# Local dumps, staging & generated build outputs
-all_code.txt
-all_code_exports/
-_site/
-dist/
-build/
-assets/pdf/*.pdf
-normas_staging/
-token_fire/
-audit_staging/
-_archive/
-
-# 받은 원본 자료 (재배포 조건 확인 전 공개 금지)
-sources/
-# 국립국어원 참고 열이 들어 있는 작업 파일. 이용 조건 확인 후 이 줄을 지우고 커밋하세요.
-content/topik34*.csv
-content/topik56*
-# TOPIK 중급 예문 파이프라인의 입력·작업·결과 파일. 표제어가 같은 자료에서 나왔으므로 함께 제외합니다.
-content/input/
-content/chunks/
-content/output/
-
-# 비공개 제작 자료. 이 레포는 공개이므로 올리지 않는다 (vamoscoreano-factory 로 분리 예정).
-content/item_bank/
-content/stories/
-_references/
-
-# OS & editor files
+*.py
+*.csv
 .DS_Store
 Thumbs.db
 desktop.ini
 *.swp
 *.tmp
-.vscode/
-.idea/
