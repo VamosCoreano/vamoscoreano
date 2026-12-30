@@ -28,6 +28,11 @@ content/input/
 content/chunks/
 content/output/
 
+# 비공개 제작 자료. 이 레포는 공개이므로 올리지 않는다 (vamoscoreano-factory 로 분리 예정).
+content/item_bank/
+content/stories/
+_references/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
