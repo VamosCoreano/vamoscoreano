@@ -1284,24 +1284,105 @@ def run_gate_7(*, a4_html: Path = DEFAULT_A4_HTML) -> GateResult:
     db = json.loads(HANGUL_DB_PATH.read_text(encoding="utf-8"))
     strokes_doc = json.loads(HANGUL_STROKES_PATH.read_text(encoding="utf-8"))
 
-    part1_vowels = {v["char"]: v for v in db["vowels"] if v.get("part") == 1}
-    part1_consonants = {c["char"]: c for c in db["consonants"] if c.get("part") == 1}
-    expected_24 = set(part1_vowels) | set(part1_consonants)
+    all_vowels = {v["char"]: v for v in db["vowels"]}
+    all_consonants = {c["char"]: c for c in db["consonants"]}
+    double_finals = {df["char"]: df for df in db["batchim"]["doubleBatchim"]}
+    expected_51 = {chr(cp) for cp in range(0x3131, 0x3164)}
+
+    part1_chars = {v["char"] for v in db["vowels"] if v.get("part") == 1} | {
+        c["char"] for c in db["consonants"] if c.get("part") == 1
+    }
 
     jamo_map: dict[str, dict[str, Any]] = strokes_doc.get("jamo", {})
-    if strokes_doc.get("meta", {}).get("count") != 24 or len(jamo_map) != 24:
-        res.fail(f"Expected 24 Jamo in hangul-strokes.json, got meta.count={strokes_doc.get('meta', {}).get('count')}, len={len(jamo_map)}")
-    if set(jamo_map.keys()) != expected_24:
-        res.fail(f"Jamo keys mismatch vs hangul-db.json Part 1: diff={set(jamo_map.keys()) ^ expected_24}")
+    if strokes_doc.get("meta", {}).get("count") != 51 or len(jamo_map) != 51:
+        res.fail(
+            f"Expected 51 Jamo in hangul-strokes.json, got meta.count={strokes_doc.get('meta', {}).get('count')}, len={len(jamo_map)}"
+        )
+    if set(jamo_map.keys()) != expected_51:
+        res.fail(f"Jamo keys mismatch vs U+3131..U+3163: diff={set(jamo_map.keys()) ^ expected_51}")
 
-    for ch in sorted(expected_24):
+    def _validate_stroke_list(
+        label: str,
+        strokes: list[dict[str, Any]],
+        exp_sc: int,
+        min_start_dist: float,
+        min_badge_dist: float,
+        require_part_role: bool = False,
+    ) -> None:
+        if len(strokes) != exp_sc:
+            res.fail(f"{label}: len(strokes)={len(strokes)} != expected {exp_sc}")
+            return
+        badges: list[tuple[float, float]] = []
+        for idx, st in enumerate(strokes, start=1):
+            if st.get("order") != idx:
+                res.fail(f"{label} stroke#{idx}: order={st.get('order')} != {idx}")
+
+            if require_part_role and st.get("partRole") not in ("h", "v"):
+                res.fail(f"{label} stroke#{idx}: missing/invalid partRole={st.get('partRole')!r}")
+
+            sx, sy = st["start"]
+            ex, ey = st["end"]
+            bx, by = st["badge"]
+            arrow = st["arrow"]
+            ax, ay = arrow["x"], arrow["y"]
+
+            if ax != ex or ay != ey:
+                res.fail(f"{label} stroke#{idx}: arrow ({ax},{ay}) != end ({ex},{ey})")
+
+            for name, pt in (("start", (sx, sy)), ("end", (ex, ey)), ("arrow", (ax, ay))):
+                if not (14.0 <= pt[0] <= 86.0 and 14.0 <= pt[1] <= 86.0):
+                    res.fail(f"{label} stroke#{idx}: {name} {pt} outside [14..86]")
+
+            if not (8.0 <= bx <= 92.0 and 8.0 <= by <= 92.0):
+                res.fail(f"{label} stroke#{idx}: badge ({bx},{by}) outside [8..92]")
+
+            try:
+                pts = _extract_svg_path_points(st["d"])
+                for px, py in pts:
+                    if not (14.0 <= px <= 86.0 and 14.0 <= py <= 86.0):
+                        res.fail(f"{label} stroke#{idx}: path point ({px},{py}) outside [14..86]")
+                        break
+            except Exception as exc:
+                res.fail(f"{label} stroke#{idx}: path parse failed: {exc}")
+
+            dist_start = math.hypot(bx - sx, by - sy)
+            if dist_start < min_start_dist - 1e-9:
+                res.fail(f"{label} stroke#{idx}: badge-to-start distance {dist_start:.2f} < {min_start_dist}")
+
+            badges.append((float(bx), float(by)))
+
+        for i in range(len(badges)):
+            for j in range(i + 1, len(badges)):
+                d_bb = math.hypot(badges[i][0] - badges[j][0], badges[i][1] - badges[j][1])
+                if d_bb < min_badge_dist - 1e-9:
+                    res.fail(f"{label}: badge {i+1}..{j+1} distance {d_bb:.2f} < {min_badge_dist}")
+
+    allowed_variant_keys = {"onset_vertical", "onset_horizontal", "onset_mixed", "coda"}
+
+    for ch in sorted(expected_51):
         entry = jamo_map.get(ch)
         if not entry:
             continue
-        is_vowel = ch in part1_vowels
-        db_entry = part1_vowels[ch] if is_vowel else part1_consonants[ch]
-        exp_type = "vowel" if is_vowel else "consonant"
-        exp_layout = db_entry["layout"] if is_vowel else "consonant"
+
+        if ch in all_vowels:
+            db_entry = all_vowels[ch]
+            exp_type = "vowel"
+            exp_layout = db_entry["layout"]
+            exp_sc = int(db_entry["strokes"])
+        elif ch in all_consonants:
+            db_entry = all_consonants[ch]
+            exp_type = "consonant"
+            exp_layout = "consonant"
+            exp_sc = int(db_entry["strokes"])
+        elif ch in double_finals:
+            df_entry = double_finals[ch]
+            exp_type = "double_final"
+            exp_layout = "double_final"
+            exp_sc = sum(int(all_consonants[p]["strokes"]) for p in df_entry["parts"])
+            db_entry = df_entry
+        else:
+            res.fail(f"{ch}: not found in hangul-db.json consonants, vowels, or doubleBatchim")
+            continue
 
         if entry.get("char") != ch:
             res.fail(f"{ch}: entry.char={entry.get('char')!r}")
@@ -1312,56 +1393,38 @@ def run_gate_7(*, a4_html: Path = DEFAULT_A4_HTML) -> GateResult:
 
         sc = entry.get("strokeCount")
         strokes = entry.get("strokes", [])
-        if sc != db_entry["strokes"] or len(strokes) != sc:
-            res.fail(f"{ch}: strokeCount={sc}, len(strokes)={len(strokes)} != db.strokes={db_entry['strokes']}")
+        if sc != exp_sc or len(strokes) != sc:
+            res.fail(f"{ch}: strokeCount={sc}, len(strokes)={len(strokes)} != expected={exp_sc}")
             continue
 
-        badges: list[tuple[float, float]] = []
-        for idx, st in enumerate(strokes, start=1):
-            if st.get("order") != idx:
-                res.fail(f"{ch} stroke#{idx}: order={st.get('order')} != {idx}")
+        is_mixed = exp_type == "vowel" and exp_layout == "mixed"
+        if is_mixed:
+            mc = entry.get("mixedComponents")
+            if mc != db_entry.get("formula"):
+                res.fail(f"{ch}: mixedComponents={mc!r} != db formula={db_entry.get('formula')!r}")
 
-            sx, sy = st["start"]
-            ex, ey = st["end"]
-            bx, by = st["badge"]
-            arrow = st["arrow"]
-            ax, ay = arrow["x"], arrow["y"]
+        is_part1 = ch in part1_chars
+        min_s = 9.0 if is_part1 else 7.5
+        min_b = 13.0 if is_part1 else 8.5
+        _validate_stroke_list(ch, strokes, exp_sc, min_s, min_b, require_part_role=is_mixed)
 
-            if ax != ex or ay != ey:
-                res.fail(f"{ch} stroke#{idx}: arrow ({ax},{ay}) != end ({ex},{ey})")
-
-            for name, pt in (("start", (sx, sy)), ("end", (ex, ey)), ("arrow", (ax, ay))):
-                if not (14.0 <= pt[0] <= 86.0 and 14.0 <= pt[1] <= 86.0):
-                    res.fail(f"{ch} stroke#{idx}: {name} {pt} outside [14..86]")
-
-            if not (8.0 <= bx <= 92.0 and 8.0 <= by <= 92.0):
-                res.fail(f"{ch} stroke#{idx}: badge ({bx},{by}) outside [8..92]")
-
-            try:
-                pts = _extract_svg_path_points(st["d"])
-                for px, py in pts:
-                    if not (14.0 <= px <= 86.0 and 14.0 <= py <= 86.0):
-                        res.fail(f"{ch} stroke#{idx}: path point ({px},{py}) outside [14..86]")
-                        break
-            except Exception as exc:
-                res.fail(f"{ch} stroke#{idx}: path parse failed: {exc}")
-
-            dist_start = math.hypot(bx - sx, by - sy)
-            if dist_start < 9.0 - 1e-9:
-                res.fail(f"{ch} stroke#{idx}: badge-to-start distance {dist_start:.2f} < 9")
-
-            badges.append((float(bx), float(by)))
-
-        for i in range(len(badges)):
-            for j in range(i + 1, len(badges)):
-                d_bb = math.hypot(badges[i][0] - badges[j][0], badges[i][1] - badges[j][1])
-                if d_bb < 13.0 - 1e-9:
-                    res.fail(f"{ch}: badge {i+1}..{j+1} distance {d_bb:.2f} < 13")
+        variants = entry.get("variants")
+        if variants is not None:
+            if not isinstance(variants, dict):
+                res.fail(f"{ch}: variants must be an object")
+            else:
+                for vkey, vstrokes in variants.items():
+                    if vkey not in allowed_variant_keys:
+                        res.fail(f"{ch}: unknown variant key {vkey!r}")
+                        continue
+                    _validate_stroke_list(f"{ch}.{vkey}", vstrokes, exp_sc, 7.5, 8.5, require_part_role=False)
 
     _check_cv_stroke_svgs(a4_html, res)
 
     if res.passed:
-        res.note("All 24 Part 1 Jamo stroke counts, sequential order, safe boxes, arrow endpoints, and badge clearances verified.")
+        res.note(
+            "All 51 Jamo (19 consonants, 21 vowels, 11 double finals), mixed vowel metadata, positional variants, safe boxes, arrow endpoints, and badge clearances verified."
+        )
     return res
 
 
