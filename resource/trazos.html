@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description"
+    content="Visor interactivo del orden de trazos en hangul: escribe o pega cualquier palabra en coreano y observa cada trazo paso a paso, 100% en español.">
+  <title>Orden de trazos del Hangul | Vamos Coreano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../css/token.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/trazos.css">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://vamoscoreano.link/resource/trazos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vamos Coreano">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://vamoscoreano.link/resource/trazos.html">
+  <meta property="og:title" content="Orden de trazos del Hangul | Vamos Coreano">
+  <meta property="og:description"
+    content="Pega cualquier palabra en hangul (hasta 10 caracteres) y mira el orden oficial de cada trazo con velocidad ajustable, pausa y guía por colores.">
+  <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orden de trazos del Hangul | Vamos Coreano">
+  <meta name="twitter:description"
+    content="Pega cualquier palabra en hangul (hasta 10 caracteres) y mira el orden oficial de cada trazo con velocidad ajustable, pausa y guía por colores.">
+  <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
+</head>
+
+<body>
+  <div id="bar"></div>
+  <div class="bg" aria-hidden="true">
+    <i class="orb"></i>
+    <i class="orb"></i>
+    <i class="orb"></i>
+  </div>
+
+  <header>
+    <div class="w">
+      <a class="logo" href="../index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span
+          class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Principal">
+        <a href="../about.html">Nosotros</a>
+        <a href="../class.html">Cursos</a>
+        <a href="../resource.html" class="on" aria-current="page">Recursos</a>
+        <a href="../practica.html">Práctica</a>
+        <a href="../contact.html">Contacto</a>
+        <a href="../join.html" class="nav-cta-pill">Únete</a>
+      </nav>
+      <button type="button" id="th" aria-label="Cambiar tema claro u oscuro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="tz-main">
+    <div class="sub-bar">
+      <div class="w sub-bar-inner">
+        <a href="../resource.html" class="sub-bar-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Volver a Recursos</span>
+        </a>
+
+        <nav class="sub-bar-nav" aria-label="Serie de Hangul">
+          <a href="hangul1.html" class="sub-bar-tab">Parte I</a>
+          <a href="hangul2.html" class="sub-bar-tab">Parte II</a>
+          <a href="hangul3.html" class="sub-bar-tab">Parte III</a>
+          <a href="trazos.html" class="sub-bar-tab is-current" aria-current="page">Trazos</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="w tz-wrap">
+      <section id="tz-hero" class="tz-hero" aria-labelledby="tz-title">
+        <span class="tz-badge">LABORATORIO DE ESCRITURA · 51 BLOQUES</span>
+        <h1 id="tz-title" class="tz-title">Orden de trazos en hangul, paso a paso.</h1>
+        <p class="tz-lead">
+          Escribe o pega cualquier palabra en coreano (hasta 10 caracteres) y observa cómo se construye cada sílaba
+          siguiendo el orden oficial de trazos, sin depender del inglés ni de romanizaciones.
+        </p>
+        <nav class="tz-index" aria-label="Secciones del visor de trazos">
+          <a href="#tz-query" class="tz-index-link"><span class="tz-index-num">01</span><span>Tu palabra</span></a>
+          <a href="#tz-viewer" class="tz-index-link"><span class="tz-index-num">02</span><span>Escenario animado</span></a>
+          <a href="#tz-guide" class="tz-index-link"><span class="tz-index-num">03</span><span>Las 6 estructuras</span></a>
+        </nav>
+      </section>
+
+      <section id="tz-query" class="tz-section" aria-labelledby="tz-query-title">
+        <div class="tz-sec-head">
+          <div>
+            <span class="tz-sec-kicker">01 · Consulta una palabra</span>
+            <h2 id="tz-query-title" class="tz-sec-title">Escribe o pega en hangul</h2>
+            <p class="tz-sec-desc">
+              Acepta sílabas completas (con o sin consonante final) y letras sueltas, desde 1 hasta 10 caracteres sin
+              espacios.
+            </p>
+          </div>
+        </div>
+
+        <div class="tz-query-card">
+          <form id="tz-form" class="tz-form" novalidate>
+            <label for="tz-input" class="sr-only">Palabra o letras en hangul (de 1 a 10 caracteres)</label>
+            <div class="tz-input-row">
+              <input id="tz-input" class="tz-input" type="text" lang="ko" value="한국어"
+                placeholder="Escribe o pega en hangul (ej. 한국어)" autocomplete="off" autocorrect="off"
+                autocapitalize="off" spellcheck="false" aria-describedby="tz-input-hint tz-error">
+              <button id="tz-submit-btn" type="button" class="tz-btn-primary">
+                <span>Visualiza</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </button>
+            </div>
+            <p id="tz-input-hint" class="tz-input-hint">
+              Solo caracteres en hangul (<span lang="ko">가–힣</span> y letras sueltas <span lang="ko">ㄱ–ㅣ</span>), sin
+              espacios ni puntuación.
+            </p>
+            <p id="tz-error" class="tz-error" role="alert" hidden></p>
+          </form>
+
+          <div class="tz-presets-wrap">
+            <span class="tz-presets-label">Prueba rápido las 6 estructuras y casos reales:</span>
+            <div id="tz-presets" class="tz-presets" role="group" aria-label="Ejemplos rápidos en hangul">
+              <button type="button" class="tz-preset-btn" data-word="가" aria-label="Visualiza 가"><span lang="ko">가</span></button>
+              <button type="button" class="tz-preset-btn" data-word="고" aria-label="Visualiza 고"><span lang="ko">고</span></button>
+              <button type="button" class="tz-preset-btn" data-word="과" aria-label="Visualiza 과"><span lang="ko">과</span></button>
+              <button type="button" class="tz-preset-btn" data-word="한" aria-label="Visualiza 한"><span lang="ko">한</span></button>
+              <button type="button" class="tz-preset-btn" data-word="공" aria-label="Visualiza 공"><span lang="ko">공</span></button>
+              <button type="button" class="tz-preset-btn" data-word="광" aria-label="Visualiza 광"><span lang="ko">광</span></button>
+              <button type="button" class="tz-preset-btn" data-word="한국어" aria-label="Visualiza 한국어"><span lang="ko">한국어</span></button>
+              <button type="button" class="tz-preset-btn" data-word="닭" aria-label="Visualiza 닭"><span lang="ko">닭</span></button>
+              <button type="button" class="tz-preset-btn" data-word="맑다" aria-label="Visualiza 맑다"><span lang="ko">맑다</span></button>
+              <button type="button" class="tz-preset-btn" data-word="괜찮아" aria-label="Visualiza 괜찮아"><span lang="ko">괜찮아</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tz-viewer" class="tz-section" aria-labelledby="tz-stage-title">
+        <div class="tz-sec-head">
+          <div>
+            <span class="tz-sec-kicker">02 · Escenario de trazos</span>
+            <h2 id="tz-stage-title" class="tz-sec-title">Observa y controla cada trazo</h2>
+            <p class="tz-sec-desc">
+              Toca cualquier sílaba o letra para repetir solo ese bloque. Usa las flechas o los botones para avanzar y
+              retroceder trazo por trazo.
+            </p>
+          </div>
+        </div>
+
+        <div class="tz-viewer-shell">
+          <div class="tz-controls" aria-label="Controles de reproducción">
+            <div class="tz-control-group">
+              <button id="tz-play-btn" type="button" class="tz-ctrl-btn is-primary">Reproduce</button>
+              <button id="tz-restart-btn" type="button" class="tz-ctrl-btn">Reinicia</button>
+              <button id="tz-prev-btn" type="button" class="tz-ctrl-btn">Retrocede</button>
+              <button id="tz-next-btn" type="button" class="tz-ctrl-btn">Avanza</button>
+            </div>
+
+            <div class="tz-control-group tz-speed-group" role="radiogroup" aria-label="Velocidad de animación">
+              <span class="tz-ctrl-label">Velocidad:</span>
+              <button type="button" class="tz-chip-btn" role="radio" aria-checked="false" data-speed="0.5">0.5×</button>
+              <button type="button" class="tz-chip-btn" role="radio" aria-checked="true" data-speed="1">1×</button>
+              <button type="button" class="tz-chip-btn" role="radio" aria-checked="false" data-speed="1.5">1.5×</button>
+              <button type="button" class="tz-chip-btn" role="radio" aria-checked="false" data-speed="2">2×</button>
+            </div>
+
+            <div class="tz-control-group">
+              <button id="tz-numbers-btn" type="button" class="tz-chip-btn" aria-pressed="true">Números</button>
+              <button id="tz-colors-btn" type="button" class="tz-chip-btn" aria-pressed="false">Colores por parte</button>
+            </div>
+          </div>
+
+          <div id="tz-legend" class="tz-legend" hidden>
+            <span class="tz-legend-item">
+              <span class="tz-legend-dot is-cho" aria-hidden="true"></span>
+              <span>Consonante inicial</span>
+            </span>
+            <span class="tz-legend-item">
+              <span class="tz-legend-dot is-jung" aria-hidden="true"></span>
+              <span>Vocal</span>
+            </span>
+            <span class="tz-legend-item">
+              <span class="tz-legend-dot is-jong" aria-hidden="true"></span>
+              <span>Consonante final (<span lang="ko">받침</span>)</span>
+            </span>
+          </div>
+
+          <p id="tz-status" class="tz-status" aria-live="polite">Preparando el visor de trazos…</p>
+
+          <div id="tz-stage" class="tz-stage">
+            <div class="tz-loading-box">Cargando los 51 trazos oficiales del Hangul…</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tz-guide" class="tz-section" aria-labelledby="tz-guide-title">
+        <div class="tz-sec-head">
+          <div>
+            <span class="tz-sec-kicker">03 · Geometría del Hangul</span>
+            <h2 id="tz-guide-title" class="tz-sec-title">Las 6 estructuras de la sílaba en hangul</h2>
+            <p class="tz-sec-desc">
+              Todas las sílabas del coreano encajan dentro de un mismo cuadrado invisible según la orientación de la
+              vocal y la presencia de consonante final.
+            </p>
+          </div>
+        </div>
+
+        <div class="tz-guide-grid">
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Sin consonante final · CV</span>
+            <h3 class="tz-guide-name"><span lang="ko">가</span> · Vocal vertical a la derecha</h3>
+            <p class="tz-guide-copy">
+              La consonante inicial va a la izquierda y las vocales verticales (<span lang="ko">ㅏ, ㅓ, ㅣ</span>) se
+              acomodan a la derecha.
+            </p>
+          </article>
+
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Sin consonante final · CV</span>
+            <h3 class="tz-guide-name"><span lang="ko">고</span> · Vocal horizontal debajo</h3>
+            <p class="tz-guide-copy">
+              La consonante inicial ocupa la mitad superior y las vocales horizontales (<span lang="ko">ㅗ, ㅜ, ㅡ</span>)
+              se extienden debajo.
+            </p>
+          </article>
+
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Sin consonante final · CV</span>
+            <h3 class="tz-guide-name"><span lang="ko">과</span> · Vocal compuesta envolvente</h3>
+            <p class="tz-guide-copy">
+              Las vocales mixtas (<span lang="ko">ㅘ, ㅝ, ㅢ</span>) envuelven la consonante inicial por debajo y por la
+              derecha al mismo tiempo.
+            </p>
+          </article>
+
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Con consonante final · CVC</span>
+            <h3 class="tz-guide-name"><span lang="ko">한</span> · Vertical + cierre inferior</h3>
+            <p class="tz-guide-copy">
+              La parte superior mantiene la pareja izquierda-derecha y la consonante final (<span lang="ko">받침</span>)
+              cierra toda la base del bloque.
+            </p>
+          </article>
+
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Con consonante final · CVC</span>
+            <h3 class="tz-guide-name"><span lang="ko">공</span> · Tres pisos verticales</h3>
+            <p class="tz-guide-copy">
+              Inicial arriba, vocal horizontal en el centro y consonante final en la base, equilibradas en tres niveles.
+            </p>
+          </article>
+
+          <article class="tz-guide-card">
+            <span class="tz-guide-tag">Con consonante final · CVC</span>
+            <h3 class="tz-guide-name"><span lang="ko">광</span> · Envolvente + cierre inferior</h3>
+            <p class="tz-guide-copy">
+              La vocal compuesta rodea la inicial arriba mientras la consonante final sencilla o doble (<span lang="ko">닭</span>)
+              sostiene el conjunto abajo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tz-next" class="tz-relay" aria-label="Siguiente paso">
+        <div class="tz-relay-copy">
+          <span class="tz-relay-kicker">Sigue practicando · Serie Hangul</span>
+          <p class="tz-relay-title">¿Quieres repasar sonidos, reglas y lectura por niveles?</p>
+          <p class="tz-relay-note">Explora las tres partes interactivas de Hangul o descarga el cuaderno imprimible.</p>
+        </div>
+        <div class="tz-relay-actions">
+          <a href="hangul1.html" class="b p">
+            <span>Explora Hangul 1</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="cuaderno-hangul-1.html" class="b">
+            <span>Descarga el cuaderno</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p>© 2026 Vamos Coreano. Todos los derechos reservados.<br>
+        Diseñado para el mundo hispanohablante.</p>
+    </div>
+  </footer>
+
+  <script src="../data/hangul-strokes.js"></script>
+  <script src="../js/trazos-engine.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+
+</html>
