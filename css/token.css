@@ -141,7 +141,6 @@
 /* 2. Mobile (760px and below) */
 @media (max-width: 760px) {
   :root {
-    --header-h:        0px;
     --space-section-y: var(--s8);
   }
 }

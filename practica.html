@@ -55,12 +55,11 @@
       <a class="logo" href="index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span
           class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
       <nav aria-label="Principal">
-        <a href="about.html">Nosotros</a>
-        <a href="class.html">Cursos</a>
-        <a href="resource.html">Recursos</a>
         <a href="practica.html" class="on" aria-current="page">Práctica</a>
-        <a href="contact.html">Contacto</a>
-        <a href="join.html" class="nav-cta-pill">Únete</a>
+        <a href="resource.html">Recursos</a>
+        <a href="articulos.html">Artículos</a>
+        <a href="class.html">Clases</a>
+        <a href="resource/hangul1.html" class="nav-cta-pill">Aprende</a>
       </nav>
       <button type="button" id="th" aria-label="Cambiar tema claro u oscuro">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -69,6 +68,9 @@
           <path
             d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
         </svg>
+      </button>
+      <button type="button" class="stripe-burger" aria-label="Abre el menú" aria-expanded="false">
+        <span class="stripe-burger-box" aria-hidden="true"><span class="stripe-burger-line"></span><span class="stripe-burger-line"></span><span class="stripe-burger-line"></span></span>
       </button>
     </div>
   </header>
@@ -87,18 +89,48 @@
       </div>
     </section>
 
-    <!-- [Sección 2] Catálogo de Módulos Interactivos -->
+    <!-- [Sección 2] 무엇을 찾는지 먼저 묻는다. 고르면 아래 목록에 맞는 카드만 남는다 -->
+    <section class="elige" aria-labelledby="practica-elige">
+      <div class="w">
+        <h2 id="practica-elige" class="elige-title rv">¿Qué quieres practicar?</h2>
+        <div class="elige-opts rv" style="--d:1">
+          <button type="button" class="elige-opt" data-elige="hangul" aria-pressed="false">
+            <strong>Leer y escribir hangul</strong>
+            <small>Letras, batchim y orden de trazos</small>
+          </button>
+          <button type="button" class="elige-opt" data-elige="vocabulario" aria-pressed="false">
+            <strong>Vocabulario</strong>
+            <small>1.500 palabras de TOPIK I</small>
+          </button>
+          <button type="button" class="elige-opt" data-elige="particulas" aria-pressed="false">
+            <strong>Partículas</strong>
+            <small>10 familias y 180 frases</small>
+          </button>
+          <button type="button" class="elige-opt" data-elige="hanja" aria-pressed="false">
+            <strong>Hanja</strong>
+            <small>150 caracteres y sus palabras</small>
+          </button>
+        </div>
+        <button type="button" class="elige-todo" data-elige="">Ver todo</button>
+      </div>
+    </section>
+
+    <!-- [Sección 3] Catálogo de Módulos Interactivos -->
     <section id="practica-modulos" class="pr-modules-section" aria-labelledby="practica-modulos-title">
       <div class="w pr-modules-wrap">
         <div class="pr-section-head">
-          <span class="pr-section-kicker">Módulos disponibles</span>
-          <h2 id="practica-modulos-title" class="h2-bar rv">Elige cómo entrenar</h2>
+          <h2 id="practica-modulos-title" class="h2-bar rv" tabindex="-1" data-elige-heading>Todas las prácticas</h2>
           <p>Herramientas prácticas diseñadas 100% para hispanohablantes. Entra y practica al instante.</p>
         </div>
 
-        <div class="pr-card-grid">
+        <div class="elige-status" data-elige-status>
+          <p role="status" data-elige-label>Todo (5)</p>
+          <button type="button" class="elige-todo" data-elige="" hidden>Ver todo</button>
+        </div>
+
+        <div class="pr-card-grid" data-elige-list>
           <!-- [01] Quiz y Memoria (Activo) -->
-          <a href="practica/quiz.html" class="pr-card pr-card-live rv" style="--d:1">
+          <a href="practica/quiz.html" data-tema="vocabulario particulas" class="pr-card pr-card-live rv" style="--d:1">
             <span class="pr-card-watermark" aria-hidden="true" lang="ko">퀴즈</span>
 
             <div class="pr-card-top">
@@ -133,7 +165,7 @@
           </a>
 
           <!-- [02] Laboratorio de Hangul (Activo · enlace canónico a resource/hangul1.html) -->
-          <a href="resource/hangul1.html" class="pr-card pr-card-live rv" style="--d:2">
+          <a href="resource/hangul1.html" data-tema="hangul" class="pr-card pr-card-live rv" style="--d:2">
             <span class="pr-card-watermark" aria-hidden="true" lang="ko">한글</span>
 
             <div class="pr-card-top">
@@ -169,7 +201,7 @@
           </a>
 
           <!-- [03] Laboratorio de Partículas (Activo · enlace canónico a resource/particulas.html) -->
-          <a href="resource/particulas.html" class="pr-card pr-card-live rv" style="--d:3">
+          <a href="resource/particulas.html" data-tema="particulas" class="pr-card pr-card-live rv" style="--d:3">
             <span class="pr-card-watermark" aria-hidden="true" lang="ko">조사</span>
 
             <div class="pr-card-top">
@@ -204,7 +236,7 @@
           </a>
 
           <!-- [04] Orden de trazos del Hangul (Activo · enlace canónico a resource/trazos.html) -->
-          <a href="resource/trazos.html" class="pr-card pr-card-live rv" style="--d:4">
+          <a href="resource/trazos.html" data-tema="hangul" class="pr-card pr-card-live rv" style="--d:4">
             <span class="pr-card-watermark" aria-hidden="true" lang="ko">획순</span>
 
             <div class="pr-card-top">
@@ -238,7 +270,7 @@
           </a>
 
           <!-- [05] Aprende hanja (Piloto) -->
-          <a href="practica/hanja.html" class="pr-card pr-card-live rv" style="--d:5">
+          <a href="practica/hanja.html" data-tema="hanja" class="pr-card pr-card-live rv" style="--d:5">
             <span class="pr-card-watermark" aria-hidden="true" lang="ko">한자</span>
 
             <div class="pr-card-top">
@@ -285,6 +317,7 @@
   </footer>
 
   <script src="js/practica.js"></script>
+  <script src="js/elige.js"></script>
   <script src="js/nav.js"></script>
 </body>
 

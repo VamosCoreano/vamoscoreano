@@ -1,5 +1,5 @@
 /* ==========================================================================
-   js/nav.js — 모바일 라이트모드 강제 + Stripe 스타일 플로팅 햄버거 & 풀스크린 익스팬드 메뉴
+   js/nav.js — 모바일 라이트모드 강제 + ☰ 메뉴 (데스크톱 드롭다운 / 모바일 풀스크린)
    ========================================================================== */
 (function () {
   const d = document.documentElement;
@@ -62,207 +62,147 @@
     });
   }
 
-  // [Task 2 & 3] 스트라이프 스타일 플로팅 햄버거 버튼 및 익스팬드 풀스크린 메뉴 자동 마운트
-  function mountStripeMobileNav() {
-    if (document.querySelector(".stripe-burger")) return;
+  // ☰ 메뉴. 버튼은 각 페이지 헤더에 있고, 내용은 아래 두 목록에서만 고친다.
+  // - 데스크톱: 상단에 없는 페이지(MORE_LINKS)만 드롭다운으로 연다.
+  // - 모바일: 상단에서 숨긴 MAIN_LINKS 와 MORE_LINKS 를 풀스크린 시트로 연다.
+  const MAIN_LINKS = [
+    { label: "Práctica", href: "practica.html", desc: "Juega y ponte a prueba con lo que ya sabes." },
+    { label: "Recursos", href: "resource.html", desc: "Descarga PDF y consulta vocabulario." },
+    { label: "Artículos", href: "articulos.html", desc: "Lee sobre Corea y su cultura." },
+    { label: "Clases", href: "class.html", desc: "Estudia en vivo con un profesor." }
+  ];
+  const MORE_LINKS = [
+    { label: "Nosotros", href: "about.html", desc: "Quiénes somos" },
+    { label: "Contacto", href: "contact.html", desc: "Escríbenos tus dudas" },
+    { label: "Únete", href: "join.html", desc: "Comunidad en Discord, muy pronto" }
+  ];
 
-    const currentPath = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    const logoHref = document.querySelector("header .logo")?.getAttribute("href") || "index.html";
-    const basePrefix = logoHref.startsWith("/") ? "/" : logoHref.startsWith("../") ? "../" : "";
-    const activeNavHref = document.querySelector("header nav a.on")?.getAttribute("href") || "";
+  function mountMenu() {
+    const header = document.querySelector("header");
+    const burger = header && header.querySelector(".stripe-burger");
+    const logo = header && header.querySelector(".logo");
+    if (!burger || !logo || document.getElementById("nav-sheet")) return;
 
-    // 1. 우측 상단 둥둥 떠 있는 햄버거 버튼 생성
-    const burger = document.createElement("button");
-    burger.type = "button";
-    burger.className = "stripe-burger";
-    burger.setAttribute("aria-label", "Abre el menú de navegación");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-controls", "stripe-mobile-sheet");
+    const basePrefix = (logo.getAttribute("href") || "").replace(/index\.html$/, "");
+    const pageName = path => (path.split("/").pop() || "index.html").replace(/\.html$/, "").toLowerCase();
+    const activeHref = header.querySelector("nav a.on")?.getAttribute("href") || location.pathname;
+    const svgNS = "http://www.w3.org/2000/svg";
 
-    const box = document.createElement("span");
-    box.className = "stripe-burger-box";
-    box.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 3; i++) {
-      const line = document.createElement("span");
-      line.className = "stripe-burger-line";
-      box.appendChild(line);
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
     }
-    burger.appendChild(box);
 
-    // 2. 햄버거에서 화면 전체로 익스팬드되는 풀스크린 메뉴 시트 생성
-    const sheet = document.createElement("aside");
-    sheet.className = "stripe-sheet";
-    sheet.id = "stripe-mobile-sheet";
+    function icon(className, d) {
+      const svg = document.createElementNS(svgNS, "svg");
+      const attrs = {
+        class: className, width: "18", height: "18", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+        "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true"
+      };
+      Object.entries(attrs).forEach(([key, value]) => svg.setAttribute(key, value));
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function menuLink(item, className) {
+      const a = el("a", className);
+      a.href = basePrefix + item.href;
+      if (pageName(activeHref) === pageName(item.href)) {
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+      }
+      const copy = el("span", "nav-link-copy");
+      copy.append(el("strong", "", item.label), el("small", "", item.desc));
+      a.appendChild(copy);
+      return a;
+    }
+
+    /* 1. 데스크톱 드롭다운 (버튼 바로 뒤에 두어 Tab 순서가 이어진다) */
+    const panel = el("ul", "nav-panel");
+    panel.id = "nav-panel";
+    panel.setAttribute("aria-label", "Más páginas");
+    panel.hidden = true;
+    MORE_LINKS.forEach(item => {
+      const li = el("li");
+      li.appendChild(menuLink(item, "nav-panel-link"));
+      panel.appendChild(li);
+    });
+    burger.after(panel);
+
+    /* 2. 모바일 풀스크린 시트 */
+    const sheet = el("aside", "stripe-sheet");
+    sheet.id = "nav-sheet";
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-modal", "true");
     sheet.setAttribute("aria-label", "Menú de navegación");
     sheet.setAttribute("aria-hidden", "true");
     sheet.inert = true;
 
-    // 상단 영역 (로고 복제 + 접근성 닫기 버튼)
-    const topBar = document.createElement("div");
-    topBar.className = "stripe-sheet-top";
-    const origLogo = document.querySelector("header .logo");
-    if (origLogo) {
-      const logoClone = origLogo.cloneNode(true);
-      topBar.appendChild(logoClone);
-    } else {
-      const fallbackLogo = document.createElement("a");
-      fallbackLogo.className = "logo";
-      fallbackLogo.href = basePrefix + "index.html";
-      fallbackLogo.setAttribute("aria-label", "Vamos Coreano");
-      const w1 = document.createElement("span");
-      w1.className = "logo-vamos";
-      w1.textContent = "vamos";
-      const w2 = document.createElement("span");
-      w2.className = "logo-coreano";
-      w2.textContent = "coreano";
-      const dot = document.createElement("span");
-      dot.className = "logo-dot";
-      dot.setAttribute("aria-hidden", "true");
-      fallbackLogo.append(w1, w2, dot);
-      topBar.appendChild(fallbackLogo);
-    }
-
-    const svgNS = "http://www.w3.org/2000/svg";
-    const closeBtn = document.createElement("button");
+    const closeBtn = el("button", "stripe-sheet-close");
     closeBtn.type = "button";
-    closeBtn.className = "stripe-sheet-close";
     closeBtn.setAttribute("aria-label", "Cierra el menú");
-    const closeSvg = document.createElementNS(svgNS, "svg");
-    closeSvg.setAttribute("width", "18");
-    closeSvg.setAttribute("height", "18");
-    closeSvg.setAttribute("viewBox", "0 0 24 24");
-    closeSvg.setAttribute("fill", "none");
-    closeSvg.setAttribute("stroke", "currentColor");
-    closeSvg.setAttribute("stroke-width", "2.4");
-    closeSvg.setAttribute("stroke-linecap", "round");
-    closeSvg.setAttribute("stroke-linejoin", "round");
-    closeSvg.setAttribute("aria-hidden", "true");
-    const closePath = document.createElementNS(svgNS, "path");
-    closePath.setAttribute("d", "M18 6 6 18M6 6l12 12");
-    closeSvg.appendChild(closePath);
-    closeBtn.appendChild(closeSvg);
-    topBar.appendChild(closeBtn);
+    closeBtn.appendChild(icon("", "M18 6 6 18M6 6l12 12"));
 
-    // 중앙 메뉴 리스트 (Nosotros, Cursos, Recursos, Práctica, Contacto)
-    const menuItems = [
-      { label: "Nosotros", href: "about.html" },
-      { label: "Cursos", href: "class.html" },
-      { label: "Recursos", href: "resource.html" },
-      { label: "Práctica", href: "practica.html" },
-      { label: "Contacto", href: "contact.html" }
-    ];
+    const topBar = el("div", "stripe-sheet-top");
+    topBar.append(logo.cloneNode(true), closeBtn);
 
-    const ul = document.createElement("ul");
-    ul.className = "stripe-sheet-nav";
-
-    menuItems.forEach((item, idx) => {
-      const li = document.createElement("li");
-      li.className = "stripe-sheet-item";
+    const mainList = el("ul", "stripe-sheet-nav");
+    MAIN_LINKS.forEach((item, idx) => {
+      const li = el("li", "stripe-sheet-item");
       li.style.setProperty("--m", String(idx));
-
-      const isActive = currentPath === item.href || activeNavHref.endsWith(item.href);
-      const a = document.createElement("a");
-      a.className = "stripe-sheet-link" + (isActive ? " is-active" : "");
-      a.href = basePrefix + item.href;
-      if (isActive) {
-        a.setAttribute("aria-current", "page");
-      }
-
-      const textSpan = document.createElement("span");
-      textSpan.textContent = item.label;
-
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("class", "stripe-sheet-chevron");
-      svg.setAttribute("width", "18");
-      svg.setAttribute("height", "18");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2.4");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.setAttribute("stroke-linejoin", "round");
-      svg.setAttribute("aria-hidden", "true");
-
-      const path = document.createElementNS(svgNS, "path");
-      path.setAttribute("d", "m9 18 6-6-6-6");
-      svg.appendChild(path);
-
-      a.append(textSpan, svg);
+      const a = menuLink(item, "stripe-sheet-link");
+      a.appendChild(icon("stripe-sheet-chevron", "m9 18 6-6-6-6"));
       li.appendChild(a);
-      ul.appendChild(li);
+      mainList.appendChild(li);
     });
 
-    const upperWrap = document.createElement("div");
-    upperWrap.setAttribute("role", "navigation");
-    upperWrap.setAttribute("aria-label", "Navegación móvil");
-    upperWrap.append(topBar, ul);
+    const moreList = el("ul", "stripe-sheet-bottom");
+    MORE_LINKS.forEach(item => {
+      const li = el("li");
+      li.appendChild(menuLink(item, "stripe-sheet-more"));
+      moreList.appendChild(li);
+    });
 
-    // 하단 영역: 스트라이프 스타일 카탈로그 카드 + 2단 풀사이즈 CTA 버튼
-    const bottomWrap = document.createElement("div");
-    bottomWrap.className = "stripe-sheet-bottom";
+    const upperWrap = el("div");
+    upperWrap.append(topBar, mainList);
+    sheet.append(upperWrap, moreList);
+    document.body.appendChild(sheet);
 
-    const promoBox = document.createElement("a");
-    promoBox.className = "stripe-promo-box";
-    promoBox.href = basePrefix + "class.html";
-    const promoTitle = document.createElement("strong");
-    promoTitle.className = "stripe-promo-title";
-    promoTitle.textContent = "Descubre todos los cursos";
-    const promoDesc = document.createElement("span");
-    promoDesc.className = "stripe-promo-desc";
-    promoDesc.textContent = "Explora nuestro programa completo diseñado 100% para hispanohablantes.";
-    promoBox.append(promoTitle, promoDesc);
+    const focusables = [...sheet.querySelectorAll("a[href], button")];
+    const isSheetOpen = () => document.body.classList.contains("menu-open");
 
-    const ctaStack = document.createElement("div");
-    ctaStack.className = "stripe-cta-stack";
+    function setButton(open) {
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Cierra el menú" : "Abre el menú");
+    }
 
-    const primaryBtn = document.createElement("a");
-    primaryBtn.className = "stripe-btn-primary";
-    primaryBtn.href = basePrefix + "join.html";
-    primaryBtn.textContent = "Únete a la comunidad ›";
-
-    const secondaryBtn = document.createElement("a");
-    secondaryBtn.className = "stripe-btn-secondary";
-    secondaryBtn.href = basePrefix + "contact.html";
-    secondaryBtn.textContent = "Habla con nosotros";
-
-    ctaStack.append(primaryBtn, secondaryBtn);
-    bottomWrap.append(promoBox, ctaStack);
-
-    sheet.append(upperWrap, bottomWrap);
-    document.body.append(burger, sheet);
-
-    const sheetLinks = [...sheet.querySelectorAll("a[href]")];
-    const focusables = [...sheet.querySelectorAll("a[href], button:not([disabled])")];
+    function syncButtonTarget() {
+      burger.setAttribute("aria-controls", mobileMQ.matches ? sheet.id : panel.id);
+    }
 
     // 배경 요소 inert 격리/복원 (기존에 inert였던 요소는 보존)
     function setBackgroundInert(open) {
-      [...document.body.children].forEach(el => {
-        if (el === burger || el === sheet || el.tagName === "SCRIPT") return;
+      [...document.body.children].forEach(node => {
+        if (node === sheet || node.tagName === "SCRIPT") return;
         if (open) {
-          if (!el.inert) {
-            el.inert = true;
-            el.dataset.menuInert = "1";
+          if (!node.inert) {
+            node.inert = true;
+            node.dataset.menuInert = "1";
           }
-        } else if (el.dataset.menuInert === "1") {
-          el.inert = false;
-          delete el.dataset.menuInert;
+        } else if (node.dataset.menuInert === "1") {
+          node.inert = false;
+          delete node.dataset.menuInert;
         }
       });
     }
 
-    // 열기/닫기 상태 제어 함수
-    function setMenuOpen(open, { restoreFocus = false } = {}) {
+    function setSheetOpen(open, { restoreFocus = false } = {}) {
       document.body.classList.toggle("menu-open", open);
-      burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "Cierra el menú de navegación" : "Abre el menú de navegación");
-      burger.inert = open;
-      if (open) {
-        burger.setAttribute("aria-hidden", "true");
-      } else {
-        burger.removeAttribute("aria-hidden");
-      }
+      setButton(open);
       sheet.setAttribute("aria-hidden", String(!open));
       sheet.inert = !open;
       setBackgroundInert(open);
@@ -276,55 +216,62 @@
       }
     }
 
+    function setPanelOpen(open, { restoreFocus = false } = {}) {
+      if (panel.hidden === !open) return;
+      panel.hidden = !open;
+      setButton(open);
+      if (restoreFocus) burger.focus({ preventScroll: true });
+    }
+
     burger.addEventListener("click", () => {
-      const isOpen = document.body.classList.contains("menu-open");
-      setMenuOpen(!isOpen, { restoreFocus: isOpen });
+      if (mobileMQ.matches) setSheetOpen(true);
+      else setPanelOpen(panel.hidden);
+    });
+    closeBtn.addEventListener("click", () => setSheetOpen(false, { restoreFocus: true }));
+    sheet.addEventListener("click", e => {
+      if (e.target.closest("a[href]")) setSheetOpen(false);
     });
 
-    closeBtn.addEventListener("click", () => {
-      setMenuOpen(false, { restoreFocus: true });
+    // 드롭다운: 바깥을 누르거나 포커스가 나가면 닫는다
+    document.addEventListener("click", e => {
+      if (!panel.contains(e.target) && !burger.contains(e.target)) setPanelOpen(false);
     });
-
-    sheetLinks.forEach(link => {
-      link.addEventListener("click", () => setMenuOpen(false));
+    panel.addEventListener("focusout", e => {
+      if (e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget !== burger) setPanelOpen(false);
     });
 
     document.addEventListener("keydown", e => {
-      if (!document.body.classList.contains("menu-open")) return;
-
       if (e.key === "Escape") {
-        e.preventDefault();
-        setMenuOpen(false, { restoreFocus: true });
+        if (!panel.hidden) setPanelOpen(false, { restoreFocus: true });
+        if (isSheetOpen()) {
+          e.preventDefault();
+          setSheetOpen(false, { restoreFocus: true });
+        }
         return;
       }
+      if (e.key !== "Tab" || !isSheetOpen()) return;
 
-      if (e.key === "Tab") {
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        const active = document.activeElement;
-
-        if (e.shiftKey) {
-          if (active === first || !focusables.includes(active)) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (active === last || !focusables.includes(active)) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !focusables.includes(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !focusables.includes(active))) {
+        e.preventDefault();
+        first.focus();
       }
     });
 
-    // 화면이 데스크톱 크기(>760px)로 넓어지면 열린 모바일 메뉴 자동 닫기
-    if (mobileMQ.addEventListener) {
-      mobileMQ.addEventListener("change", e => {
-        if (!e.matches && document.body.classList.contains("menu-open")) {
-          setMenuOpen(false);
-        }
-      });
-    }
+    // 화면 폭이 760px 경계를 넘으면 열린 메뉴를 닫는다
+    const onViewportChange = () => {
+      if (isSheetOpen()) setSheetOpen(false);
+      setPanelOpen(false);
+      syncButtonTarget();
+    };
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", onViewportChange);
+    else if (mobileMQ.addListener) mobileMQ.addListener(onViewportChange);
+    syncButtonTarget();
   }
 
   /* ==========================================================================
@@ -375,7 +322,7 @@
   }
 
   function initNavigation() {
-    mountStripeMobileNav();
+    mountMenu();
     mountSubBarSoonToast();
   }
 

@@ -101,7 +101,7 @@
   }
 }
 
-/* ---------- [Sección 2] Catálogo de Módulos Interactivos ---------- */
+/* ---------- [Sección 3] Catálogo de Módulos Interactivos ---------- */
 .pr-modules-section {
   padding: var(--s6) 0 var(--s14);
 }
@@ -115,16 +115,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--s1);
-  margin-bottom: var(--s5);
-}
-
-.pr-section-kicker {
-  font-family: var(--font-head);
-  font-size: var(--fs-micro);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
+  margin-bottom: var(--s3);
 }
 
 .pr-section-head h2 {
@@ -159,6 +150,10 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
+}
+
+.pr-card[hidden] {
+  display: none;
 }
 
 /* Tarjeta Activa: Quiz y Memoria */

@@ -59,10 +59,10 @@
   if (!filterBar || !feed) return;
 
   const dropdowns = [...filterBar.querySelectorAll(".res-dropdown")];
-  const cards = [...feed.querySelectorAll(".res-card-wrap")].map((el, index) => ({
+  // 준비 중인 카드(data-status="soon")는 숨긴 채로 두고 필터에서도 뺀다
+  const cards = [...feed.querySelectorAll('.res-card-wrap:not([data-status="soon"])')].map((el, index) => ({
     el,
     index,
-    isSoon: el.dataset.status === "soon",
     levels: (el.dataset.level || "").toLowerCase().split(/[\s,]+/).filter(Boolean),
     type: (el.dataset.type || "").toLowerCase(),
     timestamp: Date.parse(el.dataset.date || "") || 0
@@ -73,6 +73,8 @@
   const chipsEl = document.getElementById("res-active-chips");
   const emptyEl = document.getElementById("res-empty");
   const emptyResetBtn = document.getElementById("res-empty-reset");
+  const eligeButtons = [...document.querySelectorAll("[data-elige]")];
+  const catalogTitle = document.getElementById("res-catalogo-titulo");
   const reduceMotion = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
     : false;
@@ -231,30 +233,20 @@
     chipsEl.hidden = false;
   }
 
-  function renderCount(publishedCount, soonCount) {
+  function renderCount(count) {
     if (!countEl) return;
     countEl.textContent = "";
 
     const prefix = document.createTextNode("Mostrando ");
     const strong = document.createElement("strong");
-    strong.textContent = String(publishedCount);
-    const suffix = document.createTextNode(publishedCount === 1 ? " recurso" : " recursos");
+    strong.textContent = String(count);
+    const suffix = document.createTextNode(count === 1 ? " recurso" : " recursos");
 
     countEl.append(prefix, strong, suffix);
-
-    if (soonCount > 0) {
-      countEl.appendChild(document.createTextNode(` · ${soonCount} próximamente`));
-    }
   }
 
   function applyFiltersAndSort(animate = false) {
     const sorted = [...cards].sort((a, b) => {
-      if (a.isSoon !== b.isSoon) {
-        return a.isSoon ? 1 : -1;
-      }
-      if (a.isSoon && b.isSoon) {
-        return a.index - b.index;
-      }
       if (state.sort === "oldest") {
         return a.timestamp - b.timestamp || b.index - a.index;
       }
@@ -262,8 +254,7 @@
     });
 
     const frag = document.createDocumentFragment();
-    let publishedCount = 0;
-    let soonCount = 0;
+    let count = 0;
 
     sorted.forEach((item) => {
       const matchLevel = state.level === "all" || item.levels.includes(state.level);
@@ -274,11 +265,7 @@
       item.el.classList.remove("is-entering");
 
       if (isMatch) {
-        if (item.isSoon) {
-          soonCount += 1;
-        } else {
-          publishedCount += 1;
-        }
+        count += 1;
         if (animate && !reduceMotion) {
           item.el.classList.add("is-entering");
         }
@@ -288,11 +275,16 @@
     });
 
     feed.appendChild(frag);
-    renderCount(publishedCount, soonCount);
+    renderCount(count);
     renderActiveChips();
+    eligeButtons.forEach((button) => {
+      if (button.hasAttribute("aria-pressed")) {
+        button.setAttribute("aria-pressed", String(button.dataset.elige === state.type));
+      }
+    });
 
     if (emptyEl) {
-      emptyEl.hidden = (publishedCount + soonCount) > 0;
+      emptyEl.hidden = count > 0;
     }
 
     if (typeof window.tick === "function") {
@@ -343,8 +335,8 @@
 
   /* 활성 필터 칩 개별 해제 / 전체 초기화 (포커스 보존) */
   function focusFallbackTrigger() {
-    const levelTrigger = document.getElementById("res-trigger-level");
-    if (levelTrigger) levelTrigger.focus({ preventScroll: true });
+    const trigger = filterBar.querySelector(".res-dropdown:not([hidden]) .res-filter-trigger");
+    if (trigger) trigger.focus({ preventScroll: true });
   }
 
   if (chipsEl) {
@@ -417,7 +409,7 @@
 
     const opt = e.target.closest(".res-submenu-opt");
     if (opt && isOpen) {
-      const options = [...dropdown.querySelectorAll(".res-submenu-opt")];
+      const options = [...dropdown.querySelectorAll(".res-submenu-opt:not([hidden])")];
       const idx = options.indexOf(opt);
       if (idx === -1) return;
 
@@ -435,6 +427,29 @@
         options[options.length - 1].focus();
       }
     }
+  });
+
+  /* 2번 섹션 선택지: 유형 필터를 바꾸고 목록으로 내려간다 (data-elige="" 는 전체 보기) */
+  eligeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.level = "all";
+      syncDropdownUI("level");
+      setFilterValue("type", button.dataset.elige || "all");
+      if (catalogTitle) catalogTitle.focus({ preventScroll: true });
+      feed.closest("section").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  /* 자료가 하나도 없는 선택지는 숨긴다. 고를 것이 하나뿐인 드롭다운도 숨긴다 (자료를 올리면 저절로 나온다) */
+  ["level", "type"].forEach((group) => {
+    const dropdown = getDropdown(group);
+    if (!dropdown) return;
+    const options = [...dropdown.querySelectorAll('.res-submenu-opt:not([data-value="all"])')];
+    options.forEach((opt) => {
+      const value = opt.dataset.value;
+      opt.hidden = !cards.some((c) => (group === "level" ? c.levels.includes(value) : c.type === value));
+    });
+    dropdown.hidden = options.filter((opt) => !opt.hidden).length < 2;
   });
 
   /* 초기 상태 동기화 */

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
-    content="Recursos gratuitos de coreano para hispanohablantes: cuadernos PDF imprimibles, guía interactiva de Hangul, laboratorio de partículas y vocabulario TOPIK I.">
+    content="Recursos gratuitos de coreano para hispanohablantes: cuadernos PDF imprimibles, libro de 1.500 palabras y vocabulario TOPIK I.">
   <title>Recursos | Vamos Coreano</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://vamoscoreano.link/resource.html">
   <meta property="og:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta property="og:description" content="Recursos gratuitos 100% para hispanohablantes: cuadernos PDF imprimibles, guía interactiva de Hangul, laboratorio de partículas y vocabulario TOPIK I.">
+  <meta property="og:description" content="Recursos gratuitos 100% para hispanohablantes: cuadernos PDF imprimibles, libro de 1.500 palabras y vocabulario TOPIK I.">
   <meta property="og:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
   <meta property="og:image:alt" content="Vamos Coreano — Un idioma. Un objetivo. 100% para hispanohablantes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recursos Gratuitos de Coreano | Vamos Coreano">
-  <meta name="twitter:description" content="Recursos gratuitos 100% para hispanohablantes: cuadernos PDF imprimibles, guía interactiva de Hangul, laboratorio de partículas y vocabulario TOPIK I.">
+  <meta name="twitter:description" content="Recursos gratuitos 100% para hispanohablantes: cuadernos PDF imprimibles, libro de 1.500 palabras y vocabulario TOPIK I.">
   <meta name="twitter:image" content="https://vamoscoreano.link/assets/logo/png/vamoscoreano-og-light-1200x630.png">
 </head>
 
@@ -55,12 +55,11 @@
     <div class="w">
       <a class="logo" href="index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
       <nav aria-label="Principal">
-        <a href="about.html">Nosotros</a>
-        <a href="class.html">Cursos</a>
-        <a href="resource.html" class="on" aria-current="page">Recursos</a>
         <a href="practica.html">Práctica</a>
-        <a href="contact.html">Contacto</a>
-        <a href="join.html" class="nav-cta-pill">Únete</a>
+        <a href="resource.html" class="on" aria-current="page">Recursos</a>
+        <a href="articulos.html">Artículos</a>
+        <a href="class.html">Clases</a>
+        <a href="resource/hangul1.html" class="nav-cta-pill">Aprende</a>
       </nav>
       <button type="button" id="th" aria-label="Cambiar tema claro u oscuro">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -69,6 +68,9 @@
           <path
             d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
         </svg>
+      </button>
+      <button type="button" class="stripe-burger" aria-label="Abre el menú" aria-expanded="false">
+        <span class="stripe-burger-box" aria-hidden="true"><span class="stripe-burger-line"></span><span class="stripe-burger-line"></span><span class="stripe-burger-line"></span></span>
       </button>
     </div>
   </header>
@@ -88,12 +90,30 @@
       </div>
     </section>
 
-    <!-- [Sección 2] 필터 메뉴 바 + 1열 1아이템 통합 리소스 아카이브 -->
+    <!-- [Sección 2] 무엇을 찾는지 먼저 묻는다. 고르면 아래 목록에 맞는 카드만 남는다 -->
+    <section class="elige" aria-labelledby="resource-elige">
+      <div class="w">
+        <h2 id="resource-elige" class="elige-title rv">¿Qué estás buscando?</h2>
+        <div class="elige-opts rv" style="--d:1">
+          <button type="button" class="elige-opt" data-elige="pdf" aria-pressed="false">
+            <strong>Descargar un PDF</strong>
+            <small>Cuadernos y libro para imprimir</small>
+          </button>
+          <button type="button" class="elige-opt" data-elige="vocabulario" aria-pressed="false">
+            <strong>Consultar vocabulario</strong>
+            <small>Lista completa de TOPIK 1–2</small>
+          </button>
+        </div>
+        <button type="button" class="elige-todo" data-elige="">Ver todo</button>
+      </div>
+    </section>
+
+    <!-- [Sección 3] 필터 메뉴 바 + 1열 1아이템 통합 리소스 아카이브 -->
     <section id="explorar" class="res-hub-section" aria-labelledby="res-catalogo-titulo">
       <div class="w res-archive-wrap">
-        <h2 id="res-catalogo-titulo" class="sr-only">Catálogo de recursos</h2>
+        <h2 id="res-catalogo-titulo" class="sr-only" tabindex="-1">Catálogo de recursos</h2>
 
-        <!-- 필터 컨트롤 바 (데스크톱 Sticky / 모바일 일반 플로우로 햄버거 버튼 비간섭) -->
+        <!-- 필터 컨트롤 바 (데스크톱 Sticky / 모바일 일반 플로우) -->
         <div class="res-filter-bar rv" id="res-filter-bar" role="region" aria-label="Filtros de recursos">
           <div class="res-filter-controls">
             <span class="res-filter-heading" aria-hidden="true">
@@ -230,7 +250,7 @@
                     </svg>
                   </span>
                   <span class="res-opt-copy">
-                    <strong>Audio (Próximamente)</strong>
+                    <strong>Audio</strong>
                     <small>Podcast y escucha</small>
                   </span>
                 </button>
@@ -302,7 +322,7 @@
         <!-- 결과 건수 & 활성 필터 해제 칩 상태 줄 -->
         <div class="res-filter-status">
           <p class="res-result-count" id="res-result-count" aria-live="polite">
-            Mostrando <strong>7</strong> recursos · 5 próximamente
+            Mostrando <strong>4</strong> recursos
           </p>
           <div class="res-active-chips" id="res-active-chips" hidden></div>
         </div>
@@ -311,31 +331,6 @@
              1열 1아이템 통합 리소스 피드 (#res-feed)
              ===================================================================== -->
         <div class="res-feed" id="res-feed">
-
-          <!-- [07] Guía · Desde cero (TOPIK 1–2) · Visor interactivo de trazos del Hangul -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-29">
-            <a href="resource/trazos.html" class="res-card res-item-card" data-type="guia">
-              <div class="res-card-icon" aria-hidden="true" lang="ko">획</div>
-              <div class="res-card-body">
-                <div class="res-card-meta">
-                  <span class="res-badge res-badge-level">Desde cero</span>
-                  <span class="res-badge res-badge-type">Guía</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <span class="res-card-extra">51 letras · Animación paso a paso</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <time class="res-card-date" datetime="2026-12-29">29 dic 2026</time>
-                </div>
-                <h3>Visor interactivo de trazos del Hangul</h3>
-                <p>Pega cualquier palabra en coreano y sigue el orden oficial de trazos (<span lang="ko">획순</span>) de las 51 letras y los 6 bloques silábicos, trazo a trazo.</p>
-              </div>
-              <span class="res-card-action" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </a>
-          </article>
 
           <!-- [06] PDF · Desde cero (TOPIK 1–2) · Cuaderno de Hangul Parte 1 -->
           <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-date="2026-12-23">
@@ -436,56 +431,6 @@
             </a>
           </article>
 
-          <!-- [03] Guía · TOPIK 1–2 · Partículas Coreanas -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-20">
-            <a href="resource/particulas.html" class="res-card res-item-card" data-type="guia">
-              <div class="res-card-icon" aria-hidden="true" lang="ko">은</div>
-              <div class="res-card-body">
-                <div class="res-card-meta">
-                  <span class="res-badge res-badge-level">TOPIK 1–2</span>
-                  <span class="res-badge res-badge-type">Guía</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <span class="res-card-extra">10 módulos · Laboratorio</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <time class="res-card-date" datetime="2026-12-20">20 dic 2026</time>
-                </div>
-                <h3>Partículas esenciales del coreano · Guía y laboratorio</h3>
-                <p>Entiende de una vez <span lang="ko">은/는</span> vs. <span lang="ko">이/가</span>, <span lang="ko">에</span> vs. <span lang="ko">에서</span> y <span lang="ko">(으)로</span> con laboratorio de Batchim, matices en vivo y 180 frases prácticas.</p>
-              </div>
-              <span class="res-card-action" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </a>
-          </article>
-
-          <!-- [02] Guía · Desde cero (TOPIK 1–2) · 2026-12-13 -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="guia" data-date="2026-12-13">
-            <a href="resource/hangul1.html" class="res-card res-item-card" data-type="guia">
-              <div class="res-card-icon" aria-hidden="true" lang="ko">한</div>
-              <div class="res-card-body">
-                <div class="res-card-meta">
-                  <span class="res-badge res-badge-level">Desde cero</span>
-                  <span class="res-badge res-badge-type">Guía</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <span class="res-card-extra">3 partes</span>
-                  <span class="res-meta-dot" aria-hidden="true">·</span>
-                  <time class="res-card-date" datetime="2026-12-13">13 dic 2026</time>
-                </div>
-                <h3>Hangul desde cero · Serie en 3 partes</h3>
-                <p>Domina las 40 letras y el Batchim paso a paso para oídos hispanohablantes: básicos (CV), dobles/compuestas y 7 sonidos finales.</p>
-              </div>
-              <span class="res-card-action" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </a>
-          </article>
-
           <!-- [01] Vocabulario · TOPIK 1–2 · 2026-12-08 -->
           <article class="res-card-wrap" data-level="topik-1-2" data-type="vocabulario" data-date="2026-12-08">
             <a href="resource/topik1.html" class="res-card res-item-card" data-type="vocabulario">
@@ -515,8 +460,9 @@
             </a>
           </article>
 
+          <!-- 준비 중인 자료는 화면에 나오지 않는다. 완성되면 data-status 와 hidden 을 지우고 data-date 와 링크를 넣는다 -->
           <!-- [Próximamente 01] PDF · Desde cero · Cuaderno de Hangul · Parte 2 -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon" hidden>
             <div class="res-card res-item-card is-soon" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -540,7 +486,7 @@
           </article>
 
           <!-- [Próximamente 02] PDF · Desde cero · Cuaderno de Hangul · Parte 3 -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon" hidden>
             <div class="res-card res-item-card is-soon" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -564,7 +510,7 @@
           </article>
 
           <!-- [Próximamente 03] PDF · Desde cero · Tabla Maestra del Hangul y Batchim -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon" hidden>
             <div class="res-card res-item-card is-soon" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -588,7 +534,7 @@
           </article>
 
           <!-- [Próximamente 04] PDF · TOPIK 1–2 · Mapa Visual de Partículas Coreanas -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon" hidden>
             <div class="res-card res-item-card is-soon" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -612,7 +558,7 @@
           </article>
 
           <!-- [Próximamente 05] PDF · TOPIK 1–2 · 100 Verbos y Expresiones del Día a Día -->
-          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon">
+          <article class="res-card-wrap" data-level="topik-1-2" data-type="pdf" data-status="soon" hidden>
             <div class="res-card res-item-card is-soon" data-type="pdf">
               <div class="res-card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -646,7 +592,7 @@
               <path d="m21 21-4.3-4.3" />
             </svg>
           </div>
-          <h3>Próximamente</h3>
+          <h3>Sin resultados</h3>
           <p>Aún no encontramos recursos para esta combinación de filtros.</p>
           <button type="button" class="b p res-empty-reset" id="res-empty-reset">
             <span>Restablece filtros</span>

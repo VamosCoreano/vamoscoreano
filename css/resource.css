@@ -239,6 +239,10 @@
     color var(--dur-fast) var(--ez-out);
 }
 
+.res-submenu-opt[hidden] {
+  display: none;
+}
+
 .res-submenu-opt:hover {
   background: var(--bg-subtle);
 }
@@ -759,7 +763,7 @@
     padding: var(--s2) 0 var(--s8);
   }
 
-  /* 모바일은 우측 상단 플로팅 햄버거 버튼(.stripe-burger)과 비간섭하도록 일반 플로우 배치 */
+  /* 모바일은 화면이 좁아 고정하지 않고 일반 플로우로 배치 */
   .res-filter-bar {
     position: relative;
     top: auto;
