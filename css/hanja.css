@@ -1,0 +1,386 @@
+/* ==========================================================================
+   FILE: css/hanja.css — «Aprende hanja»: anillo de caracteres, sello y palabras
+   - Una sola idea por pantalla. El botón ocupa siempre el mismo sitio.
+   - Noto Serif KR se carga desde js/hanja.js solo con los hanja de la página
+     (Bricolage y Pretendard no incluyen hanja).
+   ========================================================================== */
+.hj {
+  --serif: "Noto Serif KR", Batang, AppleMyungjo, serif;
+  --sello: min(38svh, 62vw, 352px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100svh - var(--header-h) - var(--s6) - 1px);
+}
+
+.hj [hidden] {
+  display: none;
+}
+
+.hj-centro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--s3);
+}
+
+.hj-panel {
+  padding: 0;
+  text-align: center;
+  animation: hj-entra .5s var(--ez-out) both;
+}
+
+@keyframes hj-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.hj h1 {
+  max-width: 8ch;
+  font-size: clamp(var(--fs-hero), 9vw, 6.5rem);
+}
+
+.hj-panel > h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(var(--fs-hero), 7vw, var(--fs-hero-impact));
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.hj-ko {
+  margin: var(--s2) auto 0;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+
+/* --- Anillo de caracteres (js/hanja.js mueve cada <i>) ---------------------- */
+.hj-orbita {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hj-orbita i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.2em;
+  margin: -.6em 0 0 -.6em;
+  font: 900 clamp(2.5rem, 5.4vw, 4.5rem)/1.2 var(--serif);
+  text-align: center;
+  color: var(--text-primary);
+  will-change: transform, opacity;
+}
+
+/* --- Sello ------------------------------------------------------------------ */
+.hj-sello {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sello);
+  height: var(--sello);
+  max-width: none;
+  margin: 0;
+  border-radius: 9%;
+  background: var(--accent-highlight);
+  color: var(--text-on-feature);
+  font: 900 calc(var(--sello) * .68)/1 var(--serif);
+  letter-spacing: 0;
+  rotate: -2deg;
+}
+
+.hj-sello::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: max(2px, calc(var(--sello) * .012)) solid currentColor;
+  border-radius: 6%;
+}
+
+/* --- «Son caracteres chinos» ------------------------------------------------ */
+.hj-frase {
+  max-width: 24ch;
+  margin: 0 auto;
+  font: 700 var(--fs-title)/1.25 var(--font-head);
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.hj-ejemplo {
+  --sello: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s5);
+  margin-top: var(--s6);
+}
+
+/* --- Ficha ------------------------------------------------------------------ */
+.hj-ficha {
+  animation: none;
+  display: grid;
+  justify-items: center;
+}
+
+.hj-golpe {
+  position: relative;
+}
+
+.hj-ficha .hj-sello {
+  transition: width .45s var(--ez-out), height .45s var(--ez-out), font-size .45s var(--ez-out);
+}
+
+.hj-onda {
+  position: absolute;
+  inset: 0;
+  border: 6px solid var(--accent-highlight);
+  border-radius: 9%;
+  opacity: 0;
+}
+
+.hj-pum {
+  position: absolute;
+  top: -12%;
+  right: -26%;
+  width: 46%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hj-pum svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--accent-secondary);
+}
+
+.hj-pum span {
+  position: relative;
+  font: 900 calc(var(--sello) * .13)/1 var(--font-body);
+  color: var(--p-slate-900);
+}
+
+.hj-huneum {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .4s var(--ez-out), transform .4s var(--ez-out);
+}
+
+.hj-huneum dd {
+  margin: 0;
+  font: 800 var(--fs-hero)/1.1 var(--font-body);
+  letter-spacing: -.02em;
+}
+
+.hj-huneum .is-eum,
+.hj-palabras em {
+  font-style: normal;
+  color: var(--accent-highlight);
+}
+
+.hj-huneum dt {
+  margin-top: var(--s1);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+[data-fase="huneum"] .hj-huneum,
+[data-fase="palabras"] .hj-huneum {
+  opacity: 1;
+  transform: none;
+}
+
+[data-fase="palabras"] .hj-ficha {
+  --sello: min(20svh, 144px);
+}
+
+[data-fase="palabras"] .hj-huneum {
+  margin-top: var(--s2);
+}
+
+[data-fase="palabras"] .hj-huneum dt {
+  display: none;
+}
+
+.hj-uso {
+  margin-top: var(--s4);
+  animation: hj-entra .5s .15s var(--ez-out) both;
+}
+
+.hj-uso p {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-size: var(--fs-sub);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.hj-uso p b {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.hj-palabras {
+  display: flex;
+  justify-content: center;
+  gap: var(--s6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hj-uso .hj-palabras {
+  margin-top: var(--s3);
+}
+
+.hj-palabras li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  max-width: 208px;
+}
+
+.hj-palabras b {
+  font: 800 var(--fs-title)/1.25 var(--font-body);
+  white-space: nowrap;
+}
+
+.hj-palabras span {
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* --- Botón y datos ----------------------------------------------------------- */
+.hj-pie {
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--s3) var(--s2);
+}
+
+#hj-sigue {
+  font-weight: 700;
+  transition: opacity .2s, transform .3s var(--ez-out);
+}
+
+#hj-sigue[aria-disabled="true"] {
+  opacity: 0;
+  cursor: default;
+}
+
+.hj-datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--s2);
+  max-width: none;
+  min-height: 44px;
+  margin-top: var(--s3);
+  font-size: var(--fs-micro);
+  line-height: 44px;
+  text-align: center;
+  visibility: hidden;
+}
+
+.hj-datos a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hj-datos a:hover {
+  color: var(--accent-primary);
+}
+
+[data-fase="palabras"] .hj-datos,
+[data-fase="fin"] .hj-datos {
+  visibility: visible;
+}
+
+@media (max-width: 760px) {
+  .hj {
+    min-height: calc(100svh - 61px);
+  }
+
+  .hj-centro {
+    padding-block: var(--s2);
+  }
+
+  .hj-ejemplo {
+    --sello: 88px;
+    gap: var(--s3);
+  }
+
+  .hj-ejemplo .hj-palabras {
+    flex-direction: column;
+    gap: var(--s2);
+    text-align: left;
+  }
+
+  [data-fase="palabras"] .hj-ficha {
+    --sello: min(13svh, 104px);
+    justify-items: stretch;
+    width: 100%;
+  }
+
+  [data-fase="palabras"] .hj-golpe {
+    justify-self: center;
+  }
+
+  [data-panel="ficha"] {
+    width: 100%;
+  }
+
+  .hj-uso {
+    margin-top: var(--s2);
+  }
+
+  .hj-uso .hj-palabras {
+    flex-direction: column;
+    gap: 0;
+    margin-top: var(--s1);
+  }
+
+  .hj-uso .hj-palabras li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s3);
+    max-width: none;
+    padding: 6px 0;
+    text-align: left;
+  }
+
+  .hj-uso .hj-palabras li + li {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hj-uso .hj-palabras span {
+    text-align: right;
+  }
+
+  .hj-datos {
+    gap: 0;
+    margin-top: var(--s1);
+    line-height: 1.5;
+  }
+
+  .hj-datos > * {
+    flex: 1 0 100%;
+  }
+
+  .hj-datos > a {
+    line-height: 44px;
+  }
+}

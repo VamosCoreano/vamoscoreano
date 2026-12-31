@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Viaja a Corea sin salir de casa: elige tu país, recibe tu pasaporte y empieza la aventura con Vamos Coreano.">
+  <!-- Prototipo: quitar noindex cuando la página se enlace desde practica.html -->
+  <meta name="robots" content="noindex">
+  <title>Viaja a Corea | Vamos Coreano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="../css/token.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/viaje.css">
+  <link rel="stylesheet" href="../css/viaje-inmigracion.css">
+  <link rel="stylesheet" href="../css/viaje-aeropuerto.css">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+</head>
+
+<body>
+  <div id="bar"></div>
+
+  <header>
+    <div class="w">
+      <a class="logo" href="../index.html" aria-label="Vamos Coreano"><span class="logo-vamos">vamos</span><span class="logo-coreano">coreano</span><span class="logo-dot" aria-hidden="true"></span></a>
+      <nav aria-label="Principal">
+        <a href="../about.html">Nosotros</a>
+        <a href="../class.html">Cursos</a>
+        <a href="../resource.html">Recursos</a>
+        <a href="../practica.html" class="on" aria-current="page">Práctica</a>
+        <a href="../contact.html">Contacto</a>
+        <a href="../join.html" class="nav-cta-pill">Únete</a>
+      </nav>
+      <button type="button" id="th" aria-label="Cambiar tema claro u oscuro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="sub-bar is-flush">
+      <div class="w sub-bar-inner">
+        <a href="../practica.html" class="sub-bar-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Volver a Práctica</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Escena: escritorio visto desde arriba. data-phase = intro | pick | spin | ready -->
+    <div id="vj" class="vj" data-phase="intro">
+      <div class="vj-props" aria-hidden="true">
+        <div class="vj-cuaderno"><span lang="ko">한국어</span></div>
+        <svg class="vj-boli" viewBox="0 0 320 24">
+          <path class="vj-boli-cuerpo" d="M34 4H250a8 8 0 0 1 0 16H34Z" />
+          <path class="vj-boli-metal" d="M34 4 4 12l30 8Z" />
+          <path class="vj-boli-metal" d="M196 1h72a3 3 0 0 1 0 6h-72ZM258 4h34a8 8 0 0 1 0 16h-34Z" />
+        </svg>
+      </div>
+
+      <div class="w vj-grid">
+        <div class="vj-stage" id="vj-stage">
+          <div class="pp" id="vj-pp" role="img" aria-label="Pasaporte en blanco">
+            <div class="pp-shadow" id="vj-shadow"></div>
+            <div class="pp-tilt">
+              <div class="pp-spin" id="vj-spin">
+                <i class="pp-edge pp-edge-r"></i>
+                <i class="pp-edge pp-edge-t"></i>
+                <i class="pp-edge pp-edge-b"></i>
+                <i class="pp-edge pp-edge-l"></i>
+                <div class="pp-face pp-back" id="vj-back" data-tone="blanco"></div>
+                <div class="pp-face pp-front" id="vj-front" data-tone="blanco"></div>
+              </div>
+            </div>
+          </div>
+          <div class="vj-pop" id="vj-pop" aria-hidden="true">
+            <svg viewBox="-100 -100 200 200" id="vj-rayos"></svg>
+            <span lang="ko">뿅!</span>
+          </div>
+        </div>
+
+        <div class="vj-side">
+          <section class="vj-panel vj-intro" data-panel="intro" aria-labelledby="vj-h1">
+            <h1 id="vj-h1">Viaja a Corea</h1>
+            <p>En la mesa hay un pasaporte en blanco. Elige tu país y lo convertimos en el tuyo.</p>
+            <button type="button" class="b p" id="vj-start">
+              <span>Empieza el viaje</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="vj-panel vj-ficha" data-panel="pick" aria-labelledby="vj-h-pick" hidden>
+            <div class="vj-ficha-top">
+              <span>Tarjeta de viaje</span>
+              <span lang="ko">여행 카드</span>
+            </div>
+            <h2 id="vj-h-pick" tabindex="-1">Elige tu país</h2>
+            <ul class="vj-paises" id="vj-paises"></ul>
+          </section>
+
+          <section class="vj-panel vj-ready" data-panel="ready" aria-labelledby="vj-h-ready" hidden>
+            <h2 id="vj-h-ready" tabindex="-1">¡Pasaporte en mano!</h2>
+            <div class="vj-pase">
+              <div class="vj-pase-main">
+                <span class="vj-pase-label">Tarjeta de embarque</span>
+                <div class="vj-pase-ruta">
+                  <div>
+                    <b id="vj-iata"></b>
+                    <span id="vj-ciudad"></span>
+                  </div>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21.5 12c0-.9-.8-1.6-1.9-1.6h-4.8L10 3H8l2.2 7.4H5.6L3.9 8.2H2.3L3.4 12l-1.1 3.8h1.6l1.7-2.2h4.6L8 21h2l4.8-7.4h4.8c1.1 0 1.9-.7 1.9-1.6Z" />
+                  </svg>
+                  <div>
+                    <b>ICN</b>
+                    <span>Seúl</span>
+                  </div>
+                </div>
+              </div>
+              <div class="vj-pase-talon" aria-hidden="true">
+                <span lang="ko">서울</span>
+                <i></i>
+              </div>
+            </div>
+            <div class="vj-botones">
+              <button type="button" class="b p" id="vj-volar">Vuela a Corea</button>
+              <button type="button" class="b vj-otra" id="vj-again">Cambia de país</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="sr-only" id="vj-live" role="status"></p>
+    </div>
+
+    <!-- Escena 2: vuelo → fila → cabina → sello → información → parada. data-fase = vuelo | fila | cabina | final | parada -->
+    <div id="vi" class="vi" data-fase="vuelo" hidden>
+      <p class="sr-only" id="vi-live" role="status"></p>
+
+      <!-- [A] Vuelo -->
+      <section class="vi-escena vi-vuelo" data-escena="vuelo" aria-labelledby="vi-h-vuelo" hidden>
+        <div class="w vi-dos">
+          <div class="vi-ventana" aria-hidden="true">
+            <div class="vi-cielo">
+              <i class="vi-sol"></i>
+              <i class="vi-nubes vi-nubes-1"></i>
+              <i class="vi-nubes vi-nubes-2"></i>
+              <svg class="vi-ala" viewBox="0 0 240 120"><path class="a" d="M240 120V72L46 20 30 22 128 120Z" /><path class="b" d="M46 20 40 2l-8 1-2 19Z" /></svg>
+            </div>
+            <i class="vi-persiana"></i>
+          </div>
+          <div>
+            <h2 id="vi-h-vuelo" tabindex="-1">Rumbo a Corea</h2>
+            <p class="vi-entrada">Antes de un viaje real, revisa tus papeles. Con pasaporte de <b id="vi-pais"></b> necesitas esto:</p>
+            <ul class="vi-papeles" id="vi-papeles"></ul>
+            <p class="vi-nota">Comprobado en dic. de 2026. Las reglas cambian: confírmalas en k-eta.go.kr antes de comprar.</p>
+            <button type="button" class="b p" id="vi-aterriza">Aterriza en Incheon</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- [B] Dos filas -->
+      <section class="vi-escena vi-fila" data-escena="fila" aria-labelledby="vi-h-fila" hidden>
+        <div class="w">
+          <h2 id="vi-h-fila" tabindex="-1">Hay dos filas. ¿Cuál es la tuya?</h2>
+          <div class="vi-carteles">
+            <div class="vi-cartel">
+              <button type="button" data-fila="mal"><span lang="ko">내국인</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" /></svg></button>
+              <button type="button" class="vi-voz" data-voz="내국인" aria-label="Escucha 내국인"></button>
+              <i class="vi-poste"></i>
+            </div>
+            <div class="vi-cartel">
+              <button type="button" data-fila="bien"><span lang="ko">외국인</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" /></svg></button>
+              <button type="button" class="vi-voz" data-voz="외국인" aria-label="Escucha 외국인"></button>
+              <i class="vi-poste"></i>
+            </div>
+          </div>
+          <div class="vi-aviso" id="vi-aviso"></div>
+        </div>
+      </section>
+
+      <!-- [C] Diálogos. data-lugar = cabina (oficial Han) | info (Yun, llegadas de Incheon) -->
+      <section class="vi-escena vi-cabina" id="vi-dialogo" data-escena="cabina" aria-label="Entrevista de inmigración" hidden>
+        <div class="vi-teatro" id="vi-teatro" data-senal="">
+          <div class="vi-marco" data-lugar="cabina">
+            <svg class="vi-svg han" id="vi-han" data-cara="normal" viewBox="300 0 680 520" role="img" aria-label="Oficial Han en la cabina de inmigración">
+              <defs>
+                <clipPath id="han-oi"><path d="M188 178Q206 158 225 178Q206 193 188 178Z" /></clipPath>
+                <clipPath id="han-od"><path d="M255 178Q274 158 292 178Q274 193 255 178Z" /></clipPath>
+                <clipPath id="han-cara"><path d="M168 148C166 212 186 262 240 278C294 262 314 212 312 148C312 92 286 68 240 68C194 68 168 92 168 148Z" /></clipPath>
+              </defs>
+              <!-- Cabina: fondo y cartel -->
+              <rect class="k-vidrio" x="342" y="88" width="596" height="360" />
+              <path class="k-reflejo" d="M380 448 520 88H584L444 448ZM470 448 610 88H626L486 448Z" />
+              <rect class="k-monitor" x="836" y="340" width="92" height="72" rx="8" />
+              <rect class="k-monitor-pie" x="873" y="410" width="18" height="36" />
+
+              <!-- Oficial Han -->
+              <g class="han-todo" transform="translate(400 58)">
+                <path class="h-uni" d="M42 440C46 356 104 328 196 304L240 350 284 304C376 328 434 356 438 440Z" />
+                <path class="h-uni-s" d="M42 440C46 372 70 348 108 332L122 440ZM438 440C434 372 410 348 372 332L358 440Z" />
+                <path class="h-camisa" d="M196 304 240 360 284 304 268 286H212Z" />
+                <path class="h-piel-s" d="M210 244H270V300Q240 330 210 300Z" />
+                <path class="h-camisa h-borde" d="M210 286 188 310 220 346 240 322ZM270 286 292 310 260 346 240 322Z" />
+                <path class="h-solapa" d="M196 304 178 312 196 372 240 440 214 366 204 330ZM284 304 302 312 284 372 240 440 266 366 276 330Z" />
+                <path class="h-oro" d="M88 344 140 325 147 337 93 358ZM392 344 340 325 333 337 387 358Z" />
+                <path class="h-oro" d="M318 348 332 342 346 348V362Q344 375 332 381Q320 375 318 362Z" />
+                <rect class="h-placa" x="118" y="350" width="64" height="24" rx="4" />
+                <text class="h-placa-t" x="150" y="368" lang="ko">한지호</text>
+
+                <path class="h-pelo-s" d="M156 176C140 86 178 36 244 36C314 36 344 90 324 176L306 176 300 96H180L174 176Z" />
+                <ellipse class="h-piel-s" cx="167" cy="178" rx="12" ry="21" />
+                <ellipse class="h-piel-s" cx="313" cy="178" rx="12" ry="21" />
+                <path class="h-piel" d="M168 148C166 212 186 262 240 278C294 262 314 212 312 148C312 92 286 68 240 68C194 68 168 92 168 148Z" />
+                <g clip-path="url(#han-cara)">
+                  <path class="h-piel-s" d="M160 60H320V128Q296 142 262 122Q232 146 190 138L166 170Z" />
+                </g>
+                <g data-c="rubor sonrisa"><ellipse class="h-rubor" cx="190" cy="212" rx="17" ry="9" /><ellipse class="h-rubor" cx="290" cy="212" rx="17" ry="9" /></g>
+
+                <!-- Ojos -->
+                <g class="han-ojos">
+                  <g data-c="normal duda sorpresa rubor">
+                    <path class="h-ojo" d="M188 178Q206 158 225 178Q206 193 188 178Z" /><path class="h-ojo" d="M255 178Q274 158 292 178Q274 193 255 178Z" />
+                    <g clip-path="url(#han-oi)"><g class="han-iris"><circle class="h-iris" cx="207" cy="177" r="10.5" /><circle class="h-pupila" cx="207" cy="177" r="5.5" /><circle class="h-luz" cx="211" cy="172" r="3" /></g></g>
+                    <g clip-path="url(#han-od)"><g class="han-iris"><circle class="h-iris" cx="273" cy="177" r="10.5" /><circle class="h-pupila" cx="273" cy="177" r="5.5" /><circle class="h-luz" cx="277" cy="172" r="3" /></g></g>
+                    <path class="h-linea" d="M184 178Q205 154 227 177M296 178Q275 154 253 177" />
+                    <path class="h-linea f" d="M196 187Q207 191 217 186M284 187Q273 191 263 186" />
+                  </g>
+                  <path class="h-linea" data-c="sonrisa" d="M186 181Q206 162 226 181M294 181Q274 162 254 181" />
+                </g>
+
+                <!-- Cejas -->
+                <path class="h-ceja" data-c="normal" d="M184 150Q204 140 224 148M296 150Q276 140 256 148" />
+                <path class="h-ceja" data-c="sonrisa" d="M184 146Q204 135 224 144M296 146Q276 135 256 144" />
+                <path class="h-ceja" data-c="duda" d="M184 148Q204 146 225 155M297 138Q276 128 256 142" />
+                <path class="h-ceja" data-c="sorpresa" d="M184 138Q204 126 224 136M296 138Q276 126 256 136" />
+                <path class="h-ceja" data-c="rubor" d="M184 146Q204 142 224 142M296 146Q276 142 256 142" />
+
+                <path class="h-nariz" d="M243 184 236 212Q241 217 248 213" />
+
+                <!-- Boca -->
+                <g class="han-boca">
+                  <path class="h-boca" data-c="normal" d="M222 240Q240 245 258 240" />
+                  <path class="h-boca-a" data-c="sonrisa" d="M216 234Q240 242 264 234Q258 256 240 256Q222 256 216 234Z" />
+                  <path class="h-boca" data-c="duda" d="M224 243Q242 236 259 243" />
+                  <ellipse class="h-boca-a" data-c="sorpresa" cx="240" cy="244" rx="9" ry="11" />
+                  <path class="h-boca" data-c="rubor" d="M222 240Q231 246 240 240Q249 234 258 241" />
+                </g>
+
+                <!-- Pelo -->
+                <path class="h-pelo" d="M158 168C146 88 184 42 246 42C308 42 336 92 322 168C318 142 311 126 302 114C282 118 262 108 250 86C234 114 200 128 180 124C168 134 162 148 158 168Z" />
+                <path class="h-pelo-b" d="M196 74Q214 58 238 58M262 62Q288 68 300 90" />
+                <path class="h-gota" data-c="duda" d="M328 118Q340 138 328 146Q316 138 328 118Z" />
+              </g>
+
+              <!-- Cabina: marco, cartel y mostrador -->
+              <path class="k-marco" d="M330 80H342V452H330ZM938 80H950V452H938Z" />
+              <rect class="k-cartel" x="316" y="16" width="648" height="68" rx="8" />
+              <circle class="k-num" cx="362" cy="50" r="20" /><text class="k-num-t" x="362" y="58">3</text>
+              <text class="k-cartel-t" x="400" y="60" lang="ko">입국심사</text>
+              <text class="k-cartel-e" x="936" y="58">Immigration</text>
+              <rect class="k-encimera" x="280" y="444" width="720" height="18" />
+              <rect class="k-frente" x="292" y="462" width="696" height="58" />
+              <g class="k-camara"><path d="M812 444V384" /><circle cx="812" cy="372" r="15" /><circle class="l" cx="812" cy="372" r="6" /></g>
+            </svg>
+            <div class="vi-pasaporte pp" id="vi-pasaporte" aria-hidden="true"><div class="pp-face pp-front" id="vi-tapa"></div></div>
+            <div class="vi-polaroid" id="vi-polaroid" aria-hidden="true">
+              <svg viewBox="0 0 96 112">
+                <rect class="f" width="96" height="112" />
+                <path class="c" d="M8 112Q12 82 48 80Q84 82 88 112Z" /><rect class="p" x="39" y="64" width="18" height="22" rx="6" />
+                <path class="h" d="M20 52 12 40 22 38 16 22 30 26 32 10 46 20 58 8 64 22 80 18 74 34 86 42 76 52Z" />
+                <ellipse class="p" cx="48" cy="48" rx="23" ry="27" /><path class="h" d="M24 42Q30 20 50 24Q70 22 73 42Q60 30 48 36Q34 32 24 42Z" />
+                <path class="l" d="M34 47h9M53 47h9M35 53q4 3 8 0M53 53q4 3 8 0" />
+                <path class="s" data-f="sonrisa" d="M34 60Q48 64 62 60Q60 72 48 72Q36 72 34 60Z" /><path class="l" data-f="seria" d="M39 65H57" />
+              </svg>
+            </div>
+          </div>
+          <!-- Llegadas del aeropuerto de Incheon: fondo -->
+          <svg class="vi-sala" data-lugar="info" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true" hidden>
+            <defs>
+              <symbol id="vi-bus" viewBox="0 0 330 150">
+                <path class="b-caja" d="M22 10H292Q318 10 322 44L328 96V124Q328 130 322 130H12Q6 130 6 124V26Q6 10 22 10Z" />
+                <path class="b-franja" d="M6 86H327L328 96V124Q328 130 322 130H12Q6 130 6 124Z" />
+                <path class="b-cola" d="M6 86H64L30 130H12Q6 130 6 124Z" />
+                <path class="b-luna" d="M20 30H60V74H20ZM66 30H106V74H66ZM112 30H152V74H112ZM158 30H198V74H158ZM204 30H244V74H204ZM282 34H308Q314 54 316 78H282Z" />
+                <path class="b-luna-b" d="M20 74 44 30H56L32 74ZM112 74 136 30H148L124 74ZM204 74 228 30H240L216 74Z" />
+                <rect class="b-luna" x="250" y="30" width="26" height="90" rx="3" />
+                <rect class="b-led" x="206" y="13" width="84" height="15" rx="3" /><text class="b-led-t" x="248" y="25" lang="ko">서울 Seoul</text>
+                <text class="b-texto" x="112" y="114" lang="ko">공항버스</text>
+                <circle class="b-rueda" cx="82" cy="130" r="18" /><circle class="b-llanta" cx="82" cy="130" r="8" />
+                <circle class="b-rueda" cx="226" cy="130" r="18" /><circle class="b-llanta" cx="226" cy="130" r="8" />
+              </symbol>
+              <symbol id="vi-viajero" viewBox="0 0 120 170">
+                <circle cx="42" cy="18" r="15" /><path d="M18 52Q20 36 42 36T66 52L70 100H14ZM22 96H40V166H24ZM44 96H62L60 166H44Z" />
+                <path d="M78 104h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H78a5 5 0 0 1-5-5v-44a5 5 0 0 1 5-5ZM82 70h22v34h-5V75H87v29h-5Z" /><circle cx="80" cy="163" r="4" /><circle cx="106" cy="163" r="4" />
+              </symbol>
+            </defs>
+            <rect class="s-techo" width="1600" height="260" />
+            <rect class="s-cielo" y="200" width="1600" height="270" />
+            <path class="s-nube" d="M180 300q10-26 40-22 16-26 50-12 34-6 38 24 24 2 22 20H170q-6-8 10-10ZM1110 278q12-24 40-18 22-22 50-4 30-4 34 20 20 4 16 18H1100q-6-12 10-16Z" />
+            <path class="s-monte" d="M0 420Q140 360 300 402T640 388 960 404 1260 372 1600 408V452H0Z" />
+            <rect class="s-calle" y="446" width="1600" height="60" /><path class="s-raya" d="M0 486H1600" />
+            <g class="s-bus"><use href="#vi-bus" x="0" y="350" width="308" height="140" /></g>
+            <path class="s-perfil" d="M0 204H1600M0 300H1600M0 504H1600M80 200V504M240 200V504M400 200V504M560 200V504M720 200V504M880 200V504M1040 200V504M1200 200V504M1360 200V504M1520 200V504" />
+            <path class="s-viga" d="M-40 150Q380 40 800 150T1640 150M-40 90Q380-20 800 90T1640 90" />
+            <path class="s-viga f" d="M-40 164Q380 54 800 164T1640 164M-40 104Q380-6 800 104T1640 104" />
+            <rect class="s-suelo" y="504" width="1600" height="216" />
+            <path class="s-brillo" d="M90 504h140L170 720H-10ZM410 504h140L520 720H340ZM730 504h140L890 720H710ZM1050 504h140L1260 720H1080ZM1370 504h140L1620 720H1440Z" />
+            <path class="s-columna" d="M396 176 436 150H476L446 560H416ZM1154 176 1124 150H1164L1184 560H1154Z" /><path class="s-columna-s" d="M462 150H476L446 560H436ZM1150 150H1164L1184 560H1174Z" />
+
+            <!-- Tablón de llegadas -->
+            <path class="c-cable" d="M90 120V236M350 120V236" />
+            <rect class="s-panel" x="40" y="232" width="360" height="184" rx="8" />
+            <text class="s-tabla t o" x="60" y="266" lang="ko">도착</text><text class="s-tabla t" x="112" y="266">Arrivals</text>
+            <text class="s-tabla o" x="60" y="302" id="vi-tablon-iata"></text><text class="s-tabla o" x="112" y="302" id="vi-tablon-ciudad"></text><text class="s-tabla o r" x="382" y="302" lang="ko">도착</text>
+            <text class="s-tabla" x="60" y="334">HND</text><text class="s-tabla" x="112" y="334">Tokio</text><text class="s-tabla r" x="382" y="334" lang="ko">도착</text>
+            <text class="s-tabla" x="60" y="366">BKK</text><text class="s-tabla" x="112" y="366">Bangkok</text><text class="s-tabla r" x="382" y="366" lang="ko">도착</text>
+            <text class="s-tabla" x="60" y="398">CDG</text><text class="s-tabla" x="112" y="398">París</text><text class="s-tabla r" x="382" y="398" lang="ko">지연</text>
+
+            <!-- Salida 4 -->
+            <path class="c-cable" d="M1270 120V236M1490 120V236" />
+            <rect class="s-panel" x="1230" y="232" width="300" height="72" rx="8" /><rect class="s-salida" x="1238" y="240" width="64" height="56" rx="6" />
+            <text class="s-salida-t" x="1270" y="284">4</text><text class="s-salida-k" x="1320" y="277" lang="ko">나가는 곳</text><text class="s-salida-k" x="1440" y="277">Exit</text>
+
+            <use class="s-gente" href="#vi-viajero" x="60" y="440" width="130" height="184" />
+            <use class="s-gente c" href="#vi-viajero" x="190" y="464" width="120" height="170" />
+            <use class="s-gente b" href="#vi-viajero" x="1240" y="450" width="124" height="176" />
+            <use class="s-gente" href="#vi-viajero" x="1400" y="476" width="130" height="184" />
+          </svg>
+
+          <!-- Mostrador de información -->
+          <div class="vi-marco" data-lugar="info" hidden>
+            <svg class="vi-svg han yun" id="vi-yun" data-cara="normal" viewBox="300 0 680 520" role="img" aria-label="Yun en el mostrador de información del aeropuerto. Arriba hay tres carteles: restaurante, metro y autobús.">
+              <defs>
+                <clipPath id="yun-oi"><path d="M186 182Q206 156 228 182Q206 199 186 182Z" /></clipPath>
+                <clipPath id="yun-od"><path d="M252 182Q274 156 294 182Q274 199 252 182Z" /></clipPath>
+                <clipPath id="yun-cara"><path d="M170 150C168 208 192 256 240 274C288 256 312 208 310 150C310 96 286 70 240 70C194 70 170 96 170 150Z" /></clipPath>
+                <g id="yun-brazo">
+                  <path class="y-manga" d="M372 372 428 424 470 366" /><path class="y-puno" d="M473 362 480 352" />
+                  <path class="y-mano" stroke-width="30" d="M486 344 494 330" />
+                  <path class="y-mano" stroke-width="10" d="M488 326 504 288M496 328 516 294M502 332 526 304M506 338 532 318M482 336 474 314" />
+                </g>
+              </defs>
+
+              <!-- Carteles -->
+              <path class="c-cable" d="M352 0V16M492 0V16M568 0V16M708 0V16M784 0V16M924 0V16" />
+              <g data-cartel="comida">
+                <rect class="c-fondo" x="316" y="14" width="212" height="78" rx="8" /><path class="c-flecha" d="M354 53H332M341 43 331 53 341 63" />
+                <path class="c-icono" transform="translate(362 29)" d="M12 6V18a5 5 0 0 0 4 5V42H20V23a5 5 0 0 0 4-5V6H21V17H19.5V6H16.5V17H15V6ZM36 6C31 8 29 16 29 26H33V42H37V6Z" />
+                <text class="c-texto" x="412" y="65" lang="ko">식당</text>
+              </g>
+              <g data-cartel="metro">
+                <rect class="c-fondo" x="534" y="14" width="212" height="78" rx="8" /><path class="c-flecha" d="M572 53H550M559 43 549 53 559 63" />
+                <path class="c-icono" transform="translate(580 29)" d="M14 5H34a6 6 0 0 1 6 6V31a5 5 0 0 1-5 5L40 43H35L31 36H17L13 43H8L13 36a5 5 0 0 1-5-5V11a6 6 0 0 1 6-6ZM13 13V23H22V13ZM26 13V23H35V13ZM13 27h5v4h-5ZM30 27h5v4h-5Z" />
+                <text class="c-texto" x="630" y="65" lang="ko">지하철</text>
+              </g>
+              <g data-cartel="bus">
+                <rect class="c-fondo" x="752" y="14" width="212" height="78" rx="8" /><path class="c-flecha" d="M926 53H948M939 43 949 53 939 63" />
+                <path class="c-icono" transform="translate(774 29)" d="M11 6H37a4 4 0 0 1 4 4V16H45V26H41V38H37V43H31V38H17V43H11V38H7V26H3V16H7V10a4 4 0 0 1 4-4ZM12 13V26H36V13ZM12 30h5v4h-5ZM31 30h5v4h-5Z" />
+                <text class="c-texto" x="832" y="65" lang="ko">버스</text>
+              </g>
+
+              <rect class="m-totem" x="316" y="262" width="96" height="182" rx="10" /><circle class="m-totem-c" cx="364" cy="316" r="38" /><text class="m-totem-i" x="364" y="337">i</text>
+              <text class="m-totem-k" x="364" y="398" lang="ko">안내</text>
+              <path class="m-mapa b" d="M932 396H962V446H932Z" /><path class="m-mapa" d="M944 406H978V446H944Z" /><path class="m-mapa b" d="M950 414H972V421H950Z" />
+
+              <!-- Yun -->
+              <g transform="translate(414 80) scale(.94)">
+                <g class="yun-todo">
+                  <path class="y-pelo-s" d="M146 196C130 84 176 32 240 32C304 32 350 84 334 196C342 240 338 278 322 300C304 308 286 304 280 294H200C194 304 176 308 158 300C142 278 138 240 146 196Z" />
+                  <path class="y-saco" d="M66 440C70 360 122 332 204 306L240 350 276 306C358 332 410 360 414 440Z" />
+                  <path class="y-saco-s" d="M66 440C70 376 92 354 128 338L140 440ZM414 440C410 376 388 354 352 338L340 440Z" />
+                  <path class="h-camisa" d="M204 306 240 392 276 306 262 288H218Z" />
+                  <path class="h-piel-s" d="M214 246H266V300Q240 326 214 300Z" />
+                  <path class="y-panuelo" d="M208 290Q240 326 272 290L280 306Q240 346 200 306Z" /><path class="y-panuelo" d="M240 322 218 372 244 360 266 376Z" /><circle class="y-panuelo-s" cx="240" cy="325" r="11" />
+                  <rect class="h-placa" x="126" y="358" width="64" height="24" rx="4" /><text class="h-placa-t" x="158" y="376" lang="ko">윤서아</text>
+
+                  <path class="h-piel" d="M170 150C168 208 192 256 240 274C288 256 312 208 310 150C310 96 286 70 240 70C194 70 170 96 170 150Z" />
+                  <g clip-path="url(#yun-cara)"><path class="h-piel-s" d="M160 60H320V130Q302 128 288 118Q250 130 208 108Q194 138 164 158Z" /></g>
+                  <g data-c="normal duda rubor sonrisa"><ellipse class="h-rubor" cx="190" cy="216" rx="17" ry="9" /><ellipse class="h-rubor" cx="290" cy="216" rx="17" ry="9" /></g>
+
+                  <g class="han-ojos">
+                    <g data-c="normal duda sorpresa rubor">
+                      <path class="h-ojo" d="M186 182Q206 156 228 182Q206 199 186 182Z" /><path class="h-ojo" d="M252 182Q274 156 294 182Q274 199 252 182Z" />
+                      <g clip-path="url(#yun-oi)"><circle class="h-iris" cx="208" cy="180" r="12.5" /><circle class="h-pupila" cx="208" cy="180" r="6.5" /><circle class="h-luz" cx="213" cy="174" r="3.6" /></g>
+                      <g clip-path="url(#yun-od)"><circle class="h-iris" cx="272" cy="180" r="12.5" /><circle class="h-pupila" cx="272" cy="180" r="6.5" /><circle class="h-luz" cx="277" cy="174" r="3.6" /></g>
+                      <path class="h-linea" d="M178 176 184 181Q206 151 230 181M302 176 296 181Q274 151 250 181" />
+                    </g>
+                    <path class="h-linea" data-c="sonrisa" d="M178 180 185 185Q206 164 228 185M302 180 295 185Q274 164 252 185" />
+                  </g>
+                  <path class="h-ceja" data-c="normal sonrisa rubor" d="M186 150Q206 139 226 148M294 150Q274 139 254 148" />
+                  <path class="h-ceja" data-c="duda" d="M186 146Q206 141 226 151M294 140Q274 130 254 142" />
+                  <path class="h-ceja" data-c="sorpresa" d="M186 140Q206 128 226 138M294 140Q274 128 254 138" />
+                  <path class="h-nariz" d="M242 194 238 212Q242 216 247 213" />
+                  <g class="han-boca">
+                    <path class="h-boca" data-c="normal rubor" d="M224 238Q240 249 256 238" />
+                    <path class="h-boca-a" data-c="sonrisa" d="M218 233Q240 241 262 233Q256 254 240 254Q224 254 218 233Z" />
+                    <path class="h-boca-a" data-c="duda" d="M228 236Q240 240 252 236Q250 249 240 249Q230 249 228 236Z" />
+                    <ellipse class="h-boca-a" data-c="sorpresa" cx="240" cy="243" rx="8" ry="10" />
+                  </g>
+
+                  <path class="y-pelo" d="M160 186C148 90 186 44 242 44C300 44 334 90 320 186C320 154 308 130 290 114C262 124 226 118 206 98C198 126 180 142 168 152C163 164 161 174 160 186Z" />
+                  <path class="y-pelo" d="M164 146C150 196 152 252 172 288C176 256 166 216 174 158ZM316 146C330 196 328 252 308 288C304 256 314 216 306 158Z" />
+                  <path class="y-pelo-b" d="M192 76Q212 58 240 58M264 62Q294 72 304 98" />
+                  <path class="y-casco" d="M322 196Q324 244 274 254" /><rect class="y-casco-p" x="312" y="168" width="18" height="36" rx="9" /><rect class="y-casco-p" x="258" y="248" width="20" height="11" rx="5.500" />
+                </g>
+                <g class="y-brazo der"><use href="#yun-brazo" /></g>
+                <g transform="matrix(-1 0 0 1 480 0)"><g class="y-brazo izq"><use href="#yun-brazo" /></g></g>
+              </g>
+
+              <!-- Mostrador -->
+              <path class="m-frente" d="M292 460H988V520H292Z" /><rect class="m-luz" x="292" y="462" width="696" height="6" />
+              <rect class="m-tapa" x="280" y="444" width="720" height="18" rx="4" />
+            </svg>
+          </div>
+          <i class="vi-flash" id="vi-flash"></i>
+        </div>
+
+        <div class="vi-abajo">
+          <div class="vi-caja" id="vi-caja">
+            <div class="vi-quien"><b lang="ko">한 심사관</b> Oficial Han</div>
+            <div class="vi-hud"><b lang="ko">정</b><span class="vi-corazones" id="vi-corazones" role="img"></span></div>
+            <div class="vi-linea">
+              <p class="vi-ko" id="vi-ko" lang="ko" tabindex="-1"></p>
+              <button type="button" class="vi-voz" id="vi-voz-linea" aria-label="Escucha la frase"></button>
+            </div>
+            <p class="vi-es" id="vi-es"></p>
+            <div id="vi-accion"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [D] Sello y resumen -->
+      <section class="vi-escena vi-final" data-escena="final" aria-labelledby="vi-h-final" hidden>
+        <div class="w vi-dos">
+          <div class="vi-pagina" aria-hidden="true">
+            <div class="vi-pagina-top"><span>Visas</span><span lang="ko">사증</span></div>
+            <svg class="vi-sello" id="vi-sello" viewBox="0 0 280 184">
+              <defs><filter id="vi-tinta" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="r" />
+                  <feColorMatrix in="r" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6" result="m" />
+                  <feComposite in="SourceGraphic" in2="m" operator="in" />
+                </filter></defs>
+              <g filter="url(#vi-tinta)">
+                <rect x="6" y="6" width="268" height="172" rx="22" /><rect class="t" x="16" y="16" width="248" height="152" rx="14" />
+                <text class="g" x="140" y="78" lang="ko">인천 도착</text>
+                <path class="t" d="M34 94H246M34 128H246" />
+                <text x="140" y="120" id="vi-fecha"></text>
+                <text class="m" x="140" y="153">VAMOS COREANO</text>
+              </g>
+            </svg>
+            <span class="vi-kwang" id="vi-kwang" lang="ko">쾅!</span>
+          </div>
+          <div class="vi-resumen">
+            <h2 id="vi-h-final" tabindex="-1">¡Ya estás en Corea!</h2>
+            <p class="vi-entrada" id="vi-resultado"></p>
+            <h3>Tus frases coreanas</h3>
+            <ul class="vi-frases" id="vi-frases"></ul>
+            <p class="vi-nota">El sello es un recuerdo de Vamos Coreano, no uno oficial.</p>
+            <div class="vj-botones">
+              <button type="button" class="b p" id="vi-sal">Sal a la terminal</button>
+              <button type="button" class="b" id="vi-repite">Repite la entrevista</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [E] Parada del autobús -->
+      <section class="vi-escena vi-parada" data-escena="parada" aria-labelledby="vi-h-parada" hidden>
+        <div class="w vi-dos">
+          <svg class="vi-postal" viewBox="0 0 480 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un autobús del aeropuerto espera en la parada">
+            <rect class="s-cielo" width="480" height="440" />
+            <path class="s-nube" d="M40 96q10-26 40-22 16-26 50-12 34-6 38 24 24 2 22 20H30q-6-8 10-10ZM300 60q12-24 40-18 22-22 50-4 30-4 34 20 20 4 16 18H290q-6-12 10-16Z" />
+            <path class="s-monte" d="M0 270Q90 220 200 250T480 232V330H0Z" />
+            <path class="s-techo" d="M0 214Q240 128 480 214V240H0Z" /><path class="s-perfil" d="M0 238H480M60 238V330M160 238V330M260 238V330M360 238V330" />
+            <rect class="s-calle" y="322" width="480" height="76" /><path class="s-raya" d="M0 384H480" />
+            <g class="p-bus"><use href="#vi-bus" x="100" y="190" width="370" height="168" /></g>
+            <rect class="p-acera" y="396" width="480" height="44" />
+            <rect class="p-poste" x="58" y="150" width="8" height="262" />
+            <rect class="c-fondo" x="20" y="126" width="84" height="116" rx="8" />
+            <path class="c-icono" transform="translate(32 136) scale(1.250)" d="M11 6H37a4 4 0 0 1 4 4V16H45V26H41V38H37V43H31V38H17V43H11V38H7V26H3V16H7V10a4 4 0 0 1 4-4ZM12 13V26H36V13ZM12 30h5v4h-5ZM31 30h5v4h-5Z" />
+            <text class="c-texto" x="28" y="230" lang="ko">버스</text>
+          </svg>
+          <div>
+            <h2 id="vi-h-parada" tabindex="-1">¡Encontraste la parada!</h2>
+            <p class="vi-entrada">Cambia el lugar y tienes la pregunta para todo el viaje.</p>
+            <div class="vi-molde">
+              <p class="vi-ko" lang="ko"><i lang="es">lugar</i> 이/가 어디에 있어요?</p>
+              <p><b lang="ko">이</b> tras consonante, <b lang="ko">가</b> tras vocal.</p>
+            </div>
+            <ul class="vi-frases" id="vi-frases-info"></ul>
+            <p class="vi-nota">Por ahora el viaje llega hasta aquí. Próxima parada: el autobús a Seúl.</p>
+            <div class="vj-botones">
+              <button type="button" class="b p" id="vi-repite-info">Pregunta otra vez</button>
+              <button type="button" class="b" id="vi-otro">Cambia de país</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p>© 2026 Vamos Coreano. Todos los derechos reservados.<br>
+        Diseñado para el mundo hispanohablante.</p>
+    </div>
+  </footer>
+
+  <script src="../js/viaje-paises.js"></script>
+  <script src="../js/viaje.js"></script>
+  <script src="../js/viaje-guion.js"></script>
+  <script src="../js/viaje-inmigracion.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+
+</html>

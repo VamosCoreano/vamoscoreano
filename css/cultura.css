@@ -1,0 +1,664 @@
+/* ==========================================================================
+   css/cultura.css — Serie de Cultura (문화 시리즈 공용)
+   - token.css 시맨틱 토큰, 6단계 글자 크기, 8pt 간격, 브레이크포인트 960/760 준수
+   ========================================================================== */
+
+.cu-main {
+  min-height: calc(100svh - var(--header-h));
+  padding: 0 0 var(--s12);
+}
+
+.cu-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.cu-main ol,
+.cu-main ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cu-main [lang="ko"] {
+  font-family: var(--font-body);
+  word-break: keep-all;
+}
+
+/* ---------- 공통 글자와 틀 ---------- */
+.cu-kicker {
+  display: block;
+  margin-bottom: var(--s1);
+  color: var(--accent-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-micro);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cu-title {
+  max-width: 14ch;
+  margin: 0 0 var(--s2);
+  font-size: clamp(var(--fs-title), 5vw, var(--fs-hero));
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.cu-title [lang="ko"],
+.cu-h2 [lang="ko"] {
+  letter-spacing: -0.02em;
+}
+
+.cu-h2 {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, var(--fs-title));
+  line-height: 1.15;
+}
+
+.cu-h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--fs-sub);
+  line-height: 1.2;
+}
+
+.cu-section {
+  padding: var(--s8) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cu-head {
+  margin-bottom: var(--s4);
+}
+
+.cu-desc {
+  margin: var(--s2) 0 0;
+  line-height: 1.65;
+}
+
+.cu-desc strong {
+  color: var(--text-primary);
+}
+
+.cu-card {
+  padding: var(--s3);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+/* 예절의 정도 표시: 색점과 글자를 함께 쓴다 */
+.cu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  color: var(--text-primary);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.cu-tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.cu-tag.is-detalle::before {
+  background: var(--accent-secondary);
+}
+
+.cu-tag.is-cambia::before {
+  border: 2px solid var(--text-secondary);
+  background: none;
+}
+
+.cu-head .cu-tag {
+  margin-top: var(--s2);
+}
+
+.cu-soon {
+  display: inline-block;
+  margin-top: var(--s2);
+  padding: 4px var(--s2);
+  border: 1px dashed var(--border-strong);
+  border-radius: 99px;
+  color: var(--text-secondary);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+
+/* ---------- [0] 첫 화면 ---------- */
+.cu-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) 0 var(--s8);
+}
+
+.cu-lead {
+  max-width: 40ch;
+  margin: 0 0 var(--s2);
+  font-size: var(--fs-sub);
+  line-height: 1.5;
+}
+
+.cu-date {
+  margin: 0 0 var(--s4);
+}
+
+.cu-date strong {
+  color: var(--text-primary);
+}
+
+.cu-hero-art {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 그림 ----------
+   다크 모드에서 얼굴과 머리 색이 뒤집히지 않게, 테마가 바뀌어도 값이 같은 토큰만 쓴다 */
+.cu-main {
+  --cu-ink: var(--bg-feature-dark);
+  --cu-paper: var(--text-on-feature);
+  --cu-blue: var(--bg-feature-glow);
+  --cu-line: var(--text-on-feature-muted);
+}
+
+.cu-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.f-paper { fill: var(--cu-paper); }
+.f-coral { fill: var(--accent-highlight); }
+.f-orange { fill: var(--accent-secondary); }
+.f-blue { fill: var(--cu-blue); }
+.f-hair { fill: var(--cu-ink); }
+.f-silver { fill: color-mix(in srgb, var(--cu-line) 40%, var(--cu-paper)); }
+.f-soup { fill: color-mix(in srgb, var(--cu-line) 18%, var(--cu-paper)); }
+
+.ink,
+.ink-soft,
+.ink-line,
+.ink-thin,
+.ink-on-blue,
+.steam,
+.suelo {
+  stroke: var(--cu-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-soft { stroke-width: 2.5; }
+
+.ink-line,
+.ink-thin,
+.ink-on-blue,
+.steam,
+.suelo,
+.huevo,
+.alga,
+.hair-line,
+.ribbon-line,
+.limb-ink,
+.limb-sky,
+.limb-paper {
+  fill: none;
+}
+
+.ink-thin { stroke-width: 3; }
+.ink-on-blue { stroke: var(--cu-paper); stroke-width: 3; opacity: 0.7; }
+.steam { stroke: var(--cu-line); }
+.suelo { stroke: var(--cu-line); stroke-width: 3; }
+.sol { fill: color-mix(in srgb, var(--accent-secondary) 24%, var(--cu-paper)); }
+
+.huevo,
+.alga,
+.hair-line,
+.ribbon-line,
+.limb-ink,
+.limb-sky,
+.limb-paper {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.huevo { stroke: var(--accent-secondary); stroke-width: 5; }
+.alga { stroke: var(--cu-ink); stroke-width: 5; }
+.hair-line { stroke: var(--cu-ink); stroke-width: 11; }
+.ribbon-line { stroke: var(--accent-highlight); stroke-width: 6; }
+
+/* 팔: 굵은 먹선 위에 색 선을 겹쳐 윤곽을 만든다 */
+.limb-ink { stroke: var(--cu-ink); stroke-width: 30; }
+.limb-sky { stroke: color-mix(in srgb, var(--cu-blue) 30%, var(--cu-paper)); stroke-width: 22; }
+.limb-paper { stroke: var(--cu-paper); stroke-width: 22; }
+.limb-ink.is-slim { stroke-width: 22; }
+.limb-paper.is-slim { stroke-width: 14; }
+.limb-ink.is-wide { stroke-width: 46; }
+.limb-sky.is-wide { stroke-width: 38; }
+.limb-ink.is-thumb { stroke-width: 18; }
+.limb-paper.is-thumb { stroke-width: 10; }
+
+.sello {
+  fill: var(--cu-paper);
+  font: 800 18px/1 var(--font-body);
+}
+
+.paso { fill: var(--cu-ink); }
+
+.paso-num {
+  fill: var(--cu-paper);
+  font: 800 20px/1 var(--font-head);
+}
+
+.paso-num.is-small { font-size: 16px; }
+
+.globo {
+  fill: var(--cu-paper);
+  stroke: var(--cu-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.globo-txt {
+  fill: var(--cu-ink);
+  font: 700 18px/1 var(--font-body);
+}
+
+/* ---------- [2] 행동 3개 ---------- */
+.cu-gestos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4) var(--s3);
+}
+
+.cu-gesto .cu-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--s2);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--cu-blue) 14%, var(--cu-paper));
+}
+
+.cu-gesto .cu-h3 {
+  margin: var(--s1) 0;
+}
+
+/* ---------- [3] 장면과 표현 ---------- */
+.cu-escena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.cu-linea {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: min(100%, 560px);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px 24px 24px 24px;
+  background: var(--bg-surface);
+}
+
+.cu-linea.is-yo {
+  align-self: flex-end;
+  border-color: transparent;
+  border-radius: 24px 4px 24px 24px;
+  background: var(--bg-tint-primary);
+}
+
+.cu-quien {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.cu-ko {
+  color: var(--text-primary);
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cu-pron {
+  margin-top: 4px;
+  font-size: var(--fs-micro);
+}
+
+.cu-es {
+  margin-top: var(--s1);
+  color: var(--text-primary);
+}
+
+.cu-sub {
+  margin: var(--s7) 0 var(--s3);
+}
+
+.cu-frases,
+.cu-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+.cu-uso {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-micro);
+}
+
+/* ---------- [4] 이유 ---------- */
+.cu-porque {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s6);
+}
+
+.cu-porque .cu-head {
+  margin: 0;
+}
+
+.cu-porque-art {
+  width: 100%;
+  height: auto;
+}
+
+.cu-broma {
+  margin: var(--s3) 0 0;
+  color: var(--text-primary);
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ---------- [5] 요즘 모습 ---------- */
+.cu-num {
+  color: var(--text-primary);
+  font-family: var(--font-head);
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cu-barra {
+  display: block;
+  height: 8px;
+  margin: var(--s2) 0;
+  border-radius: 4px;
+  background: linear-gradient(var(--accent-primary) 0 0) 0 0 / var(--v) 100% no-repeat, var(--bg-subtle);
+}
+
+.cu-fuente {
+  margin-top: var(--s4);
+  font-size: var(--fs-micro);
+}
+
+.cu-fuente a,
+.cu-link {
+  color: var(--accent-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cu-consejo {
+  margin-top: var(--s4);
+  padding-left: var(--s2);
+  border-left: 4px solid var(--accent-secondary);
+}
+
+.cu-consejo strong {
+  color: var(--text-primary);
+}
+
+/* ---------- [1] [7] 문제 ---------- */
+.cu-quiz,
+.cu-turno {
+  max-width: 720px;
+}
+
+.cu-paso {
+  margin-bottom: var(--s1);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.cu-pregunta {
+  margin-bottom: var(--s3);
+  color: var(--text-primary);
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cu-opciones {
+  display: grid;
+  gap: var(--s1);
+}
+
+.cu-op {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s2);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: 600 var(--fs-body)/1.4 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ez-out), background var(--dur-fast) var(--ez-out);
+}
+
+.cu-op:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+}
+
+.cu-op:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.cu-op.is-ok:disabled {
+  border-color: var(--accent-primary);
+  background: var(--bg-tint-primary);
+  color: var(--text-primary);
+}
+
+.cu-op.is-mal:disabled {
+  border-color: var(--accent-highlight);
+  color: var(--text-primary);
+}
+
+.cu-marca {
+  flex: none;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.cu-respuesta:not(:empty) {
+  margin-top: var(--s3);
+}
+
+.cu-respuesta strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.cu-respuesta .b {
+  margin-top: var(--s3);
+}
+
+/* ---------- [6] 문장 완성 ---------- */
+.cu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.cu-chip {
+  min-height: 44px;
+  padding: var(--s1) var(--s2);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: 600 var(--fs-body)/1.25 var(--font-body);
+  cursor: pointer;
+}
+
+.cu-chip:hover,
+.cu-chip[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+}
+
+.cu-chip[aria-pressed="true"] {
+  background: var(--bg-tint-primary);
+}
+
+.cu-oracion {
+  margin: var(--s4) 0 0;
+  color: var(--text-primary);
+  font-size: clamp(var(--fs-sub), 4vw, var(--fs-title));
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.cu-hueco {
+  display: inline-block;
+  min-width: 1.6em;
+  border-bottom: 3px solid var(--accent-primary);
+  color: var(--accent-primary);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cu-particulas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s3);
+}
+
+.cu-particulas .cu-chip {
+  min-width: 56px;
+}
+
+.cu-particulas .cu-link {
+  margin-left: var(--s1);
+  padding: 10px 0;
+}
+
+/* ---------- [8] 마무리 ---------- */
+.cu-cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  padding: var(--s8) 0 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cu-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* ---------- 960px ---------- */
+@media (max-width: 960px) {
+  .cu-gestos,
+  .cu-frases {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-gesto {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--s3);
+  }
+
+  .cu-gesto .cu-art {
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .cu-porque {
+    gap: var(--s4);
+  }
+}
+
+/* ---------- 760px ---------- */
+@media (max-width: 760px) {
+  .cu-main {
+    padding-bottom: var(--s8);
+  }
+
+  .cu-hero,
+  .cu-porque {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-hero {
+    padding-top: 0;
+  }
+
+  .cu-section {
+    padding: var(--s6) 0;
+  }
+
+  .cu-gesto {
+    display: block;
+  }
+
+  .cu-gesto .cu-art {
+    margin-bottom: var(--s2);
+  }
+
+  .cu-porque-art {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .cu-card {
+    padding: var(--s2);
+  }
+
+  .cu-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-acciones,
+  .cu-acciones .b {
+    width: 100%;
+  }
+
+  .cu-acciones .b {
+    justify-content: center;
+    text-align: center;
+  }
+}

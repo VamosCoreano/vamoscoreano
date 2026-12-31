@@ -2573,7 +2573,7 @@
       winMsg: "¡Completaste toda la serie del Hangul!",
       midMsg: "¡Gran cierre! Ya entiendes casi todo el sistema de Batchim.",
       lowMsg: "Buen intento: repasa el mapa de los 7 sonidos y vuelve a probar.",
-      winSub: "Ya puedes leer cualquier palabra coreana en bloques CV, CVC y CVCC. Da el salto ahora al vocabulario esencial TOPIK I.",
+      winSub: "Ya entiendes cómo funciona el Batchim. Da el salto ahora al vocabulario esencial TOPIK I.",
       retrySub: "El Batchim se fija en minutos practicando en el combinador 3 pisos. ¡Inténtalo de nuevo!"
     });
   }

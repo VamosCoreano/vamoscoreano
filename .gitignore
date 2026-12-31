@@ -24,6 +24,8 @@
 !/data/hangul-strokes.d.ts
 !/data/hangul-strokes.js
 !/data/hangul-strokes.json
+!/data/hanja-150.xlsx
+!/data/hanja-db.js
 !/data/particulas-db.d.ts
 !/data/particulas-db.js
 !/data/particulas-db.json
